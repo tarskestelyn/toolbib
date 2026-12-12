@@ -418,6 +418,9 @@ body > * { position: relative; z-index: 1; }
   .figuren li:hover { transform: translateY(-8px) rotate(6deg) scale(1.1); }
 }
 @media print { .figuren { display: none; } }
+.bron-lijst { margin: 0 0 1em; padding-left: 1.2rem; font-size: .92rem; color: var(--inkt-zacht); }
+.alt { font-size: .92rem; color: var(--inkt-zacht); margin-top: .6rem; }
+.alt summary { cursor: pointer; font-weight: 700; }
 
 /* 18. Figuurtjes als decor, spaarzaam verspreid ---------------------------- */
 .kop-deco { display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
