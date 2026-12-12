@@ -14,7 +14,7 @@
   ];
   const MAX_VRAGEN = 8;
   const MAX_TEKST = 400;
-  const START_GRENZEN = { onder: 30, boven: 70 }; // startwaarden, een aanname (zie pagina)
+  const START_GRENZEN = { onder: 35, boven: 70 }; // startwaarden uit Crouch & Mazur (2001), deel IV.E (zie pagina)
 
   function leegVraag() {
     return {

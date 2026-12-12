@@ -260,7 +260,7 @@
       buurgesprek: `Je grenzen: ${grenzen.onder} en ${grenzen.boven} %. ${vd.procentJuist} % koos het juiste antwoord. Laat buren overleggen en laat daarna opnieuw stemmen.`,
       doorgaan: `Je grens: vanaf ${grenzen.boven} % juist. ${vd.procentJuist} % koos het juiste antwoord. Je kan het buurgesprek overslaan en kort uitleggen.`,
     }[a];
-    const d = el('details', { class: 'advies' }, el('summary', { tekst: 'Advies voor jou (laat dit niet op het bord staan)' }), el('p', { tekst }), el('p', { class: 'hulp', tekst: 'De grenzen zijn een aanname. Jij beslist.' }));
+    const d = el('details', { class: 'advies' }, el('summary', { tekst: 'Advies voor jou (laat dit niet op het bord staan)' }), el('p', { tekst }), el('p', { class: 'hulp', tekst: 'De startgrenzen komen uit onderzoek in natuurkunde aan de universiteit. Je kan ze hierboven aanpassen.' }));
     return d;
   }
 

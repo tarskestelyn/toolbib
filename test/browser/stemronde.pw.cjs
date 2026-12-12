@@ -23,7 +23,7 @@ const path = require('node:path');
   // geen ✓ juist op het bord voor het antwoord
   assert.ok(!(await p.textContent('#ronde-inhoud')).includes('✓ juist'), 'antwoord nog verborgen');
   await p.click('details.advies summary');
-  assert.match(await p.textContent('details.advies'), /29 %.*uitleggen|onder 30 %/s);
+  assert.match(await p.textContent('details.advies'), /29 %.*uitleggen|onder 35 %/s);
   await p.click('text=Buurgesprek klaar');
   await zet('tel-s2-0', 2); await zet('tel-s2-1', 16); await zet('tel-s2-2', 6);
   await p.click('text=Toon het antwoord');
