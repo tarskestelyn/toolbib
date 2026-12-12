@@ -57,7 +57,7 @@ window.TOOLBIB_TIPS = {
         'Controleer elke titel zelf in een catalogus of databank voor je hem gebruikt.',
         'Behandel het antwoord als een bron: wie zegt het, hoe zeker is het?',
       ],
-      valkuil: 'In een studie uit 2023 was 55 % van de verwijzingen van GPT-3.5 verzonnen, en 18 % bij GPT-4. Minder, maar niet nul.',
+      valkuil: 'In een studie uit 2023 was 55 % van de verwijzingen van GPT-3.5 verzonnen, en 18 % bij GPT-4. Dat is minder, maar het gebeurt nog altijd.',
       privacy: 'Geen leerlinggegevens nodig: groen.',
       bronnen: [
         ['OpenAI: Why language models hallucinate (2025)', 'https://openai.com/index/why-language-models-hallucinate/'],
@@ -105,7 +105,7 @@ window.TOOLBIB_TIPS = {
         ['OpenAI Help: Data Controls FAQ', 'https://help.openai.com/en/articles/7730893-data-controls-faq'],
       ],
       waarom: "Ook een voornaam met een klas maakt iemand herkenbaar, en dan is het volgens de AVG een persoonsgegeven (EDPB).",
-      jijBeoordeelt: "De feedback zelf: AI kan suggereren, jij beoordeelt het werk en kent de leerling.",
+      jijBeoordeelt: "De feedback zelf: AI mag iets voorstellen. Jij beoordeelt het werk, want jij kent de leerling.",
       nietVoor: "Voor zorgdossiers of rapportbesprekingen: die horen niet in een AI-chat, ook niet anoniem.",
       gecheckt: '2026-12-12',
     },

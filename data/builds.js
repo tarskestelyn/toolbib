@@ -22,7 +22,7 @@ window.TOOLBIB_BUILDS = {
         ['NRO-leidraad Differentiatie (2021)', 'https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf'],
         ['GO!-fiche Doelgerichte differentiatie', 'https://pro.g-o.be/download/GOPRO-1830562155-378/Fiche%202%20Doelgerichte%20differentiatie'],
       ],
-      privacy: { kleur: 'groen', uitleg: 'Geen namen, niets opgeslagen of verstuurd. De checkvraag in de klas verdeelt de routes, niet een lijst.' },
+      privacy: { kleur: 'groen', uitleg: 'Geen namen, niets opgeslagen of verstuurd. Je verdeelt de routes met de checkvraag in de klas, zonder namenlijst.' },
       status: 'Eerste versie, nog niet in de klas getest. Feedback welkom, zeker uit BuSO, avondonderwijs en de werkplaats.',
       gemaakt: '2026-12-12',
     },

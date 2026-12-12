@@ -15,9 +15,9 @@ window.TOOLBIB_IDEEEN = {
       soort: 'Idee',
       context: 'Algemeen',
       bevinding: 'Een voorbereiding thuis (lezen, een clip) wordt vaak niet gedaan als de les er niet op voortbouwt. In mijn eigen lessen werkte een korte check bij de start beter dan een herinnering.',
-      idee: 'Start elke les met een korte check op het thuisdeel (twee à drie vragen, eerst schrijven, dan praten) en bouw de les erop voort. Schrap geen contacttijd: het thuisdeel komt erbij, niet in de plaats.',
+      idee: 'Start elke les met een korte check op het thuisdeel (twee à drie vragen, leerlingen schrijven eerst en bespreken daarna) en bouw de les erop voort. Schrap geen contacttijd: het thuisdeel vervangt geen lestijd.',
       waarom: 'Met gerichte leesopdrachten plus een online quiz las ongeveer 80 % geregeld vooraf (Heiner e.a., 2014, universiteit). Flipped werkte beter met een quiz bij de start van de les (Hew & Lo, 2018), en had minder effect als contacttijd geschrapt werd (van Alten e.a., 2019).',
-      jijBeoordeelt: 'Wat echt zelfstandig kan en wat in de klas moet, en of de check meetelt. Dat punten helpen om het te laten maken, is mijn ervaring, geen onderzoek.',
+      jijBeoordeelt: 'Wat echt zelfstandig kan en wat in de klas moet, en of de check meetelt. Dat punten helpen om het te laten maken, is mijn eigen ervaring en steunt niet op onderzoek.',
       nietVoor: 'Te lange thuisopdrachten, drukke toetsweken, en leerlingen zonder internet of rustige plek thuis.',
       bronnen: [
         ['Heiner, Banet & Wieman (2014)', 'https://doi.org/10.1119/1.4895008'],
