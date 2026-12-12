@@ -444,3 +444,25 @@ form.vragen legend::before { content: counter(q) ". "; }
   .deco-zij { animation-duration: 6.5s; animation-delay: -2s; }
 }
 @media print { .deco-inline, .deco-zij { display: none; } }
+
+/* 19. Rustig privacyblok en "Terug naar start" ------------------------------ */
+.regel { display: flex; gap: 1.2rem; align-items: flex-start; }
+.regel-icoon { width: 4.5rem; height: 4.5rem; flex: none; }
+.regel h2 { font-size: 1.25rem; margin: 0 0 .3rem; }
+.regel ul { margin: 0; padding-left: 1.1rem; font-size: 1rem; }
+.regel li { margin: 0 0 .25rem; }
+@media (max-width: 520px) { .regel { flex-direction: column; gap: .5rem; } .regel-icoon { width: 3.5rem; height: 3.5rem; } }
+.hoeken { margin-top: 2.5rem; }
+.terug { display: inline-block; margin: 0 0 1rem; font: 700 .98rem var(--tekst); padding: .5rem .2rem .55rem; text-decoration: none; background: var(--krabbel-inkt) no-repeat left bottom / 100% 8px; }
+.terug:hover { background-image: var(--krabbel-geel); background-size: 100% 12px; }
+@media print { .terug { display: none; } }
+
+/* 20. Hero met onthaalfilmpje ---------------------------------------------- */
+.hero { position: relative; width: 100%; background: var(--papier); border-bottom: 3px solid var(--inkt); }
+.hero video { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; aspect-ratio: 16 / 9; }
+.hero-knop { position: absolute; right: 1rem; bottom: 1rem; font: 700 .95rem var(--tekst); background: var(--geel); color: var(--inkt); border: 0; border-radius: var(--los-1); padding: .55rem 1rem; cursor: pointer; }
+.hero-knop:hover { transform: rotate(-1deg) scale(1.04); }
+.hero-pijl { position: absolute; left: 50%; bottom: .8rem; translate: -50% 0; font: 800 1.6rem var(--titel); text-decoration: none; background: var(--geel); border-radius: 50%; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; }
+@media (prefers-reduced-motion: no-preference) { .hero-pijl { animation: zweef 2.4s ease-in-out infinite; } }
+@media print { .hero { display: none; } }
+@media (max-width: 640px) { .hero video { aspect-ratio: 4 / 3; } .hero-pijl { display: none; } }

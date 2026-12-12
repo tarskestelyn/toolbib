@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tars' Toolbib: AI-tools voor je klas, met bron en privacycheck</title>
@@ -11,6 +11,15 @@
 </head>
 <body>
   <a class="skip" href="#lijst">Naar de tools</a>
+
+  <section class="hero" aria-label="Welkom bij Tars' Toolbib">
+    <video id="hero-video" muted loop playsinline preload="metadata" poster="onthaal/onthaal-poster.jpg" aria-label="Welkomstfilmpje: Leerkracht. Digitaal enthousiast. Met tekeningetjes van een wereldbol, erlenmeyer, dino, blokjes, passer, boek, potlood en teddybeer.">
+      <source src="onthaal/onthaal.webm" type="video/webm">
+      <source src="onthaal/onthaal.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="hero-knop" id="hero-knop" aria-pressed="false">Pauzeer filmpje</button>
+    <a class="hero-pijl" href="#hoeken-titel" aria-label="Naar de inhoud">&darr;</a>
+  </section>
 
   <header class="kop">
     <p class="label"><span>Tars' Toolbib</span> <span class="reeks">met bron en privacycheck</span></p>
@@ -22,9 +31,16 @@
     <p class="intro">Per tool: wat het is, hoe je het in de klas gebruikt, wat het kost en waar je moet opletten. Elke bewering heeft een bron.</p>
   </header>
 
-  <aside class="privacy" aria-label="Privacyregel">
-    <strong>Vaste regel:</strong> werken met resultaten en leerlingwerk kan, maar geanonimiseerd: geen namen, geen klas en niets waaraan je één leerling herkent. Een volgnummer alleen is geen anonimiteit (het blijft een persoonsgegeven): maak dan afspraken met je school over welke tool mag.
-    <a href="https://www.vlaanderen.be/kenniscentrum-digisprong/themas/innovatie/artificiele-intelligentie/vanaf-welke-leeftijd-kunnen-of-mogen-je-leerlingen-generatieve-ai-gebruiken">Wat Digisprong daarover zegt</a>.
+  <aside class="privacy regel" aria-labelledby="regel-titel">
+    <img class="regel-icoon" src="decor/schild.svg" alt="Schild met een vinkje" width="72" height="72">
+    <div>
+      <h2 id="regel-titel">Vaste regel: anonimiseer</h2>
+      <ul>
+        <li>Werken met resultaten en leerlingwerk kan, maar geanonimiseerd: geen namen, geen klas, niets waaraan je één leerling herkent.</li>
+        <li>Een volgnummer alleen is geen anonimiteit: het blijft een persoonsgegeven.</li>
+        <li>Maak afspraken met je school over welke tool mag. <a href="https://www.vlaanderen.be/kenniscentrum-digisprong/themas/innovatie/artificiele-intelligentie/vanaf-welke-leeftijd-kunnen-of-mogen-je-leerlingen-generatieve-ai-gebruiken">Wat Digisprong daarover zegt</a>.</li>
+      </ul>
+    </div>
   </aside>
 
   <section class="hoeken" aria-labelledby="hoeken-titel">
@@ -118,6 +134,7 @@
   <script src="data/zelfgemaakt.js"></script>
   <script src="data/contact.js"></script>
   <script src="verken.js"></script>
+  <script src="hero.js"></script>
   <script src="anim.js"></script>
 </body>
 </html>
