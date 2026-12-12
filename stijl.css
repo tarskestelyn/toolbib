@@ -630,3 +630,24 @@ select, input[type='search'] { min-height: 46px; }
 .schema .t-kop { font-family: var(--titel); font-weight: 800; font-size: 15px; }
 .schema .klein { font-size: 11px; fill: var(--inkt-zacht); }
 @media print { .verdiep summary::before { display: none; } .verdiep > * { display: block; } }
+/* Methodes: tools getoetst aan de theorie (overgenomen uit PR 22). */
+.toets-lijst { list-style: none; padding: 0; display: grid; gap: 1.2rem; margin: .8rem 0 2rem; }
+.toets { background: var(--wit); border-radius: var(--los-1); padding: 1rem 1.3rem; box-shadow: 0 10px 16px -14px rgba(20, 33, 61, .5); }
+.toets p { margin: .3rem 0; font-size: .96rem; }
+.toets-kop { font: 800 1.2rem var(--titel); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.tag-klopt { background: var(--groen-licht); color: var(--groen-tekst); }
+.tag-deels { background: var(--geel); }
+.tabel-wrap { overflow-x: auto; margin: .6rem 0 1rem; }
+.toets-tabel { border-collapse: collapse; width: 100%; min-width: 40rem; background: var(--wit); font-size: .92rem; }
+.toets-tabel th, .toets-tabel td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--papier-donker); }
+.toets-tabel thead th { font-family: var(--titel); background: var(--papier-donker); }
+.toets-tabel tbody th { font-family: var(--titel); }
+.toets-tabel .tag { white-space: nowrap; }
+@media (max-width: 640px) {
+  .toets-tabel { min-width: 0; background: transparent; }
+  .toets-tabel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .toets-tabel tr, .toets-tabel tbody th, .toets-tabel td { display: block; }
+  .toets-tabel tr { background: var(--wit); border-radius: var(--los-2); padding: .6rem .9rem; margin-bottom: .9rem; box-shadow: 0 10px 16px -14px rgba(20, 33, 61, .5); }
+  .toets-tabel tbody th, .toets-tabel td { border: 0; padding: .2rem 0; }
+  .toets-tabel td::before { content: attr(data-label) ': '; font-weight: 700; }
+}
