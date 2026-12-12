@@ -5,6 +5,8 @@
 
   const data = window.TOOLBIB;
   const ALLE = 'Alle';
+  const modus = document.body.dataset.lijst || ''; // 'ai' of 'digitaal': welke tools deze pagina toont
+  const contact = window.TOOLBIB_CONTACT || {};
 
   const el = {
     form: document.getElementById('filters'),
@@ -32,6 +34,8 @@
   }
 
   function past(tool, f) {
+    if (modus === 'ai' && !tool.ai) return false;
+    if (modus === 'digitaal' && tool.ai) return false;
     if (f.vak !== ALLE && !tool.vakken.includes(f.vak) && !tool.vakken.includes('Alle vakken')) return false;
     if (f.type !== ALLE && tool.type !== f.type) return false;
     if (f.belgie && !tool.beschikbaarInBelgie) return false;
@@ -91,6 +95,11 @@
     const voet = maak('p', 'bron');
     voet.append('Gecheckt op ', datum(tool.gecheckt), ' · ', link(tool.bron, 'bron'));
     if (tool.bronExtra) voet.append(' · ', link(tool.bronExtra, 'tweede bron'));
+    if (contact.mail) {
+      const m = maak('a', null, 'klopt dit niet meer?');
+      m.href = `mailto:${contact.mail}?subject=${encodeURIComponent('Klopt dit nog? ' + tool.naam)}`;
+      voet.append(' · ', m);
+    }
     art.append(voet);
 
     li.append(art);

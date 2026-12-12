@@ -475,3 +475,9 @@ form.vragen legend::before { content: counter(q) ". "; }
 .afspraak li, .ai-regels li { margin: 0 0 .4rem; }
 .inhoud-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 2rem; font-weight: 700; }
 .ai-regels { max-width: 44rem; font-size: 1.05rem; }
+
+/* 22. Feedback en luiken ---------------------------------------------------- */
+.feedback { max-width: 48rem; margin: 0 0 2.5rem; display: flow-root; }
+.feedback-tool { width: min(100% - 2.5rem, var(--breed)); margin-inline: auto; padding-top: 1rem; background: var(--krabbel-geel) no-repeat left top / 12rem 12px; }
+.feedback-tool h2 { font-size: 1.4rem; }
+@media print { .feedback, .feedback-tool { display: none; } }
