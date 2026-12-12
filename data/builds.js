@@ -11,7 +11,7 @@ window.TOOLBIB_BUILDS = {
       pagina: 'builds/differentiatie/index.html',
       probleem: 'Differentiëren klinkt goed, maar wie maakt elke les drie versies?',
       watDoetHet: 'Van één lesdoel naar een les met een checkvraag en drie routes (instap, kern, uitdaging), met tijdsverdeling, routekaarten om af te drukken en een handleiding "zo doe ik het".',
-      voorWie: ['Secundair', 'Buitengewoon secundair (BuSO)'],
+      voorWie: ['Lager', 'Secundair', 'Buitengewoon secundair (BuSO)', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Praktijkvakken'],
       tijd: 'Eerste keer ongeveer 30 minuten om te leren en te testen; daarna ongeveer 15 minuten per les.',
       handleiding: 'builds/differentiatie/index.html#handleiding',
       bronnen: [
@@ -19,7 +19,7 @@ window.TOOLBIB_BUILDS = {
         ['GO!-fiche Doelgerichte differentiatie', 'https://pro.g-o.be/download/GOPRO-1830562155-378/Fiche%202%20Doelgerichte%20differentiatie'],
       ],
       privacy: { kleur: 'groen', uitleg: 'Geen namen, niets opgeslagen of verstuurd. De checkvraag in de klas verdeelt de routes, niet een lijst.' },
-      status: 'Eerste versie, nog niet in de klas getest. Feedback welkom, zeker uit BuSO en de praktijkvakken.',
+      status: 'Eerste versie, nog niet in de klas getest. Feedback welkom, zeker uit BuSO, avondonderwijs en de werkplaats.',
       gemaakt: '2026-12-12',
     },
   ],

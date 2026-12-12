@@ -3,7 +3,7 @@
 // Gewone <script>, geen module: zo werkt index.html ook als je het bestand gewoon dubbelklikt.
 
 window.TOOLBIB_ZELF = {
-  NIVEAUS: ['Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'Buitengewoon secundair (BuSO)', 'Leerkrachten'],
+  NIVEAUS: ['Kleuter', 'Lager', 'Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'Buitengewoon secundair (BuSO)', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Leerkrachten'],
   TAKEN: ['Instructie', 'Oefenen', 'Klasgesprek', 'Klasactiviteit', 'Evaluatie en feedback', 'Lesvoorbereiding', 'Klasorganisatie'],
 
   tools: [
@@ -15,7 +15,7 @@ window.TOOLBIB_ZELF = {
       probleem: 'Leerlingen leveren een mooi AI-interview in, maar wie stelde de vragen? Het eindproduct toont het denkwerk niet.',
       watDoetHet: 'Leerlingen checken hun chat zelf aan vier lijnen (eigen vragen, bijvragen, eigen prompt, beeld) plus privacy, en krijgen tips voor ze de link delen. Met een rubriek om af te drukken.',
       soort: 'nieuw',
-      niveaus: ['Secundair 2e graad', 'Secundair 3e graad'],
+      niveaus: ['Secundair 2e graad', 'Secundair 3e graad', 'Hoger onderwijs'],
       vakken: ['Alle vakken'],
       taken: ['Evaluatie en feedback', 'Oefenen'],
       didactischeBron: 'https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf',
@@ -40,7 +40,7 @@ window.TOOLBIB_ZELF = {
       watDoetHet: 'Leerlingen schatten op een tijdlijn op ware schaal en zien meteen hoe ver ze ernaast zaten. Daarna: twee momenten vergelijken, en een touw-tijdlijn voor in de klas.',
       soort: 'beter',
       beterDan: 'De wasknijper-tijdlijn aan een touw: hier berekent de tool waar elke knijper op ware schaal moet hangen, ook voor je eigen gebeurtenissen.',
-      niveaus: ['Secundair 1e graad', 'Secundair 2e graad'],
+      niveaus: ['Lager', 'Secundair 1e graad', 'Secundair 2e graad'],
       vakken: ['Geschiedenis'],
       taken: ['Klasgesprek', 'Klasactiviteit'],
       didactischeBron: 'https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis',
