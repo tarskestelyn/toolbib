@@ -83,7 +83,7 @@ window.TOOLBIB_ZELF = {
       taken: ['Evaluatie en feedback', 'Lesvoorbereiding'],
       didactischeBron: 'https://doi.org/10.3102/003465430298487',
       kennis: {
-        waarom: 'Feedback helpt het meest als ze zegt waar je heen moet, waar je staat en wat je volgende stap is (Hattie & Timperley, 2007). Feedback met veel informatie over taak en aanpak werkt veel sterker dan alleen lof of beloning (Wisniewski e.a., 2020).',
+        waarom: 'Feedback helpt het meest als ze zegt waar je heen moet, waar je staat en wat je volgende stap is (Hattie & Timperley, 2007). Feedback met veel informatie over taak en aanpak werkt veel sterker dan alleen beloning of straf (Wisniewski e.a., 2020).',
         jijBeoordeelt: 'Waar het werk staat en welke stap het meest oplevert. De tool kijkt niet naar leerlingwerk en geeft geen punten.',
         nietVoor: 'Taken waar je moeilijk drie niveaus beschrijft, zoals een eerste creatieve schets, en lessen zonder tijd om de stap ook te zetten.',
       },
