@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open schema maken · Tars' Toolbib</title>
+  <meta name="description" content="Maak een Cornell-pagina met hintvragen en open rijen om af te drukken. Een checklist wijst rijen aan waar leerlingen kunnen overschrijven. Met een versie met meer houvast.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .veld { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 1rem; max-width: 44rem; font-size: .95rem; }
+    .veld input[type='text'], .veld textarea { width: 100%; box-sizing: border-box; }
+    textarea { font: 500 1rem/1.45 var(--tekst); background: var(--wit); color: var(--inkt); border: 2px solid var(--inkt); border-radius: 10px; padding: .55rem .8rem; resize: vertical; }
+    input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--rood-tekst); outline-offset: 2px; }
+    .uitleg { font-size: .9rem; color: var(--inkt-zacht); font-weight: 500; }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.6rem; }
+    fieldset > legend { font: 800 1.3rem var(--titel); padding: 0; margin-bottom: .5rem; }
+    .doel { display: flex; gap: .6rem; align-items: center; margin-bottom: .5rem; max-width: 44rem; }
+    .doel input { flex: 1; min-width: 0; }
+    .rijkaart { margin: 0 0 1.4rem; padding: .9rem 1rem 1rem; background: rgba(255, 255, 255, .6); border-radius: 3px 3px 16px 3px; box-shadow: 0 10px 14px -12px rgba(20, 33, 61, .45); max-width: 44rem; }
+    .rijkaart h3 { font-size: 1.15rem; margin: 0 0 .5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .rijkaart .klein-rij { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+    .rijkaart input[type='number'] { width: 6rem; }
+    .rijkaart details { margin-top: .4rem; }
+    .rijkaart summary, #checklist summary { cursor: pointer; font-weight: 700; padding: .65rem 0; }
+    .weg { font-size: .95rem; min-height: 2.75rem; }
+    .knop-zacht { min-height: 2.75rem; }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; }
+    .melding.ok { color: var(--groen-tekst); }
+    .checks { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .9rem; max-width: 50rem; }
+    .checks > li { padding: .2rem 0 .2rem 1rem; border-left: 6px solid var(--groen); }
+    .checks > li.heeft-let-op { border-left-color: var(--oranje); }
+    .checks h3 { font-size: 1.05rem; margin: 0 0 .2rem; }
+    .checks ul { margin: 0; padding-left: 1.2rem; }
+    .checks .soort { font-weight: 800; }
+    .opties { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .4rem 0 1rem; }
+    .opties label { display: flex; gap: .5rem; align-items: center; font-weight: 500; min-height: 2.75rem; cursor: pointer; }
+    .opties input { width: 1.25rem; height: 1.25rem; accent-color: var(--inkt); }
+    code.prompt { display: block; white-space: pre-wrap; }
+    #prompt { width: 100%; max-width: 50rem; min-height: 16rem; box-sizing: border-box; font-size: .92rem; }
+
+    /* Het blad: in mm, zodat scherm en papier hetzelfde tonen. */
+    .bladen { overflow-x: auto; padding: .5rem 0 1rem; }
+    .blad { box-sizing: border-box; width: 210mm; min-height: 297mm; padding: 10mm 12mm; margin: 0 0 1.5rem; background: #fff; color: #000; font: 400 10.5pt/1.35 var(--tekst); box-shadow: 0 14px 24px -16px rgba(20, 33, 61, .55); }
+    .blad-kop { display: flex; justify-content: space-between; gap: 6mm; font-size: 9pt; margin-bottom: 4mm; }
+    .blad-kop span { flex: 1; border-bottom: 1px solid #000; padding-bottom: 1mm; }
+    .blad-kop span:first-child { flex: 2; }
+    .blad h3 { font: 800 15pt/1.2 var(--titel); margin: 0 0 2mm; }
+    .blad .lesvraag { border-left: 4px solid #000; padding: 1mm 0 1mm 3mm; margin: 0 0 4mm; font-weight: 700; font-size: 11pt; }
+    .blad .lesvraag small { display: block; font-weight: 500; font-size: 8pt; text-transform: uppercase; letter-spacing: .04em; }
+    .cornell { border-top: 1.5px solid #000; }
+    .cornell-rij { display: grid; grid-template-columns: 62mm 1fr; border-bottom: 1px solid #888; break-inside: avoid; }
+    .cornell-rij .hint { border-right: 1.5px solid #000; padding: 2mm 3mm 2mm 0; font-weight: 700; }
+    .cornell-rij .hint .nr { font-family: var(--titel); margin-right: 1mm; }
+    .houvast { margin: 1.5mm 0 0; padding: 1mm 2mm; background: #eee; font-weight: 500; font-size: 9.5pt; line-height: 1.3; border-radius: 2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .houvast p { margin: 0; }
+    .schrijf { padding: 0 0 0 3mm; }
+    .schrijf .lijn { height: 8mm; border-bottom: 1px dotted #555; }
+    .samenvatting { margin-top: 4mm; break-inside: avoid; }
+    .samenvatting h4, .zelfcheck caption { font: 800 10.5pt var(--titel); text-align: left; margin: 0 0 1mm; }
+    .samenvatting .lijn { height: 8mm; border-bottom: 1px dotted #555; }
+    .zelfcheck { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 9.5pt; break-inside: avoid; }
+    .zelfcheck th, .zelfcheck td { border: 1px solid #000; padding: 1.4mm 2mm; text-align: left; vertical-align: middle; }
+    .zelfcheck th.kleur { width: 27mm; text-align: center; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .zelfcheck td.vak { text-align: center; font-size: 13pt; }
+    .k-rood { background: var(--rood-licht); border-top: 4px solid var(--rood) !important; }
+    .k-oranje { background: var(--oranje-licht); border-top: 4px solid var(--oranje) !important; }
+    .k-groen { background: var(--groen-licht); border-top: 4px solid var(--groen) !important; }
+    .blad-voet { display: flex; justify-content: space-between; font-size: 7.5pt; color: #333; margin-top: 3mm; }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff !important; }
+      .kop, .privacykaart, .kennis-blok, .voet, .scheiding, noscript, main > section:not(#afdruk), #afdruk > :not(.bladen) { display: none !important; }
+      main, #afdruk { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .bladen { overflow: visible; padding: 0; }
+      .blad { box-shadow: none; margin: 0; min-height: 0; break-after: page; }
+      .blad:last-child { break-after: auto; }
+      body.druk-open .blad-b, body.druk-houvast .blad-a { display: none !important; }
+    }
+  </style>
+</head>
+<body data-tool="1">
+  <header class="kop">
+    <a class="terug" href="../../index.html">&larr; Terug naar start</a>
+    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="../../digitale-tools.html" aria-current="page">Mijn tools</a> <a href="../../methodes.html">Methodes</a> <a href="../../ai.html">AI in de klas</a> <a href="../../ideeen.html">Uit mijn klas</a> <a href="../../andere-tools.html">Andere tools</a> <a href="../../over-mij.html">Over mij</a> <a class="nav-knop" href="../../samenwerken.html">Samenwerken?</a></nav>
+    <p class="kicker">Schrijven ze over?</p>
+    <h1>Open schema <span class="accent">maken</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro"><strong>Het probleem:</strong> een invulschema met halve zinnen wordt perfect ingevuld, maar leerlingen schrijven vooral over uit de cursus. Hier maak je een notitieblad voor één les: links een hintvraag per rij, rechts open lijnen, onderaan het antwoord op de lesvraag en een zelfcheck per doel. Een checklist wijst rijen aan waar overschrijven nog lukt.</p>
+    <p class="meta">
+      <span class="tag">Secundair 1e, 2e en 3e graad</span>
+      <span class="tag">BuSO</span>
+      <span class="tag">Volwassenenonderwijs</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Lesvoorbereiding</span>
+      <span class="tag">Afdrukken op A4</span>
+    </p>
+  </header>
+
+  <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
+
+    <aside class="privacykaart" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
+      <p>Je vult enkel je eigen lesmateriaal in: geen namen, geen resultaten. Niets wordt opgeslagen of verstuurd, en na herladen is alles weg. Wil je een schema bijhouden, bewaar het dan als bestand op je eigen toestel. Op het papier vullen leerlingen hun naam zelf in.</p>
+    </aside>
+
+    <section class="kennis-blok" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>Wie zelf ordent en in eigen woorden formuleert, leert meer dan wie overneemt. Fiorella en Mayer bundelen dat onder generatief leren, met zelf structureren als een van de acht strategieën (<a href="https://doi.org/10.1007/s10648-015-9348-9">Fiorella &amp; Mayer, 2016</a>). In het ICAP-kader is letterlijk overschrijven "actief" en notities in eigen woorden "constructief", en constructief levert meer op (<a href="https://doi.org/10.1080/00461520.2014.965823">Chi &amp; Wylie, 2014, tabel 1</a>). De indeling van het blad komt van de Cornell-methode: een smalle vragenkolom, notities ernaast en een samenvatting onderaan (<a href="https://lsc.cornell.edu/wp-content/uploads/2016/10/Cornell-NoteTaking-System.pdf">Cornell Learning Strategies Center, naar Pauk</a>). Hier zet jij de vragen vooraf klaar. Dat is een variant op het origineel, waar de student zelf vragen schrijft.</dd>
+        <dt>Wat ik zelf merkte</dt>
+        <dd>Invulschema's met halve zinnen werden bij mij perfect ingevuld, maar vooral overgeschreven. Of open schema's dat echt verminderen, heb ik niet gemeten.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>Of de hintvraag past bij het niveau van je klas, en of ze het antwoord niet al weggeeft. De checklist is een eenvoudige tekstcontrole, zonder AI: ze mist dingen en kan te streng zijn.</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Zwakke lezers hebben soms juist meer structuur nodig. Geef hen dan de versie met houvast (kernwoorden en een tip, geen halve zinnen) en bouw die later af. Voor leerstof die je letterlijk moet kennen, zoals een definitie of een formule, is een open rij minder nuttig.</dd>
+      </dl>
+    </section>
+
+    <section id="invullen" class="blok" aria-labelledby="invullen-titel">
+      <h2 id="invullen-titel"><span class="stapnr" aria-hidden="true">1</span> Vul je les in</h2>
+      <p>Er staat een voorbeeld uit de geschiedenisles. Overschrijf het, of begin met een leeg blad.</p>
+      <div class="knoppen" style="margin:0 0 1.4rem">
+        <button type="button" class="knop-zacht" id="leeg">Leeg blad</button>
+        <button type="button" class="knop-zacht" id="voorbeeld">Voorbeeld terugzetten</button>
+      </div>
+      <div class="veld">
+        <label for="onderwerp">Onderwerp van de les</label>
+        <input type="text" id="onderwerp" maxlength="120" autocomplete="off">
+      </div>
+      <div class="veld">
+        <label for="lesvraag">Lesvraag <span class="uitleg">(komt bovenaan en onderaan het blad terug)</span></label>
+        <input type="text" id="lesvraag" maxlength="200" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend>Doelen <span class="uitleg">(1 tot 4, in "Ik kan"-taal, voor de zelfcheck)</span></legend>
+        <div id="doelen"></div>
+        <button type="button" class="knop-zacht" id="doel-erbij">+ Doel erbij</button>
+      </fieldset>
+      <fieldset>
+        <legend>Rijen <span class="uitleg">(1 tot 6)</span></legend>
+        <div id="rijen"></div>
+        <button type="button" class="knop-zacht" id="rij-erbij">+ Rij erbij</button>
+      </fieldset>
+      <p class="melding" id="vul-melding" aria-live="polite"></p>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="checklist" class="blok" aria-labelledby="checklist-titel">
+      <h2 id="checklist-titel"><span class="stapnr" aria-hidden="true">2</span> Checklist: kunnen ze overschrijven?</h2>
+      <p>Per rij zie je wat opvalt. Een let-op is een vraag aan jou, geen fout: jij kent je klas.</p>
+      <details>
+        <summary>Plak een stuk cursustekst om letterlijke overlap te vinden (mag leeg blijven)</summary>
+        <div class="veld" style="margin-top:.6rem">
+          <label for="cursus">Cursustekst</label>
+          <textarea id="cursus" rows="6" maxlength="20000"></textarea>
+          <span class="uitleg">De tekst blijft op deze pagina. Hij gaat niet mee als je het schema bewaart. Vanaf 6 woorden op een rij die ook zo in je hintvraag staan, krijg je een let-op.</span>
+        </div>
+      </details>
+      <p id="check-samenvatting" aria-live="polite"></p>
+      <ul class="checks" id="checks"></ul>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="afdruk" class="blok" aria-labelledby="afdruk-titel">
+      <h2 id="afdruk-titel"><span class="stapnr" aria-hidden="true">3</span> Bekijk en druk af</h2>
+      <p>Versie A is het open blad. Versie B zet bij elke rij de kernwoorden en de tip, voor wie meer houvast nodig heeft. De houvast neemt daar de plaats van één schrijflijn in, zodat het blad op één A4 blijft. Op het blad staat enkel "versie A" of "versie B", zodat niemand een etiket krijgt.</p>
+      <fieldset class="opties">
+        <legend class="uitleg" style="font:700 1rem var(--tekst)">Wat wil je afdrukken?</legend>
+        <label><input type="radio" name="druk" value="open" checked> Versie A (open)</label>
+        <label><input type="radio" name="druk" value="houvast"> Versie B (met houvast)</label>
+        <label><input type="radio" name="druk" value="allebei"> Allebei (twee bladen)</label>
+      </fieldset>
+      <div class="knoppen"><button type="button" class="knop" id="print">Afdrukken</button></div>
+      <p class="uitleg">Tip: zet in het afdrukvenster "achtergrondafbeeldingen" aan, dan komen de kleuren van de zelfcheck mee. De woorden staan er ook, dus zwart-wit werkt ook.</p>
+      <p class="melding" id="a4-melding"></p>
+      <div class="bladen" id="bladen"></div>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="bewaar" class="blok" aria-labelledby="bewaar-titel">
+      <h2 id="bewaar-titel"><span class="stapnr" aria-hidden="true">4</span> Bewaar of laad een schema</h2>
+      <p>De site bewaart niets. Wil je een schema volgend jaar opnieuw gebruiken of doorgeven aan een collega, sla het dan op als bestand.</p>
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="exporteer">Bewaar als bestand</button>
+        <button type="button" class="knop-zacht" id="laad">Laad een bestand</button>
+        <input type="file" id="importeer" accept=".json,application/json" hidden>
+      </div>
+      <p class="melding" id="bewaar-melding" aria-live="polite"></p>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="checker" class="blok" aria-labelledby="checker-titel">
+      <h2 id="checker-titel"><span class="stapnr" aria-hidden="true">5</span> Materiaalchecker: laat een AI-chat meekijken</h2>
+      <p>De checklist hierboven zoekt naar vormen. Een AI-chat kan ook naar de inhoud kijken: geeft de hint het antwoord weg, past ze bij het doel? Deze prompt vult zich met jouw les. Plak hem in de chat die je school toelaat.</p>
+      <div class="veld">
+        <label for="niveau">Voor welke klas? <span class="uitleg">(bv. 4e jaar secundair, optioneel)</span></label>
+        <input type="text" id="niveau" maxlength="60" autocomplete="off">
+      </div>
+      <label for="prompt">De prompt</label>
+      <textarea id="prompt" readonly></textarea>
+      <div class="knoppen"><button type="button" class="knop-zacht" id="kopieer">Kopieer de prompt</button></div>
+      <p class="melding ok" id="kopieer-melding" aria-live="polite"></p>
+      <p class="uitleg">Het gaat om jouw lesmateriaal. Plak er geen leerlingwerk of namen bij. Wat de chat voorstelt, lees je zelf na: jij beslist welke vraag op het blad komt.</p>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p><a href="../../index.html">&larr; Terug naar start</a> · <a href="../../methodes.html#open-schema">De methode: schema's met een open rij</a></p>
+    <h2>Bronnen</h2>
+    <p>Fiorella, L., &amp; Mayer, R. E. (2016). Eight ways to promote generative learning. <em>Educational Psychology Review, 28</em>, 717-741. <a href="https://doi.org/10.1007/s10648-015-9348-9">doi:10.1007/s10648-015-9348-9</a></p>
+    <p>Chi, M. T. H., &amp; Wylie, R. (2014). The ICAP framework: Linking cognitive engagement to active learning outcomes. <em>Educational Psychologist, 49</em>(4), 219-243. <a href="https://doi.org/10.1080/00461520.2014.965823">doi:10.1080/00461520.2014.965823</a> (tabel 1, p. 221)</p>
+    <p>Cornell Learning Strategies Center. <a href="https://lsc.cornell.edu/wp-content/uploads/2016/10/Cornell-NoteTaking-System.pdf"><em>The Cornell Note-taking System</em></a>, naar W. Pauk, <em>How to Study in College</em> (7e druk, 2001).</p>
+    <p>Alle bronnen bekeken op 12/12/2026. Het voorbeeld is verzonnen voor deze tool. De open rij met een hintvraag en de zelfcheck rood-oranje-groen komen uit mijn eigen geschiedenisles.</p>
+    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+  <script src="../../data/contact.js"></script>
+  <script src="../../feedback.js"></script>
+</body>
+</html>
