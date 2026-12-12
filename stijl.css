@@ -418,3 +418,17 @@ body > * { position: relative; z-index: 1; }
   .figuren li:hover { transform: translateY(-8px) rotate(6deg) scale(1.1); }
 }
 @media print { .figuren { display: none; } }
+
+/* 18. Figuurtjes als decor, spaarzaam verspreid ---------------------------- */
+.kop-deco { display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.kop-deco h2 { margin-bottom: .5em; }
+.deco-inline { width: 4.5rem; height: 4.5rem; flex: none; margin-bottom: .6rem; transform: rotate(5deg); pointer-events: none; }
+.deco-zij { float: right; width: 6.5rem; height: 6.5rem; margin: 0 0 .8rem 1.6rem; transform: rotate(-5deg); pointer-events: none; }
+.komt-later, .over-mij { display: flow-root; }
+@media (max-width: 520px) { .deco-zij { width: 4.5rem; height: 4.5rem; margin-left: 1rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes zweef { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  .deco-inline, .deco-zij { animation: zweef 5s ease-in-out infinite; }
+  .deco-zij { animation-duration: 6.5s; animation-delay: -2s; }
+}
+@media print { .deco-inline, .deco-zij { display: none; } }

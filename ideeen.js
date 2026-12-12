@@ -63,7 +63,10 @@
     gevonden.forEach((t, n) => lijst.append(kaart(t, n)));
     if (!gevonden.length) {
       const li = maak('li', 'leeg-kaart');
-      li.append(maak('p', 'kicker', 'Binnenkort'), maak('p', '', 'Hier komen ideeën, voorbeelden en infographics uit mijn geschiedenisklas. Kijk intussen bij de tools en de tips.'));
+      const bol = document.createElement('img');
+      bol.className = 'deco-zij'; bol.src = 'decor/wereldbol.svg'; bol.alt = ''; bol.width = 96; bol.height = 96;
+      bol.setAttribute('aria-hidden', 'true');
+      li.append(bol, maak('p', 'kicker', 'Binnenkort'), maak('p', '', 'Hier komen ideeën, voorbeelden en infographics uit mijn geschiedenisklas. Kijk intussen bij de tools en de tips.'));
       lijst.append(li);
     }
   }
