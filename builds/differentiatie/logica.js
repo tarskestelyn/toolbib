@@ -28,7 +28,7 @@
       tip: 'Uitdaging is dieper op hetzelfde doel, niet meer van hetzelfde.',
     },
     buso: {
-      naam: 'Buitengewoon secundair (BuSO)',
+      naam: 'BuSO',
       instap: ['Eén opdracht per kaart, met pictogram', 'Stappenkaart in eenvoudige taal', 'Voordoen, samen doen, alleen doen', 'Timer zichtbaar op het bord'],
       kern: ['Afvinklijstje per stap', 'Vaste plek en vast materiaal'],
       uitdaging: ['Help een klasgenoot met de stappenkaart', 'Doe de taak in een nieuwe situatie (andere ruimte, ander materiaal)'],

@@ -4,7 +4,7 @@
 // Gewone <script>, geen module: zo werkt index.html ook als je het bestand gewoon dubbelklikt.
 
 window.TOOLBIB_ZELF = {
-  NIVEAUS: ['Kleuter', 'Lager', 'Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'Buitengewoon secundair (BuSO)', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Leerkrachten'],
+  NIVEAUS: ['Kleuter', 'Lager', 'Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'BuSO', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Leerkrachten'],
   TAKEN: ['Instructie', 'Oefenen', 'Klasgesprek', 'Klasactiviteit', 'Evaluatie en feedback', 'Lesvoorbereiding', 'Klasorganisatie'],
 
   tools: [
