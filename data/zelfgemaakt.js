@@ -9,6 +9,7 @@ window.TOOLBIB_ZELF = {
   tools: [
     {
       id: 'ai-gesprek',
+      tijd: 'Eerste keer ongeveer 10 minuten: de tool lezen en testen met een eigen gesprek.',
       titel: 'Check je AI-gesprek',
       pagina: 'zelf/ai-gesprek/index.html',
       probleem: 'Leerlingen leveren een mooi AI-interview in, maar wie stelde de vragen? Het eindproduct toont het denkwerk niet.',
@@ -31,6 +32,7 @@ window.TOOLBIB_ZELF = {
     },
     {
       id: 'tijdsbesef',
+      tijd: 'Eerste keer ongeveer 15 minuten om te testen; in de klas ongeveer 10 minuten.',
       titel: 'Hoe ver is lang geleden?',
       pagina: 'zelf/tijdsbesef/index.html',
       beeld: 'zelf/tijdsbesef/beelden/mammoet.svg',
@@ -54,6 +56,7 @@ window.TOOLBIB_ZELF = {
     },
     {
       id: 'mag-dit',
+      tijd: 'Eerste keer ongeveer 5 minuten: de vragen doorlopen met een tool die je al kent.',
       titel: 'Mag dit met leerlingen?',
       pagina: 'mag-dit.html',
       probleem: 'Je wil een AI-tool gebruiken in de klas, maar weet niet of dat mag met de leeftijd van je leerlingen en hun gegevens.',

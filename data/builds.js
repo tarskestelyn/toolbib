@@ -12,6 +12,7 @@ window.TOOLBIB_BUILDS = {
       probleem: 'Differentiëren klinkt goed, maar wie maakt elke les drie versies?',
       watDoetHet: 'Van één lesdoel naar een les met een checkvraag en drie routes (instap, kern, uitdaging), met tijdsverdeling, routekaarten om af te drukken en een handleiding "zo doe ik het".',
       voorWie: ['Lager', 'Secundair', 'Buitengewoon secundair (BuSO)', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Praktijkvakken'],
+      tijd: 'Eerste keer ongeveer 30 minuten om te leren en te testen; daarna ongeveer 15 minuten per les.',
       handleiding: 'builds/differentiatie/index.html#handleiding',
       bronnen: [
         ['NRO-leidraad Differentiatie (2021)', 'https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf'],

@@ -466,3 +466,12 @@ form.vragen legend::before { content: counter(q) ". "; }
 @media (prefers-reduced-motion: no-preference) { .hero-pijl { animation: zweef 2.4s ease-in-out infinite; } }
 @media print { .hero { display: none; } }
 @media (max-width: 640px) { .hero video { aspect-ratio: 4 / 3; } .hero-pijl { display: none; } }
+
+/* 21. Eerlijk gezegd, AI-regels en tijdschatting ---------------------------- */
+.tijd { font-size: .95rem; border-left: 5px solid var(--geel); padding-left: .7rem; }
+.afspraak { max-width: 48rem; margin: 0 0 2.2rem; padding: 1rem 0 0; background: var(--krabbel-geel) no-repeat left top / 12rem 12px; }
+.afspraak h2 { font-size: 1.5rem; margin: .4rem 0 .4rem; }
+.afspraak ul, .afspraak ol, .ai-regels { padding-left: 1.3rem; }
+.afspraak li, .ai-regels li { margin: 0 0 .4rem; }
+.inhoud-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 2rem; font-weight: 700; }
+.ai-regels { max-width: 44rem; font-size: 1.05rem; }

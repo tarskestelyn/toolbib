@@ -49,6 +49,7 @@
       const probleem = maak('p', 'probleem');
       probleem.append(maak('strong', '', 'Probleem: '), t.probleem);
       const wat = maak('p', '', t.watDoetHet);
+      const tijd = t.tijd ? maak('p', 'tijd', `Tijd (mijn schatting): ${t.tijd}`) : null;
       const privacy = maak('p', `privacy-${t.privacy.kleur}`, `Mag dit met leerlingen? ${t.privacy.kleur[0].toUpperCase() + t.privacy.kleur.slice(1)}: ${t.privacy.uitleg}`);
       const probeer = maak('a', 'knop', 'Probeer het');
       probeer.href = t.pagina;
@@ -68,7 +69,7 @@
         leerling.title = 'Opent de tool in een nieuw tabblad, zonder uitleg voor de leerkracht';
         knoppen.append(' ', leerling);
       }
-      const delen = [h, labels, probleem, wat, kennisBlok(t.kennis)];
+      const delen = [h, labels, probleem, wat, ...(tijd ? [tijd] : []), kennisBlok(t.kennis)];
       if (t.aiEvaluatie) {
         const ai = maak('p', 'ai-evaluatie');
         ai.append(maak('strong', '', 'AI en evaluatie: '), t.aiEvaluatie);
