@@ -8,6 +8,7 @@
   <title>Hoe ver is lang geleden? · Tars' Toolbib</title>
   <meta name="description" content="Een tijdlijn op ware schaal: schat eerst, kijk dan hoe ver gebeurtenissen echt uit elkaar liggen. Met een touw-tijdlijn voor in de klas.">
   <link rel="stylesheet" href="../../stijl.css">
+  <script src="../venster.js"></script>
   <style>
     /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
     .stap { color: var(--inkt-zacht); font: 800 .95rem var(--titel); margin: 0; }
@@ -69,13 +70,14 @@
 </head>
 <body>
   <header class="kop">
-    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">weektool #1</span></p>
-    <nav class="hoofdnav" aria-label="Rubrieken"><a href="../../index.html#verken" aria-current="page">Tools</a> <a href="../../tips.html">Tips &amp; tricks</a> <a href="../../ideeen.html">Ideeën</a></nav>
+    <p class="label alleen-leerkracht"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">weektool #1</span></p>
+    <nav class="hoofdnav alleen-leerkracht" aria-label="Rubrieken"><a href="../../index.html#verken" aria-current="page">Tools</a> <a href="../../tips.html">Tips &amp; tricks</a> <a href="../../ideeen.html">Ideeën</a></nav>
     <p class="kicker">Geschiedenis?</p>
     <h1>Hoe ver is <span class="accent">lang geleden</span>?</h1>
     <span class="krabbel" aria-hidden="true"></span>
-    <p class="intro"><strong>Het probleem:</strong> voor veel leerlingen is "vroeger" één grote hoop. Piramides, Romeinen en ridders liggen in hun hoofd even ver weg. Deze tijdlijn staat op ware schaal: eerst schat je, dan zie je hoe het echt zit.</p>
-    <p class="meta">
+    <p class="intro alleen-leerling">Wanneer gebeurde wat? Schat eerst zelf, dan zie je op een tijdlijn op ware schaal hoe ver het echt uit elkaar ligt. Je zal versteld staan.</p>
+    <p class="intro alleen-leerkracht"><strong>Het probleem:</strong> voor veel leerlingen is "vroeger" één grote hoop. Piramides, Romeinen en ridders liggen in hun hoofd even ver weg. Deze tijdlijn staat op ware schaal: eerst schat je, dan zie je hoe het echt zit.</p>
+    <p class="meta alleen-leerkracht">
       <span class="tag">Lager onderwijs (3e graad)</span>
       <span class="tag">Secundair 1e en 2e graad</span>
       <span class="tag">Geschiedenis</span>
@@ -84,12 +86,14 @@
   </header>
 
   <main>
-    <aside class="privacykaart" aria-labelledby="privacy-titel">
+    <div id="klasbalk" class="klasbalk alleen-leerkracht"></div>
+
+    <aside class="privacykaart alleen-leerkracht" aria-labelledby="privacy-titel">
       <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
       <p>Geen account, geen login, geen tracking. Er wordt niets opgeslagen of verstuurd: alles blijft in de browser, en na herladen is alles weg. Vul geen namen van leerlingen in bij "eigen gebeurtenissen". Getoetst aan <a href="../../mag-dit.html">Mag dit met leerlingen?</a></p>
     </aside>
 
-    <section class="kennis-blok" aria-labelledby="kennis-titel">
+    <section class="kennis-blok alleen-leerkracht" aria-labelledby="kennis-titel">
       <h2 id="kennis-titel">Voor jou als leerkracht</h2>
       <dl class="kennis">
         <dt>Waarom dit werkt</dt>
@@ -148,6 +152,7 @@
           <input type="number" id="lengte" min="1" max="100" step="0.5" value="10" inputmode="decimal">
         </label>
       </div>
+      <p class="alleen-leerling notitie-leerling">Typ geen namen van mensen. Alles blijft op dit toestel en is weg als je de pagina herlaadt.</p>
       <form id="eigen" class="rij geen-print">
         <label>Eigen gebeurtenis (bv. uit je les)
           <input type="text" id="eigen-titel" maxlength="60" autocomplete="off" placeholder="bv. Slag bij Kortrijk">
@@ -174,8 +179,8 @@
   <footer class="voet">
     <h2>Bronnen</h2>
     <ul class="bronnen" id="bronnen"></ul>
-    <p>Didactiek: GO! <a href="https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis">Visietekst geschiedenis</a> (leerlijn chronologisch bewustzijn en historische tijd; een tijdlijn met gebeurtenissen uit verschillende periodes als oefening). Alle bronnen bekeken op 12/12/2026.</p>
-    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+    <p class="alleen-leerkracht">Didactiek: GO! <a href="https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis">Visietekst geschiedenis</a> (leerlijn chronologisch bewustzijn en historische tijd; een tijdlijn met gebeurtenissen uit verschillende periodes als oefening). Alle bronnen bekeken op 12/12/2026.</p>
+    <p class="alleen-leerkracht">Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
   </footer>
 
   <script src="logica.js"></script>
