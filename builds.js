@@ -24,6 +24,7 @@
     const pr = maak('p', 'probleem');
     pr.append(maak('strong', '', 'Probleem: '), b.probleem);
     const wat = maak('p', '', b.watDoetHet);
+    const tijd = b.tijd ? maak('p', 'tijd', `Tijd (mijn schatting): ${b.tijd}`) : null;
     const status = maak('p', 'build-status', b.status);
     const priv = maak('p', `privacy-${b.privacy.kleur}`, `Mag dit met leerlingen? ${b.privacy.kleur[0].toUpperCase() + b.privacy.kleur.slice(1)}: ${b.privacy.uitleg}`);
     const bron = maak('p', 'bron');
@@ -40,7 +41,7 @@
     const hl = maak('a', 'knop-zacht', 'Zo doe ik het');
     hl.href = b.handleiding;
     knoppen.append(demo, ' ', hl);
-    art.append(h, labels, pr, wat, status, priv, bron, knoppen);
+    art.append(h, labels, pr, wat, ...(tijd ? [tijd] : []), status, priv, bron, knoppen);
     li.append(art);
     lijst.append(li);
   }
