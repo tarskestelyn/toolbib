@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vraaganalyse · Tars' Toolbib</title>
+  <meta name="description" content="Lees een export van Google Forms of Microsoft Forms in, lokaal in je browser. Zie per vraag hoeveel leerlingen juist hadden, welke sleutel fout kan zijn en of twee versies even zwaar waren.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .kiezen { display: grid; gap: 1.1rem; max-width: 42rem; margin: 1rem 0; }
+    .kiezen label { display: block; font-weight: 700; margin-bottom: .3rem; }
+    .kiezen input[type=file] { font: inherit; padding: .6rem; border-radius: var(--radius); background: rgba(255, 255, 255, .6); width: 100%; max-width: 32rem; min-height: 2.75rem; }
+    .kiezen .hint { font-size: .95rem; color: var(--inkt-zacht); margin: .25rem 0 0; }
+    .of { font: 400 1.2rem var(--marker); color: var(--rood); margin: .4rem 0; }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; }
+    .melding.ok { color: var(--groen-tekst); }
+    .knoppen { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0; }
+    .rol { overflow-x: auto; max-width: 100%; margin: .6rem 0 1.2rem; }
+    .rol:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+    table.va { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    .va caption { text-align: left; font: 800 1.15rem var(--titel); padding: .3rem 0 .5rem; }
+    .va th { font: 800 .95rem var(--titel); text-align: left; padding: .45rem .5rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 10px; vertical-align: bottom; }
+    .va td { padding: .45rem .5rem; border-bottom: 2px dashed rgba(20, 33, 61, .22); vertical-align: top; }
+    .va td.getal, .va th.getal { text-align: right; white-space: nowrap; }
+    .va .kopvraag { min-width: 14rem; max-width: 26rem; }
+    .va .signalen { min-width: 13rem; max-width: 20rem; }
+    .deel-tag { display: block; font-size: .82rem; color: var(--inkt-zacht); margin-top: .15rem; }
+    #sleutel-blok, #uitslag-blok, #anoniem-blok { max-width: var(--breed); }
+    .va tr.let-op td { background: var(--rood-licht); }
+    .va input[type=text], .va select { font: inherit; padding: .35rem .45rem; border: 2px solid var(--inkt); border-radius: 8px; background: var(--wit); min-height: 2.5rem; max-width: 14rem; }
+    .balk { display: inline-block; vertical-align: middle; width: 5rem; height: .7rem; border: 2px solid var(--inkt); border-radius: 6px; margin-left: .4rem; background: var(--wit); overflow: hidden; }
+    .balk span { display: block; height: 100%; background: var(--inkt-zacht); }
+    .signaal { display: block; margin: .1rem 0; }
+    .signaal-sleutel { color: var(--rood-tekst); font-weight: 700; }
+    .signaal-klein, .signaal-ok { color: var(--inkt-zacht); }
+    .weg-lijst { padding-left: 1.2rem; }
+    .weg-lijst li { margin: .3rem 0; }
+    .doorstreept { text-decoration: line-through; color: var(--rood-tekst); }
+    .uitleg-kaart { max-width: 46rem; padding: .9rem 1.1rem; margin: 1rem 0; border-radius: 3px 3px 16px 3px; background: #FFFBEA; box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); }
+    .uitleg-kaart h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+    .uitleg-kaart p { margin: .3rem 0; }
+    .herkomst { display: inline-block; font-size: .8rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; border: 2px solid var(--inkt); margin-right: .3rem; white-space: nowrap; }
+    .herkomst-onderzoek { background: var(--groen-licht); }
+    .herkomst-richting { background: var(--oranje-licht); }
+    .herkomst-aanname { background: var(--wit); border-style: dashed; }
+    .drempels { list-style: none; padding: 0; max-width: 50rem; }
+    .drempels li { margin: .5rem 0; }
+    details.opties { margin-top: .3rem; }
+    details.opties summary { cursor: pointer; font-size: .9rem; text-decoration: underline; min-height: 1.6rem; }
+    details.opties table { margin-top: .4rem; font-size: .9rem; }
+    .samenvatting { font-size: 1.05rem; }
+    .stappen { padding-left: 1.3rem; max-width: 46rem; }
+    .stappen li { margin: .35rem 0; }
+    .twee-kol { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem; max-width: 58rem; }
+    .voorbeeld-label { font: 400 1.05rem var(--marker); color: var(--rood); }
+    @media print {
+      .kop, .privacykaart, .kennis-blok, #kies, #sleutel-blok, #export-blok, .voet, .knoppen, details.opties summary { display: none !important; }
+      .va tr.let-op td { background: none; }
+      .va tr.let-op td:first-child::before { content: "! "; }
+      .rol { overflow: visible; }
+    }
+  </style>
+</head>
+<body data-tool="1">
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <header class="kop">
+    <a class="terug" href="../../index.html">&larr; Terug naar start</a>
+    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="../../digitale-tools.html" aria-current="page">Mijn tools</a> <a href="../../methodes.html">Methodes</a> <a href="../../ai.html">AI in de klas</a> <a href="../../ideeen.html">Uit mijn klas</a> <a href="../../andere-tools.html">Andere tools</a> <a href="../../over-mij.html">Over mij</a> <a class="nav-knop" href="../../samenwerken.html">Samenwerken?</a></nav>
+    <p class="kicker">Toets nakijken?</p>
+    <h1>Vraag<span class="accent">analyse</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro"><strong>Het probleem:</strong> twee versies van een toets scoren verschillend, of één vraag loopt slecht. Een gemiddelde toont niet waarom. Deze tool leest een export van Google Forms of Microsoft Forms in en toont per vraag hoeveel leerlingen juist hadden, of sterke leerlingen het beter deden dan zwakke, en welke sleutel je best nakijkt. Alles gebeurt in je browser. Er zit geen AI in.</p>
+    <p class="meta">
+      <span class="tag">Secundair</span>
+      <span class="tag">Hoger onderwijs</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Evaluatie en feedback</span>
+    </p>
+  </header>
+
+  <main id="inhoud">
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser. Er wordt niets verstuurd.</p></noscript>
+
+    <aside class="privacykaart" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Oranje.</h2>
+      <p>De demo werkt met verzonnen gegevens en kan altijd. Wil je echte resultaten inladen, vraag dan eerst akkoord aan je school (de functionaris voor gegevensbescherming). De tool zelf stuurt niets door en bewaart niets: je bestand blijft op je computer, en na herladen is alles weg. Namen, e-mailadressen, tijdstippen en open antwoorden gooit ze weg voor er iets op het scherm komt.</p>
+    </aside>
+
+    <section class="kennis-blok" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>Per vraag kijken naar hoeveel leerlingen juist hadden en of sterke leerlingen het beter deden dan zwakke, heet itemanalyse. Het toont wat een gemiddelde verbergt: een vraag die iedereen juist heeft, een vraag die niemand juist heeft, of een vraag waar de zwakke groep beter scoort dan de sterke. Dat laatste wijst vaak op een fout in de sleutel (<a href="https://www.schreyerinstitute.psu.edu/pdf/GuideToItemAnalysis.pdf">Tobin, 2024</a>; <a href="https://www.washington.edu/assessment/scanning-scoring/scoring/item-analysis/">University of Washington</a>).</dd>
+        <dt>Uit mijn klas</dt>
+        <dd>Twee examenversies scoorden duidelijk verschillend. Per deel bekeken zat het verschil bijna helemaal in de waar of niet waar-vragen: de ene versie had meer niet-ware stellingen, en die vragen ook een verbetering. Bij een kaartvraag deden de sterke leerlingen het slechter dan de zwakke. Of die sleutel echt fout was, heb ik nog niet uitgezocht. De demo hieronder bootst die situatie na met verzonnen gegevens.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>Of een sleutel echt fout is: kijk naar de vraag zelf. Of je een vraag schrapt of compenseert, en wat het examenreglement daarover zegt. De tool wijst vragen aan om na te kijken. Wat je ermee doet, beslis je zelf.</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Bij kleine groepen: onder 20 leerlingen zijn de cijfers wankel. Bij open vragen: die gooit de tool weg, want antwoorden kunnen herkenbaar zijn. Bij vragen met deelpunten telt een vraag enkel als juist met alle punten.</dd>
+      </dl>
+    </section>
+
+    <section id="kies" class="blok" aria-labelledby="kies-titel">
+      <h2 id="kies-titel"><span class="stapnr" aria-hidden="true">1</span> Kies je bestand</h2>
+      <div class="knoppen">
+        <button type="button" class="knop" id="demo">Probeer met verzonnen gegevens</button>
+      </div>
+      <p class="of">of je eigen export</p>
+      <div class="kiezen">
+        <div>
+          <label for="bestand-a">Versie A, of je enige versie</label>
+          <input type="file" id="bestand-a" accept=".csv,.tsv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="hint-bestand">
+        </div>
+        <div>
+          <label for="bestand-b">Versie B (niet verplicht)</label>
+          <input type="file" id="bestand-b" accept=".csv,.tsv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="hint-bestand">
+        </div>
+        <p class="hint" id="hint-bestand">CSV van Google Forms of Excel (.xlsx) van Microsoft Forms. Heeft je bestand een kolom "Versie", dan splitst de tool zelf. Je bestand verlaat je computer niet. Wil je dat zelf zien: zet je wifi uit en kies dan je bestand.</p>
+      </div>
+      <div class="knoppen">
+        <button type="button" class="knop" id="lees">Lees in en anonimiseer</button>
+      </div>
+      <p class="melding" id="melding" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="anoniem-blok" class="blok" aria-labelledby="anoniem-titel" hidden>
+      <h2 id="anoniem-titel" tabindex="-1"><span class="stapnr" aria-hidden="true">2</span> Wat de tool weggooide</h2>
+      <div id="voorbeeld"></div>
+      <div id="weg"></div>
+      <div class="uitleg-kaart">
+        <h3>Een volgnummer is nog geen anonimiteit</h3>
+        <p>Vervang je een naam door een nummer, dan kan wie de lijst heeft het nummer nog altijd aan een leerling koppelen. Zulke gegevens blijven persoonsgegevens (<a href="https://edpb.europa.eu/news/news/2025/edpb-adopts-pseudonymisation-guidelines-and-paves-way-improve-cooperation_en">EDPB, 2025</a>). Ook zonder naam kan een rij iemand verraden: het tijdstip van indienen, een klasnummer, of een open antwoord over een eigen ervaring.</p>
+        <p>Daarom houdt de tool enkel de antwoorden op gesloten vragen, haalt ze de rijen door elkaar en toont ze nergens een rij per leerling. Je ziet enkel totalen per vraag. Zelfs totalen kunnen een uitschieter verraden (<a href="https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf">EDPB, 2026, ontwerprichtlijnen, §76</a>), dus aantallen onder 3 staan er als "&lt;3".</p>
+      </div>
+    </section>
+
+    <section id="sleutel-blok" class="blok" aria-labelledby="sleutel-titel" hidden>
+      <h2 id="sleutel-titel"><span class="stapnr" aria-hidden="true">3</span> Sleutel en delen</h2>
+      <p>Kies per vraag het juiste antwoord, en geef ze een deel (bijvoorbeeld "Kaart" of "Waar of niet waar"). Zo vergelijkt de tool twee versies per deel. Een vraag die je niet wil meetellen, zet je op "Niet meetellen".</p>
+      <div id="sleutels"></div>
+      <datalist id="delen-lijst"></datalist>
+      <div class="knoppen">
+        <button type="button" class="knop" id="analyseer">Toon de analyse</button>
+      </div>
+      <p class="melding" id="melding-sleutel" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="uitslag-blok" class="blok" aria-labelledby="uitslag-titel" hidden>
+      <h2 id="uitslag-titel" tabindex="-1"><span class="stapnr" aria-hidden="true">4</span> Per vraag</h2>
+      <div id="uitslag"></div>
+      <div id="vergelijk"></div>
+      <h3>Hoe je de getallen leest</h3>
+      <p>Bij elk getal staat waar de grens vandaan komt: <span class="herkomst herkomst-onderzoek">onderzoek</span> <span class="herkomst herkomst-richting">richting uit vakliteratuur</span> <span class="herkomst herkomst-aanname">eigen keuze</span></p>
+      <ul class="drempels" id="drempels"></ul>
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="druk">Druk het overzicht af</button>
+        <button type="button" class="knop-zacht" id="wis">Alles wissen</button>
+      </div>
+    </section>
+
+    <section id="export-blok" class="blok" aria-labelledby="export-titel">
+      <h2 id="export-titel"><span class="stapnr" aria-hidden="true">5</span> Zo exporteer je met zo weinig mogelijk persoonsgegevens</h2>
+      <div class="twee-kol">
+        <div>
+          <h3>Google Forms</h3>
+          <ol class="stappen">
+            <li>Open je formulier en klik bovenaan op <strong>Antwoorden</strong>.</li>
+            <li>Klik op de drie puntjes (Meer) en kies <strong>Antwoorden downloaden (.csv)</strong>.</li>
+            <li>Laad het bestand hier in. De kolommen met e-mailadres, naam en tijdstempel vallen meteen weg.</li>
+            <li>Volgende keer: zet <strong>E-mailadressen verzamelen</strong> uit als je ze niet nodig hebt (bij Instellingen).</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Microsoft Forms</h3>
+          <ol class="stappen">
+            <li>Open je quiz en ga naar het tabblad <strong>Antwoorden</strong> (in het Engels: Responses).</li>
+            <li>Kies <strong>Openen in Excel</strong> (Open in Excel) en bewaar het bestand.</li>
+            <li>Laad het .xlsx-bestand hier in. ID, naam, e-mail, tijden en feedback vallen meteen weg. De punten per vraag dienen als sleutel.</li>
+          </ol>
+        </div>
+      </div>
+      <p>Twee versies? Maak twee formulieren en laad ze als versie A en B, of zet in één bestand een kolom "Versie". Begin elke vraag met het deel tussen haakjes, bijvoorbeeld <em>[Kaart] Welke letter …</em>, dan vult de tool de delen zelf in.</p>
+      <p>Kies je achteraf toch voor een spreadsheet: verwijder de kolommen met naam en e-mail voor je het bestand doorgeeft aan een collega.</p>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p><a href="../../index.html">&larr; Terug naar start</a></p>
+    <h2>Bronnen</h2>
+    <p>Kelley, T. L. (1939). The selection of upper and lower groups for the validation of test items. <em>Journal of Educational Psychology</em>. <a href="https://doi.org/10.1037/h0057123">doi:10.1037/h0057123</a></p>
+    <p>Tobin, M. A. (2024). <a href="https://www.schreyerinstitute.psu.edu/pdf/GuideToItemAnalysis.pdf"><em>Guide to Item Analysis</em></a>. Schreyer Institute for Teaching Excellence, Penn State. Bekeken op 12/12/2026.</p>
+    <p>University of Washington, Office of Educational Assessment. <a href="https://www.washington.edu/assessment/scanning-scoring/scoring/item-analysis/"><em>Understanding Item Analyses</em></a>. Bekeken op 12/12/2026.</p>
+    <p>Europees Comité voor gegevensbescherming (2025). <a href="https://edpb.europa.eu/news/news/2025/edpb-adopts-pseudonymisation-guidelines-and-paves-way-improve-cooperation_en">Richtlijnen 01/2025 over pseudonimisering</a> (persbericht). Bekeken op 12/12/2026.</p>
+    <p>Europees Comité voor gegevensbescherming (2026). <a href="https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf">Guidelines 02/2026 on Anonymisation</a>, versie voor publieke consultatie. Bekeken op 12/12/2026.</p>
+    <p>Google. <a href="https://support.google.com/docs/answer/139706">Formulierantwoorden bekijken en beheren</a>. Microsoft. <a href="https://support.microsoft.com/en-us/forms/check-and-share-your-quiz-results">Check and share your quiz results</a>. Bekeken op 12/12/2026.</p>
+    <p>Demo: verzonnen testleerlingen en een verzonnen toets. Situatie uit mijn eigen klas, zonder echte gegevens.</p>
+    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+  <script src="../../data/contact.js"></script>
+  <script src="../../feedback.js"></script>
+</body>
+</html>
