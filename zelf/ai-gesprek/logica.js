@@ -77,7 +77,7 @@
     // Geen punten: enkel of je chat klaar is om te delen, en wat je eerst nog doet.
     const klaar = nogNiet === 0 && privacyOk;
     const eerst = [];
-    if (!privacyOk) eerst.push('Haal eerst alles weg waaraan iemand jou herkent, of begin een nieuwe chat zonder die gegevens. Deel de link pas daarna.');
+    if (!privacyOk) eerst.push('Haal eerst alles weg waaraan iemand jou herkent, of begin een nieuwe chat zonder die gegevens. Deel de link pas daarna. Twijfel je? Vraag het aan je leerkracht of een volwassene.');
     for (const l of telt) if (l.niveau === 'nognie') eerst.push(l.tip);
     let kop;
     if (!privacyOk) kop = 'Nog niet delen: eerst je privacy.';

@@ -14,6 +14,12 @@
     .stap { color: var(--inkt-zacht); font: 800 .95rem var(--titel); margin: 0; }
     .vraag { font: 800 clamp(1.5rem, 4.5vw, 2.1rem)/1.15 var(--titel); margin: .3rem 0 1rem; }
     .schuif { width: 100%; height: 2.4rem; accent-color: var(--rood); cursor: pointer; }
+    .schuif::-webkit-slider-thumb { width: 2rem; height: 2rem; }
+    .schuif::-moz-range-thumb { width: 2rem; height: 2rem; }
+    select { max-width: 100%; }
+    .rij label { max-width: 100%; }
+    .eigen-melding, .lengte-melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; margin: .3rem 0 0; }
+    .print-alleen { display: none; }
     .gok { font: 800 clamp(2.4rem, 8vw, 3.6rem)/1 var(--titel); margin: .4rem 0 1rem; font-variant-numeric: tabular-nums; }
     .gok span { color: var(--rood-tekst); background: linear-gradient(transparent 60%, var(--geel) 60%, var(--geel) 92%, transparent 92%); padding: 0 .1em; }
     .balk { position: relative; height: 4.8rem; margin: 1.6rem 1.8rem 2.4rem; border-bottom: 5px solid var(--inkt); border-radius: 3px; }
@@ -32,7 +38,7 @@
     .pin-echt i { height: 3.8rem; background: var(--rood); }
     .pin-alles i { height: 2.2rem; }
     .uitkomst { font-size: 1.15rem; min-height: 1.6rem; }
-    .uitkomst strong { font-family: var(--marker); font-weight: 400; color: var(--rood); font-size: 1.5rem; margin-right: .3rem; }
+    .uitkomst strong { font-weight: 800; color: var(--rood-tekst); font-size: 1.35rem; margin-right: .3rem; }
     .knoppen { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
     #verrassingen { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem; margin: 1rem 0 1.5rem; }
     .wist { background: var(--geel); border-radius: 3px 3px 16px 3px; padding: 1rem 1.1rem; margin: 0; font: 800 1.1rem/1.3 var(--titel); box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); transform: rotate(-1.2deg); }
@@ -63,7 +69,8 @@
     td.getal, th.getal { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
     caption { text-align: left; color: var(--inkt-zacht); padding: .6rem 0; caption-side: bottom; font-size: .9rem; }
     @media print {
-      .kop, #schat, #vergelijk, .privacykaart, .voet, .knoppen, .rij, .geen-print { display: none !important; }
+      .kop, #schat, #vergelijk, .privacykaart, .kennis-blok, .klasbalk, .voet, .knoppen, .rij, .geen-print { display: none !important; }
+      .print-alleen { display: block; font-weight: 700; }
       .blok { border: 0; }
     }
   </style>
@@ -86,6 +93,7 @@
   </header>
 
   <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
     <div id="klasbalk" class="klasbalk alleen-leerkracht"></div>
 
     <aside class="privacykaart alleen-leerkracht" aria-labelledby="privacy-titel">
@@ -110,7 +118,7 @@
       <p class="stap" id="schat-teller"></p>
       <div class="vraag-rij"><img id="schat-beeld" class="vraag-beeld" alt="" hidden><p class="vraag" id="schat-vraag"></p></div>
       <div id="invoer">
-        <label for="schuif">Wanneer was dat volgens jou? Sleep of gebruik de pijltjestoetsen.</label>
+        <label for="schuif">Wanneer was dat volgens jou? Schuif het bolletje. Met een toetsenbord: pijltjes (10 jaar), PageUp en PageDown (500 jaar).</label>
         <input type="range" id="schuif" class="schuif" min="-3000" max="2026" step="10" value="0">
         <p class="gok" id="gok" aria-live="polite"></p>
       </div>
@@ -120,7 +128,7 @@
 
       <div class="knoppen">
         <button type="button" class="knop" id="check">Toon het echte jaar</button>
-        <button type="button" class="knop-zacht" id="volgende" hidden>Volgende</button>
+        <button type="button" class="knop" id="volgende" hidden>Volgende</button>
       </div>
 
       <div id="slot" hidden>
@@ -152,8 +160,9 @@
           <input type="number" id="lengte" min="1" max="100" step="0.5" value="10" inputmode="decimal">
         </label>
       </div>
+      <p class="lengte-melding geen-print" id="lengte-melding" aria-live="polite"></p>
       <p class="alleen-leerling notitie-leerling">Typ geen namen van mensen. Alles blijft op dit toestel en is weg als je de pagina herlaadt.</p>
-      <form id="eigen" class="rij geen-print">
+      <form id="eigen" class="rij geen-print" novalidate>
         <label>Eigen gebeurtenis (bv. uit je les)
           <input type="text" id="eigen-titel" maxlength="60" autocomplete="off" placeholder="bv. Slag bij Kortrijk">
         </label>
@@ -165,6 +174,8 @@
         </label>
         <button type="submit" class="knop-zacht">Toevoegen</button>
       </form>
+      <p class="eigen-melding geen-print" id="eigen-melding" aria-live="polite"></p>
+      <p class="print-alleen" id="print-touw"></p>
       <table>
         <caption class="geen-print">Gemeten vanaf het begin van het touw (links). Het einde is vandaag.</caption>
         <thead><tr><th>Gebeurtenis</th><th>Jaar</th><th class="getal">Knijper op</th></tr></thead>

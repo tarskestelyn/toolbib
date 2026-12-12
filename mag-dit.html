@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mag dit met leerlingen? · Tars' Toolbib</title>
-  <meta name="description" content="Vijf vragen om te zien of je een AI-tool met je leerlingen kan gebruiken, volgens Kenniscentrum Digisprong.">
+  <meta name="description" content="Een paar vragen om te zien of je een AI-tool met je leerlingen kan gebruiken, volgens Kenniscentrum Digisprong.">
   <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
@@ -16,19 +16,20 @@
     <p class="kicker">Twijfel je?</p>
     <h1>Mag dit met <span class="accent">leerlingen</span>?</h1>
     <span class="krabbel" aria-hidden="true"></span>
-    <p class="intro">Vijf vragen over een AI-tool. Je krijgt groen, oranje of rood, met de reden en wat je kan doen. Gebaseerd op Kenniscentrum Digisprong. Dit is geen juridisch advies: bij twijfel beslist de DPO van je school.</p>
+    <p class="intro">Een paar vragen over een AI-tool (de lijst past zich aan je antwoorden aan). Je krijgt groen, oranje of rood, met de reden en wat je kan doen. Gebaseerd op Kenniscentrum Digisprong. Dit is geen juridisch advies: bij twijfel beslist de DPO van je school.</p>
   </header>
 
   <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
     <form id="vragen" class="vragen">
       <fieldset>
-        <legend>1. Maken leerlingen zelf een account aan?</legend>
+        <legend>Maken leerlingen zelf een account aan?</legend>
         <label><input type="radio" name="account" value="ja" required> Ja</label>
         <label><input type="radio" name="account" value="nee"> Nee, ik gebruik de tool zelf of zonder login</label>
       </fieldset>
 
       <fieldset id="vraag-leeftijd">
-        <legend>2. Welke minimumleeftijd staat in de voorwaarden van de tool?</legend>
+        <legend>Welke minimumleeftijd staat in de voorwaarden van de tool?</legend>
         <label><input type="radio" name="minLeeftijd" value="geen"> Geen of weet ik niet</label>
         <label><input type="radio" name="minLeeftijd" value="13"> 13 jaar</label>
         <label><input type="radio" name="minLeeftijd" value="16"> 16 jaar</label>
@@ -36,7 +37,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>3. Hoe oud is je jongste leerling?</legend>
+        <legend>Hoe oud is je jongste leerling?</legend>
         <label class="getal">
           <input type="number" name="jongsteLeerling" min="3" max="25" value="14" required inputmode="numeric">
           jaar
@@ -44,14 +45,14 @@
       </fieldset>
 
       <fieldset>
-        <legend>4. Komen er gegevens over leerlingen in de tool?</legend>
+        <legend>Komen er gegevens over leerlingen in de tool?</legend>
         <p class="hint">Namen, schrijfwerk, punten, foto's, stemopnames, verslagen.</p>
         <label><input type="radio" name="persoonsgegevens" value="ja" required> Ja</label>
         <label><input type="radio" name="persoonsgegevens" value="nee"> Nee</label>
       </fieldset>
 
       <fieldset id="vraag-dpo">
-        <legend>5. Heeft je school (de DPO) deze tool goedgekeurd?</legend>
+        <legend>Heeft je school (de DPO) deze tool goedgekeurd?</legend>
         <label><input type="radio" name="dpoAkkoord" value="ja"> Ja</label>
         <label><input type="radio" name="dpoAkkoord" value="nee"> Nee of weet ik niet</label>
       </fieldset>

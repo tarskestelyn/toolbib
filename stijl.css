@@ -57,8 +57,9 @@ body {
     linear-gradient(90deg, rgba(20, 33, 61, .06) 1px, transparent 1px);
   background-size: 32px 32px;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
+html { overflow-x: clip; } /* decor mag de pagina niet breder maken: anders opent ze op een gsm uitgezoomd */
 /* Zachte kleurvlekken in de hoeken. */
 body::before, body::after {
   content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none;
@@ -67,7 +68,7 @@ body::before { width: 26rem; height: 26rem; top: -9rem; left: -9rem; background:
 body::after { width: 20rem; height: 20rem; top: 22rem; right: -8rem; background: var(--oranje-licht); opacity: .9; }
 
 h1, h2, h3 { font-family: var(--titel); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .5em; }
-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); }
+h1 { font-size: clamp(1.9rem, 7vw, 4.4rem); }
 h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
 h3 { font-size: 1.3rem; }
 p { margin: 0 0 1em; }
@@ -280,6 +281,7 @@ html.leerling .alleen-leerling { display: block; }
 .leerlingbalk { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem clamp(1rem, 4vw, 3rem); }
 .leerlingbalk-naam { font: 400 1.1rem var(--marker); color: var(--rood); }
 html.leerling body { font-size: 1.12rem; }
+@media (min-width: 1600px) { html.leerling { font-size: 125%; } }
 html.leerling h1 { margin-top: .2rem; }
 .notitie-leerling { font-size: .95rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 8px; padding-bottom: .3rem; max-width: 40rem; }
 html:fullscreen body { overflow: auto; }
@@ -418,3 +420,10 @@ body > * { position: relative; z-index: 1; }
   .figuren li:hover { transform: translateY(-8px) rotate(6deg) scale(1.1); }
 }
 @media print { .figuren { display: none; } }
+
+/* Mag dit met leerlingen: nummering volgt de zichtbare vragen (verborgen vragen tellen niet mee). */
+form.vragen { counter-reset: q; }
+form.vragen fieldset { counter-increment: q; }
+form.vragen legend::before { content: counter(q) ". "; }
+
+@media (max-width: 640px) { table.rubriek { display: block; overflow-x: auto; } }

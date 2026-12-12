@@ -99,7 +99,7 @@
           ? `Iedereen antwoordt tegelijk (wisbordje, kaartjes of vingers): "${check}"`
           : 'Eén vraag waarbij elk fout antwoord een typische fout toont. Iedereen antwoordt tegelijk (wisbordje, kaartjes of vingers).' },
       { id: 'routes', naam: 'Drie routes, zelfde doel', min: t.routes,
-        wat: 'Fout op de checkvraag: instap, bij jou aan de instructietafel. Juist: kern, zelfstandig. Kern af en juist: uitdaging. Na tien minuten check je de instapgroep opnieuw: wie het snapt, schuift door.' },
+        wat: 'Fout op de checkvraag: instap, bij jou aan de instructietafel. Juist: kern, zelfstandig. Kern af en juist: uitdaging. Check halverwege de routetijd de instapgroep opnieuw: wie het snapt, schuift door.' },
     ];
     if (t.pauze) fases.push({ id: 'pauze', naam: 'Pauze', min: t.pauze, wat: 'Leg ze halverwege de routes.' });
     fases.push({ id: 'afronden', naam: 'Samen afronden', min: t.afronden,

@@ -89,6 +89,8 @@
     scherm.addEventListener('click', volledigScherm);
     balk.append(naam, scherm);
     document.body.prepend(balk);
+    // In de voet (bronnen voor de leerkracht) worden links gewone tekst.
+    for (const a of document.querySelectorAll('.voet a[href]')) a.replaceWith(document.createTextNode(a.textContent));
     // Links naar de rest van de site blijven in het leerlingvenster dicht.
     for (const a of document.querySelectorAll('a[href]')) {
       const doel = new URL(a.href, location.href);
