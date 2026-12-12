@@ -265,3 +265,60 @@ dd { margin: .1rem 0 0; }
 .hoofdnav a:hover, .hoofdnav a[aria-current='page'] { background: var(--krabbel-geel) no-repeat left bottom / 100% 10px; }
 .idee-beeld { display: block; width: 100%; height: auto; margin: .4rem 0 .8rem; border-radius: 6px; }
 .leeg-kaart { grid-column: 1 / -1; max-width: 40rem; }
+
+/* 14. Klasbalk en leerlingvenster (zie zelf/venster.js) ------------------- */
+.alleen-leerling { display: none; }
+html.leerling .alleen-leerkracht { display: none !important; }
+html.leerling .alleen-leerling { display: block; }
+.klasbalk { max-width: 58rem; margin: 0 0 2.2rem; padding: .2rem 0 .2rem 1rem; border-left: 5px solid var(--geel); }
+.klasbalk:empty { display: none; }
+.klasbalk-titel { font: 400 1.35rem var(--marker); color: var(--rood); margin: 0; }
+.klasbalk-uitleg { margin: .2rem 0 .7rem; font-size: .98rem; max-width: 44rem; }
+.klasbalk-knoppen { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.klasbalk-melding { font-size: .9rem; color: var(--inkt-zacht); }
+.klasbalk-link { margin-top: .6rem; width: 100%; max-width: 36rem; font: inherit; font-size: .85rem; padding: .35rem .5rem; border: 2px dashed rgba(20, 33, 61, .3); border-radius: var(--los-2); background: transparent; color: var(--inkt-zacht); }
+.leerlingbalk { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem clamp(1rem, 4vw, 3rem); }
+.leerlingbalk-naam { font: 400 1.1rem var(--marker); color: var(--rood); }
+html.leerling body { font-size: 1.12rem; }
+html.leerling h1 { margin-top: .2rem; }
+.notitie-leerling { font-size: .95rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 8px; padding-bottom: .3rem; max-width: 40rem; }
+html:fullscreen body { overflow: auto; }
+@media print { .klasbalk, .leerlingbalk { display: none !important; } }
+.kaart-knoppen { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0 0; }
+.contact-adres { font-size: .95rem; color: var(--inkt-zacht); margin-left: .4rem; }
+.knoppen { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+
+/* 15. Speels decor: vliegtuigje, mok, digibord (eigen tekeningen in decor/) */
+/* Het vliegtuigje vliegt één keer over de pagina, achter de inhoud, en klikt nergens op. */
+html::after {
+  content: ''; position: fixed; z-index: 0; pointer-events: none;
+  top: 5.5rem; left: 0; width: 9rem; height: 3.7rem;
+  background: url('decor/vliegtuigje.svg') no-repeat center / contain;
+  transform: translateX(-12rem); opacity: 0;
+  animation: vlieg 9s cubic-bezier(.45, .05, .4, .95) 1.4s 1 both;
+}
+@keyframes vlieg {
+  0% { transform: translate(-12rem, 2rem) rotate(6deg); opacity: 1; }
+  30% { transform: translate(30vw, -1rem) rotate(-4deg); }
+  60% { transform: translate(62vw, 1.5rem) rotate(5deg); }
+  99% { transform: translate(calc(100vw + 2rem), -2rem) rotate(-6deg); opacity: 1; }
+  100% { transform: translate(calc(100vw + 2rem), -2rem); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html::after { display: none; } }
+html.leerling::after { display: none; }
+body > * { position: relative; z-index: 1; }
+
+.kop-decor { position: absolute; right: clamp(.5rem, 4vw, 4rem); top: 1.2rem; width: clamp(6.5rem, 12vw, 9.5rem); text-align: center; transform: rotate(5deg); pointer-events: none; }
+.kop-decor img { width: 100%; height: auto; display: block; }
+.kop-decor span { font: 400 .95rem/1.1 var(--marker); color: var(--rood); display: block; margin-top: .2rem; }
+.kop { position: relative; }
+@media (max-width: 760px) { .kop-decor { display: none; } }
+
+.voet-decor { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.4rem; }
+.voet-decor img { width: 9rem; height: auto; flex: none; }
+.voet-decor p { font: 400 1.35rem/1.2 var(--marker); color: var(--inkt); margin: 0; transform: rotate(-2deg); }
+@media print { html::after, .kop-decor, .voet-decor { display: none !important; } }
+.build-status { font-size: .92rem; color: var(--inkt-zacht); font-style: italic; }
+.builds-lijst { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.zelf-lijst h2 { margin: 0; font-size: 1.5rem; } .zelf-lijst h2 a { text-decoration: none; }
+.ai-evaluatie { font-size: .92rem; border-left: 5px solid var(--rood); padding-left: .7rem; }

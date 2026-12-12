@@ -3,10 +3,53 @@
 // Gewone <script>, geen module: zo werkt index.html ook als je het bestand gewoon dubbelklikt.
 
 window.TOOLBIB_ZELF = {
-  NIVEAUS: ['Kleuter', 'Lager', 'Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'Hoger onderwijs', 'Leerkrachten'],
+  NIVEAUS: ['Kleuter', 'Lager', 'Secundair 1e graad', 'Secundair 2e graad', 'Secundair 3e graad', 'Buitengewoon secundair (BuSO)', 'Volwassenenonderwijs (avond)', 'Hoger onderwijs', 'Leerkrachten'],
   TAKEN: ['Instructie', 'Oefenen', 'Klasgesprek', 'Klasactiviteit', 'Evaluatie en feedback', 'Lesvoorbereiding', 'Klasorganisatie'],
 
   tools: [
+    {
+      id: 'ai-gesprek',
+      titel: 'Check je AI-gesprek',
+      pagina: 'zelf/ai-gesprek/index.html',
+      probleem: 'Leerlingen leveren een mooi AI-interview in, maar wie stelde de vragen? Het eindproduct toont het denkwerk niet.',
+      watDoetHet: 'Leerlingen checken hun chat zelf aan vier lijnen (eigen vragen, bijvragen, eigen prompt, beeld) plus privacy, en krijgen tips voor ze de link delen. Met een rubriek om af te drukken.',
+      soort: 'nieuw',
+      niveaus: ['Secundair 2e graad', 'Secundair 3e graad', 'Hoger onderwijs'],
+      vakken: ['Alle vakken'],
+      taken: ['Evaluatie en feedback', 'Oefenen'],
+      didactischeBron: 'https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf',
+      kennis: {
+        waarom: 'TEQSA raadt aan om het leerproces zichtbaar te maken (denkwerk, keuzes, reflectie): dat kan AI minder goed nabootsen dan een eindproduct (Lodge e.a., 2023). Dat gaat over hoger onderwijs; de rubriek komt uit mijn eigen klas.',
+        jijBeoordeelt: 'De chat zelf en het cijfer. De tool geeft bewust geen punten. Of iets fraude is, beslis jij volgens het schoolreglement.',
+        nietVoor: 'Chatbots zonder deelfunctie, leerlingen die in meerdere chats werken, en leerlingen onder de minimumleeftijd van de chatbot.',
+      },
+      privacy: { kleur: 'groen', uitleg: 'Geen naam, niets opgeslagen of verstuurd. De chatbot zelf check je apart.' },
+      aiEvaluatie: 'Hier beoordeelt geen AI: leerlingen checken zichzelf, en jij beoordeelt de chat. Wil je een AI laten meekijken: enkel geanonimiseerde chats, en jij beslist. AI die leerresultaten evalueert, staat in de AI-verordening als hoog risico (bijlage III, punt 3b).',
+      leerlingvenster: true,
+      reel: 'zelf/ai-gesprek/REEL.md',
+      gemaakt: '2026-12-12',
+    },
+    {
+      id: 'nulregels',
+      titel: 'Nulregels: AI verbetert te mild',
+      pagina: 'zelf/nulregels/index.html',
+      probleem: 'Wie een chatbot laat meeverbeteren, krijgt vaak te milde scores: een halve punt voor één woord of een vraagteken.',
+      watDoetHet: 'Bouwt een verbeterprompt met nulregels, een modelantwoord als norm en een twijfelregel. Met een stappenplan voor volgnummers en een steekproef.',
+      soort: 'nieuw',
+      niveaus: ['Leerkrachten'],
+      vakken: ['Alle vakken'],
+      taken: ['Evaluatie en feedback'],
+      didactischeBron: 'https://arxiv.org/abs/2406.11102',
+      kennis: {
+        waarom: 'In een studie lagen AI-scores dichter bij die van de lesgevers als de AI het juiste antwoord en een rubriek kreeg (Golchin e.a., 2024, preprint, hoger onderwijs). De nulregels komen uit mijn eigen ervaring.',
+        jijBeoordeelt: 'De eindscore, de grensgevallen en de steekproef van minstens tien antwoorden. De AI stelt voor, jij beslist.',
+        nietVoor: 'Open of creatieve opdrachten waar een kort antwoord sterk kan zijn, handgeschreven toetsen, en wie de steekproef overslaat.',
+      },
+      privacy: { kleur: 'oranje', uitleg: 'De tool zelf bewaart niets. Met antwoorden van leerlingen werken kan, geanonimiseerd: geen namen, klas of herkenbare verhalen. Hou je een volgnummerlijst bij, dan blijft het een persoonsgegeven: maak afspraken met je school over welke AI-tool mag.' },
+      aiEvaluatie: 'AI stelt een score voor, jij beslist: nooit punten overnemen zonder steekproef. AI die leerresultaten evalueert, staat in de AI-verordening als hoog risico (bijlage III, punt 3b); of jouw gebruik daaronder valt, hangt af van hoe je het inzet, dus vraag het je school. Let op bias: AI kan taalfouten of een andere schrijfstijl (anderstaligen, dyslexie) bestraffen.',
+      reel: 'zelf/nulregels/REEL.md',
+      gemaakt: '2026-12-12',
+    },
     {
       id: 'tijdsbesef',
       titel: 'Hoe ver is lang geleden?',
@@ -26,6 +69,7 @@ window.TOOLBIB_ZELF = {
         nietVoor: 'Kleuters en de eerste jaren van het lager: jaartallen voor Christus zijn dan te abstract. Ook niet om exact te dateren: de mammoet-datum is afgerond.',
       },
       privacy: { kleur: 'groen', uitleg: 'Geen account, niets opgeslagen of verstuurd; alles blijft in de browser.' },
+      leerlingvenster: true,
       reel: 'zelf/tijdsbesef/REEL.md',
       gemaakt: '2026-12-12',
     },

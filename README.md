@@ -2,6 +2,8 @@
 
 AI-tools en tips voor leerkrachten, getest, met bron en privacycheck. Een project van Tars Kestelyn, leerkracht geschiedenis en lector digitale didactiek.
 
+Online: **https://tarstoolbib.github.io**
+
 - **Tools**: elke tool start bij een probleem uit de klas en werkt meteen in je browser. Geen account, er wordt niets opgeslagen of verstuurd.
 - **Tips & tricks met AI**: korte kaartjes met een probleem, wat je doet, de valkuil en een privacycheck.
 

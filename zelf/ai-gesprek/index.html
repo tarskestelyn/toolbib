@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check je AI-gesprek · Tars' Toolbib</title>
+  <meta name="description" content="Leerlingen checken hun gesprek met een chatbot voor ze het delen: eigen vragen, bijvragen, eigen prompt, beeld en privacy. Geen punten, wel tips.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <script src="../venster.js"></script>
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .vraagkaart { border: 0; margin: 0 0 1.8rem; padding: 0; }
+    .vraagkaart legend { font: 800 clamp(1.25rem, 3.6vw, 1.6rem)/1.2 var(--titel); margin-bottom: .7rem; padding: 0; }
+    .lijn { font: 400 1.05rem var(--marker); color: var(--rood); display: block; margin-bottom: .2rem; }
+    .keuzes { display: grid; gap: .55rem; max-width: 42rem; }
+    .keuze { display: flex; gap: .7rem; align-items: flex-start; padding: .65rem .8rem; border-radius: var(--los-2); background: rgba(255, 255, 255, .55); cursor: pointer; font-size: 1.05rem; }
+    .keuze input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--inkt); flex: none; }
+    .keuze:has(input:checked) { background: var(--geel); }
+    .keuze:has(input:focus-visible) { outline: 3px solid var(--inkt); outline-offset: 2px; }
+    .uitslag-kop { font: 800 clamp(1.5rem, 4.5vw, 2.1rem)/1.15 var(--titel); margin: .4rem 0 1rem; }
+    .uitslag-kop span { background: linear-gradient(transparent 60%, var(--geel) 60%, var(--geel) 92%, transparent 92%); }
+    .eerst { padding-left: 1.3rem; font-size: 1.08rem; }
+    .eerst li { margin: .35rem 0; }
+    .lijnen { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.2rem; margin: 1.2rem 0; }
+    .lijnen li { padding: .9rem 1rem; border-radius: 3px 3px 16px 3px; box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); background: #FFFBEA; }
+    .lijnen li:nth-child(odd) { transform: rotate(-.6deg); }
+    .lijnen li:nth-child(even) { transform: rotate(.5deg); }
+    .lijnen .niv { font: 400 1.2rem var(--marker); display: block; }
+    .niv-sterk { color: var(--groen-tekst, #1B6B4F); }
+    .niv-opweg { color: #9A5B00; }
+    .niv-nognie { color: var(--rood); }
+    .niv-nvt { color: var(--inkt-zacht); }
+    .lijnen h3 { font-size: 1.1rem; margin: .1rem 0 .3rem; }
+    .lijnen p { margin: 0; font-size: .98rem; }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; }
+    table.rubriek { border-collapse: collapse; width: 100%; margin-top: .8rem; font-size: .95rem; }
+    .rubriek th { font: 800 1rem var(--titel); text-align: left; padding: .5rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 12px; vertical-align: bottom; }
+    .rubriek td { padding: .5rem; border-bottom: 2px dashed rgba(20, 33, 61, .25); vertical-align: top; }
+    .rubriek td:first-child { font-weight: 700; white-space: nowrap; }
+    @media print {
+      .kop, .privacykaart, .kennis-blok, #check, .voet { display: none !important; }
+      #rubriek-blok { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="kop">
+    <p class="label alleen-leerkracht"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav alleen-leerkracht" aria-label="Rubrieken"><a href="../../index.html#verken" aria-current="page">Tools</a> <a href="../../builds.html">Builds</a> <a href="../../tips.html">Tips &amp; tricks</a> <a href="../../ideeen.html">Ideeën</a></nav>
+    <p class="kicker">AI-opdracht?</p>
+    <h1>Check je <span class="accent">AI-gesprek</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro alleen-leerling">Je moet je gesprek met een chatbot delen met je leerkracht. Kijk eerst zelf: zijn de vragen van jou, vroeg je door, en is je chat veilig om te delen? Vijf vragen, geen punten, wel tips.</p>
+    <p class="intro alleen-leerkracht"><strong>Het probleem:</strong> leerlingen leveren een mooi AI-interview in, maar wie stelde eigenlijk de vragen? Wie het eindproduct verbetert, ziet het denkwerk niet. Hier checken leerlingen hun gesprek zelf aan vier lijnen van een rubriek, plus privacy, voor ze de link delen.</p>
+    <p class="meta alleen-leerkracht">
+      <span class="tag">Secundair 2e en 3e graad</span>
+      <span class="tag">Hoger onderwijs</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Evaluatie en feedback</span>
+    </p>
+  </header>
+
+  <main>
+    <div id="klasbalk" class="klasbalk alleen-leerkracht"></div>
+
+    <aside class="privacykaart alleen-leerkracht" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
+      <p>Deze tool vraagt geen naam en bewaart of verstuurt niets: alleen aanvinken, en na herladen is alles weg. Let op: de chatbot zelf is een andere zaak. Check de minimumleeftijd en of je school hem toelaat met <a href="../../mag-dit.html">Mag dit met leerlingen?</a> Een gedeelde chatlink kan herkenbaar zijn: niet doorsturen en niet tonen in de klas.</p>
+    </aside>
+
+    <section class="kennis-blok alleen-leerkracht" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>TEQSA, de Australische toezichthouder voor hoger onderwijs, raadt aan om het leerproces zichtbaar te maken: denkwerk, keuzes en reflectie. Dat kan AI minder goed nabootsen dan een eindproduct (<a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf">Lodge e.a., 2023, propositie 3</a>). Let op: dat gaat over hoger onderwijs. De rubriek zelf komt uit mijn eigen klas.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>De chat zelf, en het cijfer. Deze tool geeft bewust geen punten: leerlingen kunnen zichzelf overschatten. Of iets fraude is, beslis jij volgens het schoolreglement. Een eerlijke kanttekening uit mijn klas: zo'n taak trekt het rapportcijfer op en zegt niet alles over wat leerlingen echt kennen.</dd>
+        <dt>AI en evaluatie: jij beslist</dt>
+        <dd>Hier beoordeelt geen AI: leerlingen checken zichzelf, en jij beoordeelt de chat. Wil je een AI laten meekijken, doe dat dan met geanonimiseerde chats (geen naam, klas of school erin) en beslis zelf. AI die leerresultaten evalueert, staat in de AI-verordening als hoog risico (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">bijlage III, punt 3b</a>).</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Bij chatbots zonder deelfunctie (check of je schoolversie die toelaat), en als leerlingen in meerdere chats werken en er één delen. Niet voor leerlingen onder de minimumleeftijd van de chatbot.</dd>
+      </dl>
+    </section>
+
+    <section id="check" class="blok" aria-labelledby="check-titel">
+      <h2 id="check-titel"><span class="stapnr" aria-hidden="true">1</span> Vijf vragen over je chat</h2>
+      <p class="alleen-leerling">Open je chat ernaast. Antwoord eerlijk: niemand ziet wat je hier aanvinkt.</p>
+      <form id="vragen" novalidate></form>
+      <p class="melding" id="melding" aria-live="polite"></p>
+      <div class="knoppen">
+        <button type="button" class="knop" id="bekijk">Bekijk mijn check</button>
+        <button type="button" class="knop-zacht" id="opnieuw" hidden>Opnieuw</button>
+      </div>
+    </section>
+
+    <section id="uitslag" class="blok" aria-labelledby="uitslag-titel" aria-live="polite" hidden>
+      <h2 id="uitslag-titel"><span class="stapnr" aria-hidden="true">2</span> Jouw check</h2>
+      <p class="uitslag-kop" id="uitslag-kop"></p>
+      <ol class="eerst" id="eerst"></ol>
+      <ul class="lijnen" id="lijnen"></ul>
+    </section>
+
+    <section id="rubriek-blok" class="blok alleen-leerkracht" aria-labelledby="rubriek-titel">
+      <h2 id="rubriek-titel"><span class="stapnr" aria-hidden="true">3</span> De rubriek om af te drukken</h2>
+      <p>Dezelfde vier lijnen, om zelf de chat te bekijken. Druk af met Ctrl+P (of Cmd+P): enkel de rubriek komt op papier.</p>
+      <table class="rubriek" id="rubriek"></table>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <h2>Bronnen</h2>
+    <p>Lodge, J. M., Howard, S., Bearman, M., Dawson, P. e.a. (2023). <a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf"><em>Assessment reform for the age of artificial intelligence</em></a>. TEQSA. Propositie 3 bekeken op 12/12/2026.</p>
+    <p>Rubriek: eigen praktijk in de geschiedenisklas, met verzonnen voorbeelden.</p>
+    <p class="alleen-leerkracht">Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
