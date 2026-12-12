@@ -58,7 +58,17 @@
         img.alt = '';
         art.append(img);
       }
-      art.append(h, labels, probleem, wat, kennisBlok(t.kennis), privacy, probeer);
+      const knoppen = maak('p', 'kaart-knoppen');
+      knoppen.append(probeer);
+      if (t.leerlingvenster) {
+        const leerling = maak('a', 'knop-zacht', 'Leerlingvenster ↗');
+        leerling.href = `${t.pagina}?leerling`;
+        leerling.target = '_blank';
+        leerling.rel = 'noopener noreferrer';
+        leerling.title = 'Opent de tool in een nieuw tabblad, zonder uitleg voor de leerkracht';
+        knoppen.append(' ', leerling);
+      }
+      art.append(h, labels, probleem, wat, kennisBlok(t.kennis), privacy, knoppen);
       li.append(art);
       lijst.append(li);
     }
@@ -72,8 +82,16 @@
   if (contact.mail) {
     const a = maak('a', 'knop', 'Mail me je probleem');
     a.href = `mailto:${contact.mail}?subject=${encodeURIComponent(contact.onderwerp || '')}`;
-    knopVak.append(a);
+    knopVak.append(a, ' ', maak('span', 'contact-adres', contact.mail));
   } else {
     knopVak.textContent = 'Contactadres volgt binnenkort.';
+  }
+  if (contact.instagram) {
+    const ig = maak('p', 'contact-ig');
+    const l = maak('a', 'knop-zacht', `Volg @${contact.instagram} op Instagram`);
+    l.href = `https://www.instagram.com/${encodeURIComponent(contact.instagram)}/`;
+    l.rel = 'noopener noreferrer';
+    ig.append(l);
+    knopVak.after(ig);
   }
 })();

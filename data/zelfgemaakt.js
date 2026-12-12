@@ -26,6 +26,7 @@ window.TOOLBIB_ZELF = {
         nietVoor: 'Kleuters en de eerste jaren van het lager: jaartallen voor Christus zijn dan te abstract. Ook niet om exact te dateren: de mammoet-datum is afgerond.',
       },
       privacy: { kleur: 'groen', uitleg: 'Geen account, niets opgeslagen of verstuurd; alles blijft in de browser.' },
+      leerlingvenster: true,
       reel: 'zelf/tijdsbesef/REEL.md',
       gemaakt: '2026-12-12',
     },

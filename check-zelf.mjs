@@ -77,6 +77,14 @@ for (const [i, t] of tools.entries()) {
   for (const v of ['waarom', 'jijBeoordeelt', 'nietVoor']) {
     if (!t.kennis || !t.kennis[v] || t.kennis[v].length < 30) fouten.push(`${naam}: kennis.${v} ontbreekt of is te kort (waarom het werkt, wat de leerkracht beoordeelt, waar het niet werkt)`);
   }
+  if (t.leerlingvenster) {
+    const html = existsSync(join(map, t.pagina)) ? readFileSync(join(map, t.pagina), 'utf8') : '';
+    if (!/<head>[\s\S]*<script src=["'](\.\.\/)*venster\.js["']>[\s\S]*<\/head>/.test(html)) fouten.push(`${naam}: leerlingvenster vraagt <script src="../venster.js"> in <head>`);
+    if (!/id=["']klasbalk["']/.test(html)) fouten.push(`${naam}: leerlingvenster vraagt <div id="klasbalk" class="klasbalk alleen-leerkracht">`);
+    for (const k of ['privacykaart', 'kennis-blok', 'hoofdnav']) {
+      if (new RegExp(`class=["']${k}(?![^"']*alleen-leerkracht)`).test(html)) fouten.push(`${naam}: .${k} moet ook de klasse alleen-leerkracht hebben (leerlingen zien die niet)`);
+    }
+  }
   if (!['nieuw', 'beter'].includes(t.soort)) fouten.push(`${naam}: 'soort' moet 'nieuw' of 'beter' zijn`);
   if (t.soort === 'beter' && !t.beterDan) fouten.push(`${naam}: zeg in 'beterDan' wat er beter is dan het bestaande`);
   for (const n of t.niveaus || []) if (!NIVEAUS.includes(n)) fouten.push(`${naam}: onbekend niveau '${n}'`);
