@@ -258,3 +258,10 @@ dd { margin: .1rem 0 0; }
 .kennis-blok h2 { font-size: 1.5rem; margin: .4rem 0 .2rem; }
 .kennis-blok .kennis dt { font-size: 1.3rem; }
 .kennis-blok .kennis dd { font-size: 1.05rem; }
+
+/* 13. Navigatie en Ideeën -------------------------------------------------- */
+.hoofdnav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: -1.6rem 0 2rem; font: 800 1.1rem var(--titel); }
+.hoofdnav a { text-decoration: none; padding-bottom: .3rem; }
+.hoofdnav a:hover, .hoofdnav a[aria-current='page'] { background: var(--krabbel-geel) no-repeat left bottom / 100% 10px; }
+.idee-beeld { display: block; width: 100%; height: auto; margin: .4rem 0 .8rem; border-radius: 6px; }
+.leeg-kaart { grid-column: 1 / -1; max-width: 40rem; }

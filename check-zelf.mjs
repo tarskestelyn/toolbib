@@ -133,6 +133,34 @@ for (const t of tools) {
   }
 }
 
+// Ideeën & infographics.
+{
+  const sb = { window: {} };
+  const ip = join(map, 'data/ideeen.js');
+  vm.runInNewContext(readFileSync(ip, 'utf8'), sb, { filename: ip });
+  const { SOORTEN, CONTEXTEN, ideeen } = sb.window.TOOLBIB_IDEEEN;
+  const bronMd = existsSync(join(map, 'ideeen/beelden/BRONNEN.md')) ? readFileSync(join(map, 'ideeen/beelden/BRONNEN.md'), 'utf8') : '';
+  const ids = new Set();
+  for (const t of ideeen) {
+    const naam = `idee '${t.id || t.titel}'`;
+    for (const v of ['id', 'titel', 'soort', 'context', 'bevinding', 'idee', 'waarom', 'jijBeoordeelt', 'nietVoor', 'bronnen', 'gecheckt']) {
+      if (t[v] === undefined || t[v] === '' || (Array.isArray(t[v]) && !t[v].length)) fouten.push(`${naam}: veld '${v}' ontbreekt`);
+    }
+    if (ids.has(t.id)) fouten.push(`${naam}: id komt twee keer voor`);
+    ids.add(t.id);
+    if (!SOORTEN.includes(t.soort)) fouten.push(`${naam}: onbekende soort '${t.soort}'`);
+    if (!CONTEXTEN.includes(t.context)) fouten.push(`${naam}: onbekende context '${t.context}'`);
+    if (t.soort === 'Infographic' && !t.beeld) fouten.push(`${naam}: een infographic heeft een beeld nodig`);
+    if (t.beeld) {
+      if (!t.beeld.startsWith('ideeen/beelden/') || !existsSync(join(map, t.beeld))) fouten.push(`${naam}: beeld moet lokaal in ideeen/beelden/ staan`);
+      else if (!bronMd.includes(t.beeld.split('/').pop())) fouten.push(`${naam}: beeld staat niet in ideeen/beelden/BRONNEN.md`);
+      if (!t.beeldAlt) fouten.push(`${naam}: beeldAlt (alt-tekst) ontbreekt`);
+    }
+    for (const b of t.bronnen || []) if (!Array.isArray(b) || !b[0] || !isHttps(b[1])) fouten.push(`${naam}: bron moet [naam, https-link] zijn`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.gecheckt || '') || t.gecheckt > vandaag) fouten.push(`${naam}: 'gecheckt' moet JJJJ-MM-DD zijn, niet in de toekomst`);
+  }
+}
+
 // Elke pagina van de site: CSP en geen inline scripts.
 for (const pagina of readdirSync(map).filter((f) => f.endsWith('.html'))) {
   const inhoud = readFileSync(join(map, pagina), 'utf8');
