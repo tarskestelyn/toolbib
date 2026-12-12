@@ -61,6 +61,11 @@
       }
       const knoppen = maak('p', 'kaart-knoppen');
       knoppen.append(probeer);
+      if (contact.mail) {
+        const fb = maak('a', 'knop-zacht', 'Wat vond je ervan?');
+        fb.href = `mailto:${contact.mail}?subject=${encodeURIComponent('Feedback: ' + t.titel)}`;
+        knoppen.append(' ', fb);
+      }
       if (t.leerlingvenster) {
         const leerling = maak('a', 'knop-zacht', 'Leerlingvenster ↗');
         leerling.href = `${t.pagina}?leerling`;

@@ -41,6 +41,11 @@
     const hl = maak('a', 'knop-zacht', 'Zo doe ik het');
     hl.href = b.handleiding;
     knoppen.append(demo, ' ', hl);
+    if (contact.mail) {
+      const fb = maak('a', 'knop-zacht', 'Wat vond je ervan?');
+      fb.href = `mailto:${contact.mail}?subject=${encodeURIComponent('Feedback: ' + b.titel)}`;
+      knoppen.append(' ', fb);
+    }
     art.append(h, labels, pr, wat, ...(tijd ? [tijd] : []), status, priv, bron, knoppen);
     li.append(art);
     lijst.append(li);
