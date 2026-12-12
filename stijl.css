@@ -599,3 +599,55 @@ select, input[type='search'] { min-height: 46px; }
 .kijk .stroom li { flex: 1 1 12rem; }
 .hoofdnav a.nav-knop { background: var(--geel); border-radius: var(--los-1); padding: .3rem 1rem .4rem; transform: rotate(-1deg); }
 .hoofdnav a.nav-knop:hover, .hoofdnav a.nav-knop[aria-current='page'] { background: var(--geel); box-shadow: 0 0 0 3px var(--inkt); }
+/* Methodes: probleemwijzer, "kies dit als", uitgewerkt-luik en schema's. */
+.vast-lijst { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
+.vast-lijst .hoek { padding: 1rem 1.1rem 1.1rem; }
+.vast-lijst .hoek img { width: 3.4rem; height: 3.4rem; }
+.vast-lijst .hoek h3 { font-size: 1.15rem; }
+.klein-uitleg { font-size: .92rem; color: var(--inkt-zacht); margin-bottom: 3rem; }
+.wanneer { font-size: .95rem; margin: .2rem 0 .6rem; padding: .45rem .7rem; background: var(--oranje-licht); border-radius: var(--los-2); }
+.wanneer strong { font-family: var(--titel); }
+.verdiep { margin: .4rem 0 .8rem; border-top: 2px dashed rgba(20, 33, 61, .2); padding-top: .3rem; }
+.verdiep summary { font: 400 1.05rem var(--marker); color: var(--rood-tekst); padding: .55rem 0; min-height: 44px; display: flex; align-items: center; gap: .5rem; list-style: none; }
+.verdiep summary::-webkit-details-marker { display: none; }
+.verdiep summary::before { content: '+'; flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; background: var(--geel); color: var(--inkt); border-radius: 50%; font: 800 1.1rem var(--titel); transition: transform .2s; }
+.verdiep[open] summary::before { content: '\2212'; }
+.verdiep summary:hover { text-decoration: underline; }
+.verdiep .kennis { margin-top: 0; }
+.schema { margin: .4rem 0 .8rem; }
+.schema svg { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.schema .lijn { fill: none; stroke: var(--inkt); stroke-width: 3; stroke-linecap: round; }
+.schema .lijn.stip { stroke-dasharray: 2 8; }
+.schema .pijl { fill: none; stroke: var(--rood); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.schema .vak { fill: var(--wit); stroke: var(--inkt); stroke-width: 3; }
+.schema .vak.geel, .schema .bol.geel { fill: var(--geel); }
+.schema .vak.groen { fill: var(--groen-licht); }
+.schema .vak.rood { fill: var(--rood-licht); }
+.schema .bol { fill: var(--papier-donker); stroke: var(--inkt); stroke-width: 3; }
+.schema .balk { fill: var(--papier-donker); stroke: var(--inkt); stroke-width: 2.5; }
+.schema .balk.groen { fill: var(--groen); }
+.schema text { fill: var(--inkt); text-anchor: middle; font-family: var(--tekst); font-size: 13.5px; }
+.schema .t-kop { font-family: var(--titel); font-weight: 800; font-size: 15px; }
+.schema .klein { font-size: 11px; fill: var(--inkt-zacht); }
+@media print { .verdiep summary::before { display: none; } .verdiep > * { display: block; } }
+/* Methodes: tools getoetst aan de theorie (overgenomen uit PR 22). */
+.toets-lijst { list-style: none; padding: 0; display: grid; gap: 1.2rem; margin: .8rem 0 2rem; }
+.toets { background: var(--wit); border-radius: var(--los-1); padding: 1rem 1.3rem; box-shadow: 0 10px 16px -14px rgba(20, 33, 61, .5); }
+.toets p { margin: .3rem 0; font-size: .96rem; }
+.toets-kop { font: 800 1.2rem var(--titel); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.tag-klopt { background: var(--groen-licht); color: var(--groen-tekst); }
+.tag-deels { background: var(--geel); }
+.tabel-wrap { overflow-x: auto; margin: .6rem 0 1rem; }
+.toets-tabel { border-collapse: collapse; width: 100%; min-width: 40rem; background: var(--wit); font-size: .92rem; }
+.toets-tabel th, .toets-tabel td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--papier-donker); }
+.toets-tabel thead th { font-family: var(--titel); background: var(--papier-donker); }
+.toets-tabel tbody th { font-family: var(--titel); }
+.toets-tabel .tag { white-space: nowrap; }
+@media (max-width: 640px) {
+  .toets-tabel { min-width: 0; background: transparent; }
+  .toets-tabel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .toets-tabel tr, .toets-tabel tbody th, .toets-tabel td { display: block; }
+  .toets-tabel tr { background: var(--wit); border-radius: var(--los-2); padding: .6rem .9rem; margin-bottom: .9rem; box-shadow: 0 10px 16px -14px rgba(20, 33, 61, .5); }
+  .toets-tabel tbody th, .toets-tabel td { border: 0; padding: .2rem 0; }
+  .toets-tabel td::before { content: attr(data-label) ': '; font-weight: 700; }
+}
