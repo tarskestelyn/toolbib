@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andere tools die ik gebruik · Tars' Toolbib</title>
+  <meta name="description" content="Tools van anderen die ik in de les gebruik, met of zonder AI. Geen reclame: met bron, prijs en waar je moet opletten.">
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <header class="kop">
+    <a class="terug alleen-leerkracht" href="index.html">&larr; Terug naar start</a>
+    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">mijn klaslabo</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Mijn tools</a> <a href="methodes.html">Methodes</a> <a href="ai.html">AI in de klas</a> <a href="ideeen.html">Uit mijn klas</a> <a href="andere-tools.html" aria-current="page">Andere tools</a> <a href="over-mij.html">Over mij</a></nav>
+    <p class="kicker">Niet van mij, wel handig</p>
+    <h1>Andere <span class="accent">tools</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <div class="kop-decor" aria-hidden="true"><img src="decor/laptop.svg" alt="" width="200" height="200"><span>(gecheckt)</span></div>
+    <p class="intro">Tools van anderen die ik in mijn lessen gebruik of bij een methode aanraad, zoals GeoGebra, Wooclap of Het Archief voor Onderwijs. Dit is geen reclame: ik krijg er niets voor en niemand betaalt voor een plek. Per tool staat wat het is, hoe je het in de klas gebruikt en waar je moet opletten. Wat ik zelf bouw, staat bij <a href="digitale-tools.html">Mijn tools</a>.</p>
+  </header>
+
+  <main id="inhoud">
+    <form class="filters" id="filters" aria-label="Filter de tools">
+      <label>Vak
+        <select name="vak" id="filter-vak"></select>
+      </label>
+      <label>Soort
+        <select name="type" id="filter-type"></select>
+      </label>
+      <label>AI
+        <select name="ai" id="filter-ai"><option value="">Alle tools</option><option value="zonder">Zonder AI</option><option value="met">Met AI</option></select>
+      </label>
+      <label class="vinkje">
+        <input type="checkbox" name="belgie" id="filter-belgie" checked>
+        Enkel wat je in België kan gebruiken
+      </label>
+      <label class="zoek">Zoek
+        <input type="search" name="q" id="filter-q" placeholder="bv. quiz, bronnen, niveau">
+      </label>
+    </form>
+
+    <p class="teller" id="teller" aria-live="polite"></p>
+    <ul class="lijst" id="lijst"></ul>
+  </main>
+
+  <footer class="voet">
+    <p class="alleen-leerkracht"><a href="index.html">&larr; Terug naar start</a></p>
+    <ul class="figuren">
+      <li><img src="decor/wereldbol.svg" alt="Wereldbol op een standaard" width="72" height="72" loading="lazy"></li>
+      <li><img src="decor/erlenmeyer.svg" alt="Erlenmeyer met een groen vloeistofje" width="72" height="72" loading="lazy"></li>
+      <li><img src="decor/dino.svg" alt="Vriendelijke groene dino" width="72" height="72" loading="lazy"></li>
+      <li><img src="decor/ringetjestoren.svg" alt="Ringetjestoren, kleuterspeelgoed" width="72" height="72" loading="lazy"></li>
+      <li><img src="decor/boek.svg" alt="Open boek met bladwijzer en sterretje" width="72" height="72" loading="lazy"></li>
+      <li><img src="decor/passer.svg" alt="Passer die een cirkel tekent" width="72" height="72" loading="lazy"></li>
+    </ul>
+    <p>Tars' Toolbib, een project van Tars Kestelyn. <a href="eerlijk.html">Eerlijk gezegd</a>. <span class="ai-hulp">AI-hulp: de tools, teksten en beelden maak ik met hulp van AI; ik kijk ze zelf na en test ze.</span></p>
+  </footer>
+
+  <script src="data/tools.js"></script>
+  <script src="data/contact.js"></script>
+  <script src="app.js"></script>
+  <script src="anim.js"></script>
+</body>
+</html>

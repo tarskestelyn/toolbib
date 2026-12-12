@@ -5,99 +5,67 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tars' Toolbib: mijn webstek met digitale probeersels voor je klas</title>
-  <meta name="description" content="Mijn eigen webstek met digitale probeersels voor leerkrachten: tools, methodes en AI als één luik. Met bron en privacycheck.">
+  <title>Tars' Toolbib: tools en klasexperimenten uit mijn eigen les</title>
+  <meta name="description" content="Het klaslabo van een leerkracht: zelfgebouwde digitale tools, methodes met een stappenplan en een voorzichtig luik over AI. Gratis, met bron.">
   <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
-  <a class="skip" href="#lijst">Naar de tools</a>
+  <a class="skip" href="#labo-titel">Naar de tools</a>
 
-  <section class="hero" aria-label="Welkom bij Tars' Toolbib">
-    <video id="hero-video" muted loop playsinline preload="metadata" poster="onthaal/onthaal-poster.jpg" aria-label="Welkomstfilmpje: Leerkracht. Digitaal enthousiast. Met tekeningetjes van een wereldbol, erlenmeyer, dino, blokjes, passer, boek, potlood en teddybeer.">
-      <source src="onthaal/onthaal.webm" type="video/webm">
-      <source src="onthaal/onthaal.mp4" type="video/mp4">
-    </video>
-    <button type="button" class="hero-knop" id="hero-knop" aria-pressed="false">Pauzeer filmpje</button>
-    <a class="hero-pijl" href="#hoeken-titel" aria-label="Naar de inhoud">&darr;</a>
-  </section>
-
-  <header class="kop">
-    <p class="label"><span>Tars' Toolbib</span> <span class="reeks">met bron en privacycheck</span></p>
-    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Digitale tools</a> <a href="methodes.html">Digitale methodes</a> <a href="ai.html">AI</a> <a href="builds.html">Builds</a> <a href="reels.html">Reels</a> <a href="ideeen.html">Ideeën</a> <a href="over-mij.html">Over mij</a></nav>
-    <p class="kicker">Mijn webstek</p>
-    <h1>Probeersels voor je klas, <span class="accent">digitaal</span>.</h1>
-    <span class="krabbel" aria-hidden="true"></span>
-    <div class="kop-decor" aria-hidden="true"><img src="decor/mok.svg" alt="" width="200" height="200"><span>(zelf uitgereikt)</span></div>
-    <p class="intro">Dit is mijn eigen webstek met probeersels die ik op leraren afvuur: digitale tools, digitale methodes en af en toe AI. Ik test ze zelf, zet er een bron en een privacycheck bij, en jij zegt me wat je ervan vindt.</p>
+  <header class="kop kop-start">
+    <p class="label"><span>Tars' Toolbib</span> <span class="reeks">mijn klaslabo</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Mijn tools</a> <a href="methodes.html">Methodes</a> <a href="ai.html">AI in de klas</a> <a href="ideeen.html">Uit mijn klas</a> <a href="andere-tools.html">Andere tools</a> <a href="over-mij.html">Over mij</a></nav>
   </header>
 
-  <aside class="privacy regel" aria-labelledby="regel-titel">
-    <img class="regel-icoon" src="decor/schild.svg" alt="Schild met een vinkje" width="72" height="72">
+  <section class="start" aria-labelledby="start-titel">
     <div>
-      <h2 id="regel-titel">Vaste regel: anonimiseer</h2>
-      <ul>
-        <li>Werken met resultaten en leerlingwerk kan, maar geanonimiseerd: geen namen, geen klas, niets waaraan je één leerling herkent.</li>
-        <li>Een volgnummer alleen is geen anonimiteit: het blijft een persoonsgegeven.</li>
-        <li>Maak afspraken met je school over welke tool mag. <a href="https://www.vlaanderen.be/kenniscentrum-digisprong/themas/innovatie/artificiele-intelligentie/vanaf-welke-leeftijd-kunnen-of-mogen-je-leerlingen-generatieve-ai-gebruiken">Wat Digisprong daarover zegt</a>.</li>
-      </ul>
+      <p class="kicker">Mijn klaslabo</p>
+      <h1 id="start-titel">Tools en <span class="accent">klasexperimenten</span> uit mijn eigen les.</h1>
+      <p class="intro">Ik ben Tars, leerkracht geschiedenis. Ik experimenteer graag: ik bouw kleine tools voor problemen uit mijn klas, test ze en zet ze hier klaar voor jou. Gratis, zonder account, met een stappenplan en een bron erbij.</p>
+      <p class="start-knoppen"><a class="knop" href="#labo-titel">Bekijk mijn tools</a> <a class="knop-zacht" href="#samen">Samen iets uitwerken?</a></p>
     </div>
-  </aside>
+    <figure class="film">
+      <video id="hero-video" muted loop playsinline preload="metadata" poster="onthaal/onthaal-poster.jpg" width="1920" height="1080" aria-label="Welkomstfilmpje: Leerkracht. Digitaal enthousiast. Met tekeningetjes van een wereldbol, erlenmeyer, dino, blokjes, passer, boek, potlood en teddybeer.">
+        <source src="onthaal/onthaal.webm" type="video/webm">
+        <source src="onthaal/onthaal.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="hero-knop" id="hero-knop" aria-pressed="false">Pauzeer filmpje</button>
+    </figure>
+  </section>
 
-  <section class="hoeken" aria-labelledby="hoeken-titel">
-    <div class="kop-deco"><h2 id="hoeken-titel" class="hoeken-titel">Kies een luik</h2><img class="deco-inline" src="decor/dino.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true"></div>
-    <ul class="hoek-lijst">
-      <li><a class="hoek" href="digitale-tools.html"><img src="decor/laptop.svg" alt="Laptop met een pijltje" width="72" height="72"><h3>Digitale tools</h3><p>Bestaande digitale tools voor de klas, met bron, prijs en privacycheck.</p></a></li>
-      <li><a class="hoek" href="methodes.html"><img src="decor/boek.svg" alt="Open boek met bladwijzer" width="72" height="72"><h3>Digitale methodes</h3><p>Flipped classroom en andere manieren om digitaal te werken.</p><p class="nog">komt later</p></a></li>
-      <li><a class="hoek" href="ai.html"><img src="decor/lamp.svg" alt="Lamp met een idee" width="72" height="72"><h3>AI</h3><p>Eén luik: AI-tools, tips en mijn AI-regels.</p></a></li>
-    </ul>
+  <section class="labo" aria-labelledby="labo-titel">
+    <div class="kop-deco"><h2 id="labo-titel">Zelf gebouwd, <span class="markeer">klaar</span> voor je les</h2><img class="deco-inline" src="decor/erlenmeyer.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true"></div>
+    <p class="intro">Elke tool begint bij een probleem uit de klas. Je opent hem in je browser en er wordt niets opgeslagen.</p>
+    <ul class="plak-lijst" id="plak-lijst"></ul>
+    <p><a class="knop-zacht" href="digitale-tools.html">Alle tools, met uitleg en bron</a> <a class="knop-zacht" href="builds.html">Grotere builds en hulp op maat</a></p>
   </section>
 
   <main>
-    <section id="verken" class="verken" aria-labelledby="verken-titel">
-      <p class="kicker">Elke week een probeersel</p>
-      <div class="kop-deco"><h2 id="verken-titel">Probeersels van de week: <span class="markeer">probeer</span> ze zelf</h2><img class="deco-inline" src="decor/erlenmeyer.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true"></div>
-      <p class="intro">Elke week een nieuwe tool, zelf gebouwd. Elke tool start bij een probleem uit de klas, niet bij de tool zelf. Je probeert ze meteen in je browser, zonder account, en er wordt niets opgeslagen. Elke tool kost je eerst wat tijd om te leren kennen en te testen: die schatting staat erbij. Alles werkte bij mij, in één klas en één context.</p>
-      <label class="verken-filter">Niveau
-        <select id="verken-niveau"></select>
-      </label>
-      <ul class="zelf-lijst" id="zelf-lijst"></ul>
-      <div class="contact" id="contact">
-        <div class="sticker"><h3>Zit je met een probleem in je klas waar een tool voor moet bestaan?</h3></div>
-        <p>Beschrijf de situatie in een paar zinnen: welk niveau, welk vak, wat loopt er mis? Misschien wordt het de tool van volgende week. Zet geen namen of gegevens van leerlingen in je mail.</p>
-        <p id="contact-knop"></p>
-      </div>
+    <section class="hoeken-start" aria-labelledby="hoeken-titel">
+      <div class="kop-deco"><h2 id="hoeken-titel">Wat je hier nog kan plukken</h2><img class="deco-inline" src="decor/dino.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true"></div>
+      <ul class="hoek-lijst">
+        <li><a class="hoek" href="methodes.html"><img src="decor/boek.svg" alt="" width="72" height="72"><h3>Methodes</h3><p>Werkvormen met een stappenplan: flipped, klasquiz, lateraal lezen, differentiëren. Telkens met de tool die helpt.</p></a></li>
+        <li><a class="hoek" href="ai.html"><img src="decor/lamp.svg" alt="" width="72" height="72"><h3>AI in de klas</h3><p>Voorzichtig en met afspraken: eerst begrijpen wat AI doet, dan pas gebruiken.</p></a></li>
+        <li><a class="hoek" href="ideeen.html"><img src="decor/postit.svg" alt="" width="72" height="72"><h3>Uit mijn klas</h3><p>Wat ik zag in mijn eigen lessen en wat ik eraan deed.</p></a></li>
+        <li><a class="hoek" href="andere-tools.html"><img src="decor/laptop.svg" alt="" width="72" height="72"><h3>Andere tools</h3><p>Tools van anderen die ik in de les gebruik, zoals GeoGebra of Wooclap. Geen reclame.</p></a></li>
+      </ul>
     </section>
 
-    <section class="teaser-tips" aria-labelledby="builds-titel">
-      <div>
-        <p class="kicker">Zelf gebouwd, zelf ingezet</p>
-        <h2 id="builds-titel">Complexere <span class="markeer">builds</span></h2>
-        <p>Grotere tools rond differentiatie, klasmanagement en leerpaden, met een demo en een handleiding "zo doe ik het". Hulp op maat nodig? Mail me.</p>
-      </div>
-      <a class="knop" href="builds.html">Bekijk de builds</a>
+    <section class="kijk toon" aria-labelledby="waarom-titel">
+      <img class="deco-zij" src="decor/passer.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true">
+      <h2 id="waarom-titel">Van een tool naar een <span class="markeer">methode</span></h2>
+      <p>Ik wil het warm water niet opnieuw uitvinden. Ik vertrek van werkvormen die al bestaan en van onderzoek, en zoek uit hoe een digitale tool er meer van maakt dan een gadget. Bij elk experiment stel ik dezelfde drie vragen:</p>
+      <ol class="stroom">
+        <li><strong>Welk doel?</strong> Wat moeten leerlingen hierna kunnen?</li>
+        <li><strong>Zie ik leerwinst?</strong> Hoe weet ik of het iets opleverde?</li>
+        <li><strong>Is iedereen mee?</strong> Wat doet wie al verder staat, en wie nog niet?</li>
+      </ol>
+      <p>Als kapstok gebruik ik <a href="methodes.html#kader">DigCompEdu</a>, het Europese kader voor digitale competenties van leraren.</p>
     </section>
 
-    <section class="teaser-tips" aria-labelledby="reels-titel">
-      <div>
-        <p class="kicker">Kort bekeken</p>
-        <h2 id="reels-titel"><span class="markeer">Reels</span> met bron</h2>
-        <p>Korte filmpjes over digitale tools en AI in de klas, hier rustig te bekijken. Geen account nodig.</p>
-      </div>
-      <a class="knop" href="reels.html">Bekijk de Reels</a>
-    </section>
-
-    <section class="teaser-tips" aria-labelledby="ideeen-titel">
-      <div>
-        <p class="kicker">Uit de klas</p>
-        <h2 id="ideeen-titel">Ideeën &amp; <span class="markeer">infographics</span></h2>
-        <p>Wat ik zie in mijn geschiedenisklas, omgezet in iets wat jij kan proberen.</p>
-      </div>
-      <a class="knop" href="ideeen.html">Bekijk de ideeën</a>
-    </section>
-
-    <section class="feedback toon" id="feedback" aria-labelledby="feedback-t">
-      <div class="sticker"><h2 id="feedback-t">Probeer het en zeg me wat je ervan vindt</h2></div>
-      <p>Dit is een experimenteerplek. Wat werkte, wat niet, wat ontbreekt? Mail me gerust. Er is geen formulier en de site bewaart niets: je mail loopt gewoon via je eigen mailapp. Zet geen namen of gegevens van leerlingen in je mail.</p>
+    <section class="feedback toon" id="samen" aria-labelledby="feedback-t">
+      <div class="sticker"><h2 id="feedback-t">Samen iets uitwerken?</h2></div>
+      <p>Zit je met een probleem in je klas, of wil je een van deze tools voor jouw vak? Mail me in een paar zinnen. We kunnen ook samen zitten en het eerst op papier uitwerken. Feedback op wat hier staat is even welkom. Er is geen formulier en de site bewaart niets. Zet geen namen of gegevens van leerlingen in je mail.</p>
       <p id="feedback-knop"></p>
     </section>
   </main>
@@ -111,13 +79,18 @@
       <li><img src="decor/boek.svg" alt="Open boek met bladwijzer en sterretje" width="72" height="72" loading="lazy"></li>
       <li><img src="decor/passer.svg" alt="Passer die een cirkel tekent" width="72" height="72" loading="lazy"></li>
     </ul>
-    <div class="voet-decor" aria-hidden="true"><img src="decor/digibord.svg" alt="" width="320" height="200"><p>Tot volgende week!<br>Krijtje ligt klaar.</p></div>
-    <p><a href="over-mij.html">Over mij</a>. Tars' Toolbib, een project van Tars Kestelyn. Prijzen en voorwaarden veranderen: kijk de datum bij elke tool. <a href="eerlijk.html">Eerlijk gezegd</a>. <span class="ai-hulp">AI-hulp: de tools, teksten en beelden maak ik met hulp van AI; ik kijk ze zelf na en test ze.</span></p>
+    <ul class="voet-links">
+      <li><a href="over-mij.html">Over mij</a></li>
+      <li><a href="eerlijk.html">Eerlijk gezegd</a></li>
+      <li><a href="reels.html">Alle filmpjes</a></li>
+    </ul>
+    <p>Tars' Toolbib, een project van Tars Kestelyn. Alles werkte bij mij, in één klas en één context. <span class="ai-hulp">AI-hulp: de tools, teksten en beelden maak ik met hulp van AI; ik kijk ze zelf na en test ze.</span></p>
   </footer>
 
   <script src="data/zelfgemaakt.js"></script>
+  <script src="data/builds.js"></script>
   <script src="data/contact.js"></script>
-  <script src="verken.js"></script>
+  <script src="start.js"></script>
   <script src="hero.js"></script>
   <script src="anim.js"></script>
   <script src="feedback.js"></script>

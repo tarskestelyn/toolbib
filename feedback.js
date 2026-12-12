@@ -34,7 +34,7 @@
       s.className = 'feedback feedback-tool alleen-leerkracht';
       var h = document.createElement('h2'); h.textContent = 'Wat vond je ervan?'; s.append(h);
       var p = document.createElement('p');
-      p.textContent = 'Dit is een probeersel. Werkte het, niet, of ontbreekt er iets? Mail me gerust. Zet geen namen of gegevens van leerlingen in je mail.';
+      p.textContent = 'Dit is een klasexperiment. Werkte het, niet, of ontbreekt er iets? Mail me gerust. Zet geen namen of gegevens van leerlingen in je mail.';
       var k = document.createElement('p');
       k.append(knop('Mail je feedback', 'Feedback: ' + document.title.split(' · ')[0]));
       s.append(p, k);

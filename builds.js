@@ -46,6 +46,8 @@
       fb.href = `mailto:${contact.mail}?subject=${encodeURIComponent('Feedback: ' + b.titel)}`;
       knoppen.append(' ', fb);
     }
+    if (b.beeld) { const img = maak('img', 'kaart-beeld'); img.src = b.beeld; img.alt = ''; img.width = 88; img.height = 88; art.append(img); }
+    if (b.kader) art.append(maak('p', 'kader-tag', b.kader));
     art.append(h, labels, pr, wat, ...(tijd ? [tijd] : []), status, priv, bron, knoppen);
     li.append(art);
     lijst.append(li);

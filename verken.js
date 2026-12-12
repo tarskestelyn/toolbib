@@ -5,6 +5,7 @@
   const data = window.TOOLBIB_ZELF;
   const contact = window.TOOLBIB_CONTACT || {};
   const ALLE = 'Alle niveaus';
+  const luik = document.body.dataset.luik || '';
   const lijst = document.getElementById('zelf-lijst');
   const niveau = document.getElementById('verken-niveau');
 
@@ -35,6 +36,7 @@
     lijst.replaceChildren();
     const nieuwste = [...data.tools].sort((a, b) => b.gemaakt.localeCompare(a.gemaakt));
     for (const t of nieuwste) {
+      if (luik && t.luik !== luik) continue;
       if (niveau.value !== ALLE && !t.niveaus.includes(niveau.value)) continue;
       const li = maak('li', 'kaart');
       const art = maak('article');
@@ -57,7 +59,13 @@
         const img = maak('img', 'kaart-beeld');
         img.src = t.beeld;
         img.alt = '';
+        img.width = 88; img.height = 88;
         art.append(img);
+      }
+      if (t.kader) {
+        const k = maak('p', 'kader-tag', t.kader);
+        k.title = 'Waar dit past in het Europese kader DigCompEdu (mijn inschatting)';
+        art.append(k);
       }
       const knoppen = maak('p', 'kaart-knoppen');
       knoppen.append(probeer);
@@ -91,8 +99,9 @@
   toon();
 
   const knopVak = document.getElementById('contact-knop');
+  if (!knopVak) return;
   if (contact.mail) {
-    const a = maak('a', 'knop', 'Mail me je probleem');
+    const a = maak('a', 'knop', 'Mail me je idee of probleem');
     a.href = `mailto:${contact.mail}?subject=${encodeURIComponent(contact.onderwerp || '')}`;
     knopVak.append(a, ' ', maak('span', 'contact-adres', contact.mail));
   } else {

@@ -2,31 +2,214 @@
 <html lang="nl-BE">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Digitale methodes · Tars' Toolbib</title>
-  <meta name="description" content="Bestaande digitale tools en methodes in de klas, zoals flipped classroom, vanuit de ervaring van een leerkracht.">
+  <meta name="description" content="Digitale methodes met een stappenplan: flipped, klasquiz, lateraal lezen, differentiëren. Geordend volgens DigCompEdu, met bron.">
   <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de inhoud</a>
   <header class="kop">
     <a class="terug alleen-leerkracht" href="index.html">&larr; Terug naar start</a>
-    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">met bron en privacycheck</span></p>
-    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Digitale tools</a> <a href="methodes.html" aria-current="page">Digitale methodes</a> <a href="ai.html">AI</a> <a href="builds.html">Builds</a> <a href="reels.html">Reels</a> <a href="ideeen.html">Ideeën</a> <a href="over-mij.html">Over mij</a></nav>
-    <p class="kicker">Niet alles is AI</p>
+    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">mijn klaslabo</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Mijn tools</a> <a href="methodes.html" aria-current="page">Methodes</a> <a href="ai.html">AI in de klas</a> <a href="ideeen.html">Uit mijn klas</a> <a href="andere-tools.html">Andere tools</a> <a href="over-mij.html">Over mij</a></nav>
+    <p class="kicker">Eerst de methode, dan de tool</p>
     <h1>Digitale <span class="accent">methodes</span></h1>
     <span class="krabbel" aria-hidden="true"></span>
-    <div class="kop-decor" aria-hidden="true"><img src="decor/laptop.svg" alt="" width="200" height="200"><span>(flipped en zo)</span></div>
-    <p class="intro">Niet elk goed idee heeft AI nodig. Hier komt wat ik zelf in de klas doe met bestaande digitale tools en methodes, zoals flipped classroom.</p>
+    <div class="kop-decor" aria-hidden="true"><img src="decor/boek.svg" alt="" width="200" height="200"><span>(met stappenplan)</span></div>
+    <p class="intro">Werkvormen die al bestaan, onderbouwd met onderzoek, en hoe een digitale tool er meer van maakt dan een gadget. Bij elke methode: een stappenplan om mee te nemen, waarom het werkt en hoe je ziet of het iets opleverde.</p>
+    <nav class="inhoud-nav" aria-label="Op deze pagina"><a href="#lesgeven">Lesgeven en leren</a> <a href="#evaluatie">Evaluatie</a> <a href="#versterken">Differentiatie</a> <a href="#digitaal-competent">Mediawijsheid</a> <a href="#bronnen">Lesmateriaal</a> <a href="#professioneel">Eigen praktijk</a> <a href="#kader">De kaders</a></nav>
   </header>
 
   <main id="inhoud">
-    <section class="komt-later toon" aria-labelledby="later-titel">
-      <img class="deco-zij" src="decor/ringetjestoren.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true">
-      <div class="sticker"><h2 id="later-titel">Deze hoek is nog leeg</h2></div>
-      <p>Ik vul hem aan vanuit mijn eigen ervaring in de klas: wat ik probeer, wat werkt en wat niet. Bij elke bewering een bron. Heb je een methode of tool waar je een eerlijk verhaal over wil horen? Mail me.</p>
+    <section class="gebied" id="lesgeven" aria-labelledby="lesgeven-t">
+      <div class="gebied-kop"><span aria-hidden="true">3</span><h2 id="lesgeven-t">Lesgeven en leren</h2></div>
+      <p>Werkvormen waarbij de tool de les draagt, niet omgekeerd.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="flipped">
+        <img class="methode-beeld" src="decor/boek.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 3.1 · Lesgeven</p>
+        <h3>Flipped classroom</h3>
+        <p class="methode-kern">Thuis kijken of lezen, in de klas verwerken.</p>
+        <ol class="stroom"><li><strong>Thuis:</strong> een korte clip of tekst met één gerichte opdracht.</li><li><strong>Start van de les:</strong> twee à drie vragen. Eerst schrijven, dan praten.</li><li><strong>De les bouwt voort</strong> op die antwoorden.</li><li><strong>Contacttijd blijft:</strong> het thuisdeel komt erbij, niet in de plaats.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Flipped werkte beter met een quiz bij de start van de les (Hew &amp; Lo, 2018) en had minder effect als er contacttijd geschrapt werd (van Alten e.a., 2019). Met gerichte leesopdrachten en een online quiz las ongeveer 80 % geregeld vooraf (Heiner e.a., 2014, universiteit).</dd><dt>Leerwinst zien</dt><dd>De startvragen tonen wie het thuisdeel beheerst. Bewaar de vragen: op het einde van het thema stel je ze opnieuw.</dd><dt>Wat ik zelf merkte</dt><dd>Een korte check bij de start werkte in mijn lessen beter dan een herinnering. Dat punten helpen om het te laten maken, is mijn ervaring, geen onderzoek.</dd><dt>Let op</dt><dd>Te lange thuisopdrachten, drukke toetsweken, en leerlingen zonder internet of rustige plek thuis.</dd></dl>
+        <p class="pluk"><strong>Tools erbij:</strong> een quizvraag in Wooclap of Forms (zie <a href="andere-tools.html">Andere tools</a>), of gewoon papier.</p>
+        <p class="bron">Bron: <a href="https://doi.org/10.1186/s12909-018-1144-z">Hew &amp; Lo (2018)</a> · <a href="https://doi.org/10.1016/j.edurev.2019.05.003">van Alten e.a. (2019)</a> · <a href="https://doi.org/10.1119/1.4895008">Heiner e.a. (2014)</a></p>
+      </li>
+      <li class="methode toon" id="jezelf-testen">
+        <img class="methode-beeld" src="decor/klok.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 3.4 · Zelfgestuurd leren</p>
+        <h3>Jezelf testen in plaats van herlezen</h3>
+        <p class="methode-kern">Eerst ophalen wat je nog weet, dan pas verder.</p>
+        <ol class="stroom"><li><strong>Drie vragen</strong> over de vorige les, zonder punten.</li><li><strong>Eerst alleen</strong> en uit het hoofd.</li><li><strong>Samen verbeteren.</strong> Wat fout ging, komt later terug.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Een week later onthielden studenten het meest als ze zichzelf getest hadden, ook al voelde herlezen beter aan. Meteen na het leren won herlezen nog (Roediger &amp; Karpicke, 2006). Dat was onderzoek bij studenten met tekstfragmenten, geen klas uit het secundair.</dd><dt>Leerwinst zien</dt><dd>Tel hoeveel van de drie vragen juist zijn, zonder naam: zo zie je per week of er meer blijft hangen.</dd></dl>
+        <p class="pluk"><strong>Prompt om te plukken:</strong> leerlingen kunnen zich ook thuis laten overhoren.</p><code class="prompt">Overhoor me over [onderwerp]. Stel één vraag per keer. Geef pas feedback nadat ik geantwoord heb.</code><figure class="reel-klein"><video controls preload="none" playsinline poster="reels/proef-vraag-en-antwoord.jpg" width="360" height="640" aria-label="Herlezen of jezelf testen?"><source src="reels/proef-vraag-en-antwoord.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>In beeld</strong> Herlezen of jezelf testen: hoe je dat met een AI-chat doet. <a href="reels.html#reel-proef">Tekst en bronnen van dit filmpje</a></figcaption></figure>
+        <p class="bron">Bron: <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger &amp; Karpicke (2006)</a></p>
+      </li>
+      <li class="methode toon" id="klasquiz">
+        <img class="methode-beeld" src="decor/ballon.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 3.3 · Samen leren</p>
+        <h3>Klasquiz: begin bij de fout</h3>
+        <p class="methode-kern">Een quiz is een spelletje, tenzij je iets doet met de antwoorden.</p>
+        <ol class="stroom"><li><strong>Iedereen antwoordt eerst alleen.</strong> De antwoorden staan nog niet op het scherm.</li><li><strong>Toon de verdeling</strong> en begin bij de vaakste fout.</li><li><strong>Buren overleggen</strong> en stemmen opnieuw.</li><li><strong>"Dit telt niet mee":</strong> zeg het erbij.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Eerst individueel antwoorden en dan pas de verdeling en de discussie: dat is de kern van peer instruction, tien jaar lang gevolgd in fysica aan de universiteit (Crouch &amp; Mazur, 2001). Voor andere vakken en niveaus is het een voorstel.</dd><dt>Leerwinst zien</dt><dd>Vergelijk de tweede stemming met de eerste. Schuift de klas op naar het juiste antwoord, dan werkte het gesprek.</dd><dt>Let op</dt><dd>Zonder toestel of wifi voor iedereen lukt het met stemkaartjes. Bij vragen zonder typische fout valt er niets te bespreken.</dd></dl>
+        <p class="pluk"><strong>Tools erbij:</strong> Wooclap of Mentimeter (zie <a href="andere-tools.html">Andere tools</a>). Laat anoniem antwoorden en test de code vooraf.</p>
+        <p class="bron">Bron: <a href="https://doi.org/10.1119/1.1374249">Crouch &amp; Mazur (2001)</a></p>
+      </li>
+      <li class="methode toon" id="open-schema">
+        <img class="methode-beeld" src="decor/postit.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 5.3 · Leerlingen actief betrekken</p>
+        <h3>Schema's met een open rij</h3>
+        <p class="methode-kern">Geen invulskelet, maar zelf ordenen en formuleren.</p>
+        <ol class="stroom"><li><strong>Vervang het invulschema</strong> door een open rij met een hintvraag.</li><li><strong>Eén historische vraag</strong> per les.</li><li><strong>De leerling ordent en formuleert</strong> zelf.</li><li><strong>Zelfcheck:</strong> rood, oranje of groen.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Zelf ordenen en formuleren leidt tot meer leren dan passief overnemen (Fiorella &amp; Mayer, 2016; het ICAP-kader van Chi &amp; Wylie, 2014).</dd><dt>Wat ik zelf merkte</dt><dd>Invulschema's met halve zinnen werden bij mij perfect ingevuld, maar vooral overgeschreven. Of open schema's dat echt verminderden, heb ik niet gemeten.</dd><dt>Let op</dt><dd>Zwakke lezers hebben soms juist meer structuur nodig. Bouw dan af: eerst meer houvast, later opener.</dd></dl>
+        
+        <p class="bron">Bron: <a href="https://doi.org/10.1007/s10648-015-9348-9">Fiorella &amp; Mayer (2016)</a> · <a href="https://doi.org/10.1080/00461520.2014.965823">Chi &amp; Wylie (2014)</a></p>
+      </li>
+      <li class="methode toon" id="foute-uitwerking">
+        <img class="methode-beeld" src="decor/potlood.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 3.1 · Lesgeven</p>
+        <h3>Zoek de fout</h3>
+        <p class="methode-kern">Leerlingen verbeteren een uitwerking waar één typische fout in zit.</p>
+        <ol class="stroom"><li><strong>Kies de fout</strong> die je klas vaak maakt.</li><li><strong>Laat AI een uitwerking maken</strong> met precies die fout, van een verzonnen leerling.</li><li><strong>Kijk ze zelf na:</strong> klopt de fout, en is de rest juist?</li><li><strong>Leerlingen zoeken, verklaren en verbeteren.</strong></li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>In een studie met 208 leerlingen die kommagetallen oefenden, was er meteen na de les geen verschil. Een week later scoorde de groep met foute voorbeelden beter (McLaren, Adams &amp; Mayer, 2015).</dd><dt>Leerwinst zien</dt><dd>Geef een week later een oefening met dezelfde valkuil en kijk wie er nog in trapt.</dd></dl>
+        <figure class="reel-klein"><video controls preload="none" playsinline poster="reels/11-prompt-wiskunde-foute-uitwerking.jpg" width="360" height="640" aria-label="Laat AI fouten maken. Expres."><source src="reels/11-prompt-wiskunde-foute-uitwerking.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>In beeld</strong> Laat AI fouten maken, expres. <a href="reels.html#reel-11">Tekst en bronnen van dit filmpje</a></figcaption></figure>
+        <p class="bron">Bron: <a href="https://dfki.de/web/forschung/projekte-publikationen/publikation/8598">McLaren, Adams &amp; Mayer (2015)</a></p>
+      </li>
+      <li class="methode toon" id="tijdlijn">
+        <img class="methode-beeld" src="decor/wereldbol.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 3.1 · Lesgeven</p>
+        <h3>Tijd op ware schaal</h3>
+        <p class="methode-kern">Leerlingen schatten eerst, en zien dan de echte afstand.</p>
+        <ol class="stroom"><li><strong>Schatten:</strong> leerlingen zetten gebeurtenissen op een lege lijn.</li><li><strong>Tonen:</strong> de tool zet ze op ware schaal.</li><li><strong>Praten:</strong> waarom persen we "vroeger" samen?</li><li><strong>Doen:</strong> een touw-tijdlijn in de klas, met de juiste afstanden.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>De GO!-visietekst geschiedenis stelt zelf een tijdlijn met gebeurtenissen uit verschillende periodes voor als oefening. Door eerst te schatten wordt het verschil tussen gevoel en werkelijkheid zichtbaar voor de hele klas.</dd><dt>Leerwinst zien</dt><dd>De tool toont hoe ver elke schatting ernaast zat. Doe het later in het jaar opnieuw en vergelijk.</dd></dl>
+        <p class="pluk"><strong>Tool erbij:</strong> <a href="zelf/tijdsbesef/index.html">Hoe ver is lang geleden?</a>, zelf gebouwd.</p>
+        <p class="bron">Bron: <a href="https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis">GO!-visietekst geschiedenis</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="gebied" id="evaluatie" aria-labelledby="evaluatie-t">
+      <div class="gebied-kop"><span aria-hidden="true">4</span><h2 id="evaluatie-t">Evaluatie en feedback</h2></div>
+      <p>Digitaal helpt om sneller te zien waar leerlingen staan. Het oordeel blijft van jou. Laat je AI meekijken, lees dan eerst <a href="ai.html#afspraken">mijn afspraken</a>.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="feedback">
+        <img class="methode-beeld" src="decor/kladblok.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 4.3 · Feedback en planning</p>
+        <h3>Feedback die vooruit wijst</h3>
+        <p class="methode-kern">Geen cijfer alleen, maar drie antwoorden.</p>
+        <ol class="stroom"><li><strong>Waar moet je heen?</strong> Het doel in één zin.</li><li><strong>Waar sta je nu?</strong> Eén concrete vaststelling in het werk zelf.</li><li><strong>Wat is je volgende stap?</strong> Eén ding om te doen.</li><li><strong>Tijd in de les</strong> om die stap ook te zetten.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Feedback werkt het best als ze drie vragen beantwoordt: waar ga ik naartoe, hoe sta ik ervoor, wat is mijn volgende stap (Hattie &amp; Timperley, 2007).</dd><dt>Leerwinst zien</dt><dd>Vergelijk de eerste en de verbeterde versie op dat ene punt.</dd></dl>
+        <p class="pluk"><strong>Tools erbij:</strong> de opmerkingen in je tekstverwerker of in Forms.</p>
+        <p class="bron">Bron: <a href="https://doi.org/10.3102/003465430298487">Hattie &amp; Timperley (2007)</a></p>
+      </li>
+      <li class="methode toon" id="proces">
+        <img class="methode-beeld" src="decor/vergrootglas.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 4.1 · Evaluatiestrategieën</p>
+        <h3>Beoordeel het proces, niet enkel het product</h3>
+        <p class="methode-kern">Bij een AI-opdracht zit het denkwerk in de vragen, niet in het mooie eindresultaat.</p>
+        <ol class="stroom"><li><strong>Leerlingen delen de link</strong> naar hun volledige chat.</li><li><strong>Rubriek met vier lijnen:</strong> eigen vragen, bijvragen, eigen prompt, beeld.</li><li><strong>Leerlingen checken eerst zelf.</strong></li><li><strong>Jij beoordeelt</strong> de chat. Er komt geen AI aan te pas.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>De Australische kwaliteitsbewaker voor hoger onderwijs raadt aan om het leerproces zichtbaar te maken: denkwerk, keuzes en reflectie kan AI minder goed nabootsen dan een eindproduct (Lodge e.a., 2023). Dat gaat over hoger onderwijs.</dd><dt>Wat ik zelf merkte</dt><dd>Bij een interview met een historische figuur waren de vragen soms door de chatbot zelf bedacht. En een gedeelde chat toont niet altijd alles: de voorbereiding kan elders gebeurd zijn.</dd></dl>
+        <p class="pluk"><strong>Tool erbij:</strong> <a href="zelf/ai-gesprek/index.html">Check je AI-gesprek</a>, zelf gebouwd. Het hele voorbeeld staat bij <a href="ai.html#napoleon">AI in de klas</a>.</p>
+        <p class="bron">Bron: <a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf">Lodge e.a. (2023), TEQSA</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="gebied" id="versterken" aria-labelledby="versterken-t">
+      <div class="gebied-kop"><span aria-hidden="true">5</span><h2 id="versterken-t">Leerlingen versterken</h2></div>
+      <p>Differentiëren en iedereen mee krijgen.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="differentiatie">
+        <img class="methode-beeld" src="decor/trap.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 5.2 · Differentiatie en personalisatie</p>
+        <h3>Eén doel, drie routes</h3>
+        <p class="methode-kern">Differentiëren zonder elke les drie keer te maken.</p>
+        <ol class="stroom"><li><strong>Eén lesdoel</strong> voor iedereen.</li><li><strong>Korte instructie</strong> en één checkvraag.</li><li><strong>Drie routes:</strong> instap, kern, uitdaging.</li><li><strong>Groepjes zijn tijdelijk:</strong> volgende les kiest de check opnieuw.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Dit is convergente differentiatie: hetzelfde doel, een check, en wie het nog niet snapt krijgt extra instructie terwijl de rest dieper gaat (NRO-leidraad, 2021, over het Nederlandse basisonderwijs). Het GO! noemt dat doelgerichte differentiatie.</dd><dt>Leerwinst zien</dt><dd>De checkvraag aan het begin en dezelfde soort vraag op het einde: wie schoof op?</dd><dt>Let op</dt><dd>Werkt niet met een te breed lesdoel ("kennismaken met ..."), en niet als vaste niveaugroepen.</dd></dl>
+        <p class="pluk"><strong>Tool erbij:</strong> de <a href="builds/differentiatie/index.html">Differentiatieplanner</a>, zelf gebouwd. Eerste versie, nog niet in de klas getest.</p>
+        <p class="bron">Bron: <a href="https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf">NRO-leidraad Differentiatie (2021)</a> · <a href="https://pro.g-o.be/download/GOPRO-1830562155-378/Fiche%202%20Doelgerichte%20differentiatie">GO!-fiche</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="gebied" id="digitaal-competent" aria-labelledby="digitaal-competent-t">
+      <div class="gebied-kop"><span aria-hidden="true">6</span><h2 id="digitaal-competent-t">Digitale competentie van leerlingen</h2></div>
+      <p>Wat leerlingen zelf moeten kunnen met bronnen, media en AI.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="lateraal-lezen">
+        <img class="methode-beeld" src="decor/laptop.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 6.1 · Informatie- en mediawijsheid</p>
+        <h3>Lateraal lezen</h3>
+        <p class="methode-kern">Check een bron door de site te verlaten.</p>
+        <ol class="stroom"><li><strong>Stop met lezen</strong> op de site zelf.</li><li><strong>Open een nieuw tabblad</strong> en zoek wie erachter zit.</li><li><strong>Vergelijk</strong> wat anderen over die bron zeggen.</li><li><strong>Keer pas dan terug</strong> naar de tekst.</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Onderzoekers van Stanford lieten 10 historici, 10 fact-checkers en 25 studenten websites beoordelen. De historici bleven op de site en lieten zich overtuigen door een logo of een nette URL. De fact-checkers verlieten de site meteen en kwamen sneller tot betere conclusies (Wineburg &amp; McGrew, 2019).</dd><dt>Leerwinst zien</dt><dd>Geef vooraf en achteraf twee sites om te beoordelen, en vraag telkens: wat deed je eerst?</dd></dl>
+        <figure class="reel-klein"><video controls preload="none" playsinline poster="reels/04-lateraal-lezen.jpg" width="360" height="640" aria-label="Historici verloren van fact-checkers."><source src="reels/04-lateraal-lezen.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>In beeld</strong> Historici verloren van fact-checkers. <a href="reels.html#reel-04">Tekst en bronnen van dit filmpje</a></figcaption></figure>
+        <p class="bron">Bron: <a href="https://doi.org/10.1177/016146811912101102">Wineburg &amp; McGrew (2019)</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="gebied" id="bronnen" aria-labelledby="bronnen-t">
+      <div class="gebied-kop"><span aria-hidden="true">2</span><h2 id="bronnen-t">Digitale bronnen</h2></div>
+      <p>Lesmateriaal kiezen, maken en nakijken.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="correctielog">
+        <img class="methode-beeld" src="decor/boek.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 2.2 · Bronnen maken en aanpassen</p>
+        <h3>Factcheck je eigen cursus</h3>
+        <p class="methode-kern">Fouten in een cursus gaan jaren mee. Een correctielog haalt ze eruit.</p>
+        <ol class="stroom"><li><strong>Neem één hoofdstuk</strong> en markeer elke feitelijke bewering.</li><li><strong>Controleer elke bewering apart.</strong> AI mag helpen zoeken, maar verzint ook bronnen.</li><li><strong>Noteer in drie kolommen:</strong> waar · was · wordt.</li><li><strong>Wat je niet kan nagaan,</strong> komt op een lijst "nog na te kijken".</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>Je doet met je eigen materiaal wat je van leerlingen vraagt: is deze bron betrouwbaar, en wie zegt dat? Dat het je lessen beter maakt, is mijn ervaring, geen onderzoek.</dd><dt>Wat ik zelf merkte</dt><dd>In mijn cursus stond James Watt als uitvinder van de stoommachine. De machine van Newcomen werkte al in 1712; Watt patenteerde in 1769 de aparte condensor.</dd><dt>Let op</dt><dd>Bij lokale geschiedenis is er weinig om mee te vergelijken. En waar historici het oneens zijn, schrijf je nuance, geen "correctie".</dd></dl>
+        
+        <p class="bron">Bron: <a href="https://www.worldhistory.org/Watt_Steam_Engine">World History Encyclopedia: Watt Steam Engine</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="gebied" id="professioneel" aria-labelledby="professioneel-t">
+      <div class="gebied-kop"><span aria-hidden="true">1</span><h2 id="professioneel-t">Nadenken over je eigen praktijk</h2></div>
+      <p>In DigCompEdu heet dit "professioneel engagement": reflecteren en samenwerken.</p>
+      <ul class="methode-lijst">
+      <li class="methode toon" id="waarom-tool">
+        <img class="methode-beeld" src="decor/lamp.svg" alt="" width="80" height="80" loading="lazy">
+        <p class="kader-tag">DigCompEdu 1.3 · Reflecteren op je praktijk</p>
+        <h3>Zeg waarom je een tool gebruikt</h3>
+        <p class="methode-kern">Drie zinnen bij elke nieuwe tool in je les.</p>
+        <ol class="stroom"><li><strong>Wat ik deed:</strong> "We begonnen met een quiz."</li><li><strong>Wat het doet voor het leren:</strong> "Zo zie ik wat is blijven hangen."</li><li><strong>Wat jij ermee doet:</strong> "Kijk welke vraag je fout had."</li></ol>
+        <dl class="kennis"><dt>Waarom het werkt</dt><dd>De vraag "wat doet dit voor het leren?" dwingt een eerlijk antwoord af, en laat ook "weinig" toe. Onderzoek bij lerarenopleiders noemt dat congruent opleiden: voordoen én je keuzes hardop verantwoorden (Swennen e.a., 2008; Lunenberg e.a., 2007). Voor een klas in het secundair is het mijn eigen ervaring.</dd><dt>Let op</dt><dd>Enkel de eerste keer. Bij elke herhaling wordt het een riedel.</dd></dl>
+        
+        <p class="bron">Bron: <a href="https://doi.org/10.1080/13540600802571387">Swennen, Lunenberg &amp; Korthagen (2008)</a> · <a href="https://doi.org/10.1016/j.tate.2006.11.001">Lunenberg, Korthagen &amp; Swennen (2007)</a></p>
+      </li>
+      </ul>
+    </section>
+
+    <section class="kijk toon" id="kader" aria-labelledby="kader-t">
+      <img class="deco-zij" src="decor/passer.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true">
+      <h2 id="kader-t">De kaders waar ik mee werk</h2>
+      <h3>DigCompEdu: de kapstok</h3>
+      <p>DigCompEdu is het Europese kader voor de digitale competenties van leraren: 22 competenties in zes gebieden. De cijfers bij de titels en de groene labels op deze site verwijzen ernaar. Welke competentie bij welke methode past, is mijn inschatting, en de Nederlandse namen zijn mijn vertaling.</p>
+      <ol class="stroom">
+        <li>Professioneel engagement</li><li>Digitale bronnen</li><li>Lesgeven en leren</li><li>Evaluatie</li><li>Leerlingen versterken</li><li>Digitale competentie van leerlingen</li>
+      </ol>
+      <p class="bron">Bron: <a href="https://joint-research-centre.ec.europa.eu/digcompedu/digcompedu-framework_en">Europese Commissie, Joint Research Centre: DigCompEdu framework</a> (bekeken 12/12/2026)</p>
+      <h3>SAMR: een denkhulp, geen bewijs</h3>
+      <p>SAMR vraagt wat een tool met je opdracht doet. Mijn voorbeeld met een tijdlijn:</p>
+      <ol class="trappen">
+        <li><strong>Vervangen.</strong> Je toont de tijdlijn uit het handboek op het digibord. Zelfde taak, ander scherm.</li>
+        <li><strong>Verbeteren.</strong> De tijdlijn staat op ware schaal en je kan inzoomen.</li>
+        <li><strong>Aanpassen.</strong> Leerlingen schatten eerst zelf en zien meteen hoe ver ze ernaast zaten. De taak verandert.</li>
+        <li><strong>Herdefiniëren.</strong> Leerlingen bouwen een tijdlijn met eigen gebeurtenissen en verdedigen hun keuzes.</li>
+      </ol>
+      <p>Hoger op de trap is niet vanzelf beter. Het model komt van Ruben Puentedura en komt in het wetenschappelijk onderzoek nauwelijks voor. De kritiek: het houdt geen rekening met de context en kijkt meer naar het product dan naar het leren (Hamilton e.a., 2016). Daarom vraag ik bij elke methode liever: welk doel, zie ik leerwinst, en is iedereen mee?</p>
+      <p class="bron">Bron: <a href="https://doi.org/10.1007/s11528-016-0091-y">Hamilton, Rosenberg &amp; Akcaoglu (2016), TechTrends</a></p>
+    </section>
+
+    <section class="contact toon" id="op-maat" aria-labelledby="op-maat-titel">
+      <div class="sticker"><h2 id="op-maat-titel">Mis je een methode?</h2></div>
+      <p>Mail me welke werkvorm je hier wil zien, of waar je in je klas op vastloopt. We kunnen ook samen zitten en het op papier uitwerken. Zet geen namen of gegevens van leerlingen in je mail.</p>
       <p id="contact-knop"></p>
     </section>
   </main>
