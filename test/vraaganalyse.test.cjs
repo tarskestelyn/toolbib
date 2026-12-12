@@ -69,6 +69,16 @@ const zonder = V.analyseer(g, [vg.sleutel[0], null]);
 assert.strictEqual(zonder.aantalVragen, 1);
 assert.strictEqual(zonder.vragen[1].telt, false);
 
+// Lange keuzeteksten zijn geen open vraag; veel verschillende antwoorden wel.
+const lang = 'Omdat de stoommachine van Watt veel zuiniger was dan die van Newcomen en dus overal bruikbaar werd';
+assert.ok(!V.isOpen(Array.from({ length: 20 }, (_, k) => `${lang} ${k % 4}`)));
+assert.ok(V.isOpen(Array.from({ length: 20 }, (_, k) => `antwoord ${k}`)));
+
+// Een versiekolom, ook als vraag gesteld.
+const vv = V.anonimiseer(V.leesCsv('Welke versie had je?,V1 lang genoeg\nA,x\nB,y\nA,y'));
+assert.ok(vv.heeftVersieKolom);
+assert.deepStrictEqual(V.splitsVersies(vv).map((x) => [x.naam, x.set.rijen.length]), [['A', 2], ['B', 1]]);
+
 // Afschermen van kleine aantallen.
 assert.strictEqual(V.toonAantal(0), '0');
 assert.strictEqual(V.toonAantal(1), '<3');

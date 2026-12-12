@@ -161,7 +161,7 @@
   const FEEDBACK_ALG = /^(quiz feedback|feedback over (de )?(test|quiz)|feedback)$/i;
   const PUNTEN_VRAAG = /^(points|punten)\s*[-–:]\s*(.+)$/i;
   const FEEDBACK_VRAAG = /^feedback\s*[-–:]\s*(.+)$/i;
-  const VERSIE = /^(versie|version|reeks|toetsversie)$/i;
+  const VERSIE = /^(welke\s+)?(versie|version|reeks|toetsversie)\b[^?]{0,25}\??$/i;
 
   function isIdentiteit(kop) {
     const k = kop.trim();
@@ -175,7 +175,8 @@
     if (!gevuld.length) return true;
     const uniek = new Set(gevuld).size;
     const lengte = gevuld.reduce((s, v) => s + v.length, 0) / gevuld.length;
-    return lengte > 60 || (uniek > 10 && uniek > gevuld.length * 0.5);
+    // Lange keuzeteksten bij meerkeuze blijven: die hebben maar een handvol verschillende waarden.
+    return (lengte > 60 && uniek > 6) || (uniek > 10 && uniek > gevuld.length * 0.5);
   }
 
   function getal(v) {
