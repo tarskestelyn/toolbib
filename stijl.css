@@ -410,3 +410,11 @@ body > * { position: relative; z-index: 1; }
 @media (max-width: 640px) { .reel { grid-template-columns: 1fr; } .reel figure { max-width: 20rem; } }
 .hoek img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 0 .4rem; transition: transform .25s; }
 @media (prefers-reduced-motion: no-preference) { .hoek:hover img { transform: rotate(-8deg) scale(1.08); } }
+.figuren { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; padding: 0; margin: 0 0 1.4rem; align-items: flex-end; }
+.figuren img { width: 4.5rem; height: 4.5rem; display: block; }
+.figuren li:nth-child(odd) { transform: rotate(-4deg); } .figuren li:nth-child(even) { transform: rotate(3deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .figuren li { transition: transform .25s; }
+  .figuren li:hover { transform: translateY(-8px) rotate(6deg) scale(1.1); }
+}
+@media print { .figuren { display: none; } }
