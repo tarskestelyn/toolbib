@@ -1,6 +1,6 @@
 # Tars' Toolbib
 
-AI-tools en tips voor leerkrachten, getest, met bron en privacycheck. Een project van Tars Kestelyn, leerkracht geschiedenis en lector digitale didactiek.
+AI-tools en tips voor leerkrachten, getest, met bron en privacycheck. Een project van Tars Kestelyn, enthousiaste digitale leerkracht.
 
 Online: **https://tarstoolbib.github.io**
 

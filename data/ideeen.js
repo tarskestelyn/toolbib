@@ -1,12 +1,12 @@
-// Tars' Toolbib: Ideeën & infographics. Bevindingen uit Tars' eigen praktijk (HOGENT, geschiedenisklas),
+// Tars' Toolbib: Ideeën & infographics. Bevindingen uit Tars' eigen praktijk (geschiedenisklas, digitale didactiek),
 // omgezet in een idee, een voorbeeld of een infographic. Eén object per idee, nieuwste bovenaan.
 // Gecontroleerd door `node toolbib/check-zelf.mjs`.
-// Regels: nooit namen, werk, punten of citaten van leerlingen of studenten; geen interne documenten van school of hogeschool.
+// Regels: nooit namen, werk, punten of citaten van leerlingen of studenten; geen interne documenten van een school of organisatie.
 // Een infographic is een eigen beeld in ideeen/beelden/ (bron en licentie in ideeen/beelden/BRONNEN.md).
 
 window.TOOLBIB_IDEEEN = {
   SOORTEN: ['Infographic', 'Idee', 'Voorbeeld'],
-  CONTEXTEN: ['Geschiedenisklas', 'Lerarenopleiding (HOGENT)', 'Algemeen'],
+  CONTEXTEN: ['Geschiedenisklas', 'Digitale didactiek', 'Algemeen'],
 
   ideeen: [
     {

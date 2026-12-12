@@ -63,7 +63,7 @@
     gevonden.forEach((t, n) => lijst.append(kaart(t, n)));
     if (!gevonden.length) {
       const li = maak('li', 'leeg-kaart');
-      li.append(maak('p', 'kicker', 'Binnenkort'), maak('p', '', 'Hier komen ideeën, voorbeelden en infographics uit mijn geschiedenisklas en de lerarenopleiding. Kijk intussen bij de tools en de tips.'));
+      li.append(maak('p', 'kicker', 'Binnenkort'), maak('p', '', 'Hier komen ideeën, voorbeelden en infographics uit mijn geschiedenisklas. Kijk intussen bij de tools en de tips.'));
       lijst.append(li);
     }
   }
