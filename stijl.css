@@ -597,3 +597,5 @@ select, input[type='search'] { min-height: 46px; }
 .hoeken-start { margin: 0 0 3rem; }
 .zelf-lijst .kader-tag { align-self: flex-start; }
 .kijk .stroom li { flex: 1 1 12rem; }
+.hoofdnav a.nav-knop { background: var(--geel); border-radius: var(--los-1); padding: .3rem 1rem .4rem; transform: rotate(-1deg); }
+.hoofdnav a.nav-knop:hover, .hoofdnav a.nav-knop[aria-current='page'] { background: var(--geel); box-shadow: 0 0 0 3px var(--inkt); }
