@@ -322,3 +322,80 @@ body > * { position: relative; z-index: 1; }
 .builds-lijst { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
 .zelf-lijst h2 { margin: 0; font-size: 1.5rem; } .zelf-lijst h2 a { text-decoration: none; }
 .ai-evaluatie { font-size: .92rem; border-left: 5px solid var(--rood); padding-left: .7rem; }
+
+/* 16. Animatie en tierlantijntjes (alles uit bij "minder beweging") ------- */
+.komt-later { max-width: 44rem; margin: 0 0 2.5rem; }
+.over-mij { max-width: 44rem; margin: 0 0 2.5rem; }
+.hoek-lijst { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.6rem; margin: 0 0 3rem; }
+.hoek { display: block; height: 100%; padding: 1.2rem 1.4rem 1.4rem; background: var(--wit); border-radius: var(--los-1); text-decoration: none; box-shadow: 0 12px 18px -14px rgba(20, 33, 61, .5); transition: transform .2s, box-shadow .2s; }
+.hoek-lijst li:nth-child(even) .hoek { border-radius: var(--los-2); }
+.hoek h3 { margin: 0 0 .3rem; }
+.hoek p { margin: 0; font-size: .98rem; color: var(--inkt-zacht); }
+.hoek .nog { font: 400 1.05rem var(--marker); color: var(--rood-tekst); }
+.hoek:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 18px 22px -14px rgba(20, 33, 61, .55); }
+
+/* Tierlantijntje bij het logo: een sterretje dat af en toe flonkert. */
+.label > span:first-child, .label > a:first-child { position: relative; }
+.label > span:first-child::after, .label > a:first-child::after {
+  content: '\2726'; position: absolute; right: -.95rem; top: -.75rem; color: var(--geel); font-size: 1.15rem; line-height: 1;
+  text-shadow: 1px 1px 0 var(--inkt); pointer-events: none;
+}
+.label > span:first-child::before, .label > a:first-child::before {
+  content: '\2726'; position: absolute; right: -1.5rem; top: .35rem; color: var(--rood); font-size: .6rem; line-height: 1; pointer-events: none;
+}
+
+/* Koffiering van de mok: een stempel op het papier. */
+.kop-decor::before {
+  content: ''; position: absolute; z-index: -1; left: 6%; top: 30%; width: 82%; aspect-ratio: 1; border-radius: 50%;
+  border: .55rem solid rgba(122, 74, 42, .28); border-right-color: rgba(122, 74, 42, .1); border-bottom-color: rgba(122, 74, 42, .18);
+  transform: rotate(-24deg);
+}
+.kop-decor::after {
+  content: ''; position: absolute; z-index: -1; left: 58%; top: 82%; width: .55rem; height: .55rem; border-radius: 50%; background: rgba(122, 74, 42, .3);
+  box-shadow: .9rem .5rem 0 -.1rem rgba(122, 74, 42, .22);
+}
+.kop-decor img { transform-origin: 50% 90%; }
+
+/* Eigen cursor: een papieren vliegtuigje, enkel met muis en zonder minder-beweging. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 14 L30 3 L21 29 L15 19 Z' fill='%23FFF6E9' stroke='%2314213D' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M15 19 L30 3 M15 19 L16 27' fill='none' stroke='%2314213D' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 13, auto; }
+  a, button, summary, label, select, [role='button'], input[type='checkbox'], input[type='radio'] { cursor: pointer; }
+  input[type='text'], input[type='search'], input[type='email'], input:not([type]), textarea { cursor: text; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Bij het laden: kop komt binnen, markeerstreep en krabbel worden getekend, de mok wordt neergezet en laat een ring achter. */
+  @keyframes binnen { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes teken { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+  @keyframes markeer-in { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+  @keyframes stempel { 0% { opacity: 0; transform: rotate(-24deg) scale(1.5); } 60% { opacity: 1; transform: rotate(-24deg) scale(.94); } 100% { opacity: 1; transform: rotate(-24deg) scale(1); } }
+  @keyframes neerzetten { 0% { transform: translateY(-18px) rotate(-6deg); opacity: 0; } 70% { transform: translateY(2px) rotate(1deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes flonker { 0%, 70%, 100% { transform: scale(1) rotate(0); } 80% { transform: scale(1.35) rotate(20deg); } 90% { transform: scale(.9) rotate(-10deg); } }
+  @keyframes wiebel { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(6deg); } }
+
+  .kop .kicker, .kop h1, .kop .intro { animation: binnen .6s ease-out both; }
+  .kop h1 { animation-delay: .08s; } .kop .intro { animation-delay: .22s; }
+  .kop .krabbel { animation: teken .7s .3s ease-out both; background-repeat: no-repeat; background-position: left center; background-size: 100% 100%; }
+  .kop .accent { background-repeat: no-repeat; background-position: left bottom; background-size: 100% 100%; animation: markeer-in .7s .45s ease-out both; }
+  .kop-decor img { animation: neerzetten .7s .35s ease-out both; }
+  .kop-decor:hover img { animation: wiebel .6s ease-in-out; }
+  .kop-decor::before { animation: stempel .5s .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .kop-decor::after { animation: binnen .4s 1.2s ease-out both; }
+  .label > span:first-child::after, .label > a:first-child::after { animation: flonker 4s 1.5s infinite; }
+
+  /* Bij het scrollen: secties en kaarten schuiven zacht binnen (enkel als het script draait). */
+  .anim main > section:not(.is-zichtbaar), .anim main > h2:not(.is-zichtbaar), .anim .toon:not(.is-zichtbaar) { opacity: 0; transform: translateY(22px); }
+  .anim main > section, .anim main > h2, .anim .toon { transition: opacity .6s ease-out, transform .6s ease-out; }
+
+  /* Hover: kaarten tillen zacht op. */
+  .zelf-lijst .kaart article, .lijst > li, .teaser-tips .knop { transition: transform .2s, box-shadow .2s; }
+  .zelf-lijst .kaart:hover article { transform: translateY(-5px) rotate(0); box-shadow: 0 20px 24px -14px rgba(20, 33, 61, .55); }
+  .lijst > li:hover { transform: translateY(-3px); }
+  .hoofdnav a { transition: background-size .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .label > span:first-child::after, .label > a:first-child::after { animation: none; }
+}
+@media print { .label > span::before, .label > span::after, .label > a::before, .label > a::after { display: none; } }
+.hoeken { width: min(100% - 2.5rem, var(--breed)); margin-inline: auto; }
+.hoeken-titel { font-size: 1.6rem; }
