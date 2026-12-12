@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Differentiatieplanner · Tars' Toolbib</title>
-  <meta name="description" content="Van één lesdoel naar een les met drie routes: instap, kern en uitdaging. Met checkvraag, tijdsverdeling en routekaarten om af te drukken. Ook voor BuSO, avondonderwijs en praktijkvakken.">
+  <meta name="description" content="Van één lesdoel naar een les volgens expliciete directe instructie (EDI), met checkvraag, instructietafel en verdieping. Met tijdsverdeling en kaarten om af te drukken. Ook voor BuSO, avondonderwijs en praktijkvakken.">
   <link rel="stylesheet" href="../../stijl.css">
   <style>
     /* Enkel wat deze build extra nodig heeft; de rest komt uit ../../stijl.css. */
@@ -23,11 +23,18 @@
     .tijdbalk { display: flex; height: 2.6rem; margin: 1rem 0 .4rem; border-radius: var(--los-1); overflow: hidden; border: 3px solid var(--inkt); max-width: 52rem; }
     .tijdbalk span { display: flex; align-items: center; justify-content: center; font: 800 .85rem var(--titel); white-space: nowrap; overflow: hidden; border-right: 2px dashed rgba(20, 33, 61, .4); }
     .tijdbalk span:last-child { border-right: 0; }
-    .t-instructie { background: var(--papier-donker); }
+    .t-voorkennis, .t-doel { background: var(--groen-licht); }
+    .t-uitleg, .t-samen { background: var(--papier-donker); }
     .t-check { background: var(--oranje-licht); }
-    .t-routes { background: var(--geel); }
+    .t-zelfstandig { background: var(--geel); }
     .t-pauze { background: #fff; }
-    .t-afronden { background: var(--groen-licht); }
+    .t-exit { background: var(--groen-licht); }
+    .tijdbalk, .tijdbalk span, .legende i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .legende { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+    .legende i { display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--inkt); vertical-align: -3px; margin-right: .35rem; }
+    .fases .diff { font-size: .95rem; color: var(--inkt-zacht); margin-top: .3rem; }
+    .fases .diff strong { color: var(--inkt); }
+    .fases .klok { font-size: .85rem; color: var(--inkt-zacht); }
     .fases { list-style: none; padding: 0; margin: 1.2rem 0; max-width: 52rem; }
     .fases li { display: grid; grid-template-columns: 6rem 1fr; gap: .2rem 1rem; padding: .7rem 0; border-bottom: 2px dashed rgba(20, 33, 61, .2); }
     .fases .min { font: 400 1.5rem var(--marker); color: var(--rood); grid-row: span 2; white-space: nowrap; }
@@ -48,6 +55,7 @@
     .routekaart textarea { width: 100%; min-height: 6.5rem; font: inherit; font-size: 1rem; padding: .5rem; border: 2px dashed rgba(20, 33, 61, .35); border-radius: var(--los-2); background: transparent; color: var(--inkt); resize: vertical; }
     .routekaart ul { padding-left: 1.1rem; margin: .5rem 0; font-size: .95rem; }
     .routekaart .klaar { font-weight: 800; margin: .6rem 0 0; }
+    .opdracht-print { white-space: pre-line; }
     .stappen { counter-reset: s; list-style: none; padding: 0; max-width: 48rem; }
     .stappen li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3rem; }
     .stappen li::before { content: counter(s); position: absolute; left: 0; top: -.3rem; font: 400 2rem var(--marker); color: var(--rood); }
@@ -71,7 +79,7 @@
     <p class="kicker">Dertig leerlingen, dertig tempo's?</p>
     <h1>Differentiatie<span class="accent">planner</span></h1>
     <span class="krabbel" aria-hidden="true"></span>
-    <p class="intro"><strong>Het probleem:</strong> differentiëren klinkt goed, maar wie maakt elke les drie versies? Deze planner vertrekt van één lesdoel voor iedereen en maakt er een les van met een checkvraag en drie routes: <em>instap</em>, <em>kern</em> en <em>uitdaging</em>. Met tijdsverdeling en routekaarten om af te drukken. Ook voor BuSO, avondonderwijs en de werkplaats.</p>
+    <p class="intro"><strong>Het probleem:</strong> differentiëren klinkt goed, maar wie maakt elke les drie versies? Deze planner vertrekt van één lesdoel voor iedereen en bouwt de les op volgens expliciete directe instructie (EDI): terugblik, lesdoel, uitleg, samen oefenen, checkvraag, zelfstandig werken met een <em>instructietafel</em>, en een exitvraag. Per fase staat erbij hoe je differentieert. Met tijdsverdeling en kaarten om af te drukken. Ook voor BuSO, avondonderwijs en de werkplaats.</p>
     <p class="meta">
       <span class="tag">Leerkrachten</span>
       <span class="tag">Lager tot hoger, BuSO, avondonderwijs</span>
@@ -84,18 +92,22 @@
     <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
     <aside class="privacykaart" aria-labelledby="privacy-titel">
       <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
-      <p>De planner vraagt geen namen en bewaart of verstuurt niets: alles gebeurt in je browser, en na herladen is het weg. Wie in welke route zit, beslist de checkvraag in de klas, niet een lijst. Zet geen namen, zorgnoden of attesten op de routekaarten.</p>
+      <p>De planner vraagt geen namen en bewaart of verstuurt niets: alles gebeurt in je browser, en na herladen is het weg. Wie aan de instructietafel komt, beslist de checkvraag in de klas, niet een lijst. Zet geen namen, zorgnoden of attesten op de kaarten.</p>
     </aside>
 
     <section class="kennis-blok" aria-labelledby="kennis-titel">
       <h2 id="kennis-titel">Voor jou als leerkracht</h2>
       <dl class="kennis">
-        <dt>Waarom dit werkt</dt>
-        <dd>Dit is <em>convergente</em> differentiatie: hetzelfde doel voor iedereen, korte instructie, een check, en wie klaar is, gaat verder. Wie het nog niet snapt, krijgt extra instructie; wie het al kan, gaat dieper op dezelfde stof. De groepjes zijn tijdelijk (<a href="https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf">NRO-leidraad, 2021</a>). Het GO! noemt dat doelgerichte differentiatie: proactief, positief en planmatig omgaan met verschillen (<a href="https://pro.g-o.be/download/GOPRO-1830562155-378/Fiche%202%20Doelgerichte%20differentiatie">GO!-fiche</a>). Let op: de NRO-leidraad gaat over het Nederlandse basisonderwijs. Voor het buitengewoon secundair onderwijs (BuSO), avondonderwijs en de werkplaats is de opbouw mijn eigen vertaling.</dd>
+        <dt>Waarom deze opbouw</dt>
+        <dd>De les volgt de fasen van expliciete directe instructie zoals de <a href="https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf">NRO-leidraad (2021, p. 25-26)</a> ze samenvat: voorkennis activeren, lesdoel, instructie, begeleide inoefening, controle, zelfstandige verwerking en verlengde instructie. Uitleggen in kleine stappen, na elke stap oefenen, het begrip van iedereen checken en pas loslaten als zowat acht op tien antwoorden juist zijn: dat komt uit de tien principes van <a href="https://www.aft.org/sites/default/files/media/2014/ae_spring2012.pdf">Rosenshine (2012)</a>.</dd>
+        <dt>Waar de differentiatie zit</dt>
+        <dd>Het doel is voor iedereen hetzelfde. Je differentieert in hoeveel instructie iemand krijgt: wie de checkvraag fout heeft, krijgt aan de instructietafel extra uitleg en oefening in een groepje van twee tot zes, en schuift door zodra het lukt. Wie het al kan, gaat dieper op hetzelfde doel. De leidraad noemt dat convergente differentiatie en waarschuwt voor vaste niveaugroepen (p. 36-37).</dd>
+        <dt>Wat het onderzoek wel en niet zegt</dt>
+        <dd>Differentiatie levert in het lager gemiddeld een klein effect op. Leerlingen alleen in groepjes per niveau zetten helpt niet, en voor zwakkere leerlingen werkt het eerder nadelig (<a href="https://doi.org/10.1016/j.edurev.2018.02.002">Deunk e.a., 2018</a>). Voor het secundair zijn er weinig goede studies (<a href="https://doi.org/10.3389/fpsyg.2019.02366">Smale-Jacobse e.a., 2019</a>). Daarom draait deze planner om goede instructie voor iedereen, met extra tijd aan de tafel bovenop. De instructietafel is geen lager doel.</dd>
         <dt>Wat jij blijft beoordelen</dt>
-        <dd>Het lesdoel en de checkvraag: daar staat of valt alles mee. Jij kiest de oefeningen, en jij ziet wie toch van route moet wisselen. De planner geeft alleen de opbouw van de les. De inhoud vul je zelf in.</dd>
+        <dd>Het lesdoel en de checkvraag: daar staat of valt alles mee. Jij kiest de oefeningen, en jij ziet wie toch van plek moet wisselen. De planner geeft alleen de opbouw van de les. De inhoud vul je zelf in.</dd>
         <dt>Waar het niet werkt</dt>
-        <dd>Als je lesdoel te breed is ("kennismaken met ..."): dan is er niets om te checken. Bij een eerste kennismaking met iets helemaal nieuws, waar iedereen nog instructie nodig heeft. En niet als vaste niveaugroepen: dat is net wat je wil vermijden.</dd>
+        <dd>Als je lesdoel te breed is ("kennismaken met ..."): dan is er niets om te checken. Bij open onderzoeksopdrachten of projectwerk, waar leerlingen zelf een weg zoeken: daar past een andere opbouw. En niet als vaste niveaugroepen: dat is net wat je wil vermijden.</dd>
       </dl>
     </section>
 
@@ -108,7 +120,7 @@
         </label>
         <div class="naast">
           <label class="veld">Vak
-            <input type="text" id="vak" autocomplete="off" placeholder="bv. Geschiedenis">
+            <input type="text" id="vak" maxlength="60" autocomplete="off" placeholder="bv. Geschiedenis">
           </label>
           <label class="veld">Doelgroep
             <select id="doelgroep"></select>
@@ -118,8 +130,12 @@
           </label>
         </div>
         <label class="vink"><input type="checkbox" id="praktijk"> <span>Praktijkles (werkplaats, keuken, atelier, labo)</span></label>
+        <label class="veld">Wat moeten ze al kunnen? (mag leeg)
+          <span class="hint">Voor de terugblik aan het begin van de les.</span>
+          <input type="text" id="voorkennis" maxlength="200" autocomplete="off" placeholder="bv. jaartallen op een tijdlijn plaatsen">
+        </label>
         <label class="veld">Je checkvraag (mag ook later)
-          <span class="hint">Eén vraag waarbij elk fout antwoord een typische fout toont.</span>
+          <span class="hint">Een open vraag, of meerkeuze waarbij elk fout antwoord een typische fout toont. "Snapt iedereen het?" telt niet.</span>
           <textarea id="checkvraag" rows="2" maxlength="400" placeholder="bv. Welke bron is het oudst: A, B of C?"></textarea>
         </label>
       </form>
@@ -135,44 +151,57 @@
       <p><span class="lesdoel" id="plan-doel"></span></p>
       <p class="hint" id="plan-meta"></p>
       <div class="tijdbalk" id="tijdbalk" aria-hidden="true"></div>
+      <ul class="legende" aria-hidden="true">
+        <li><i class="t-voorkennis"></i>Terugblik, doel, exitvraag</li>
+        <li><i class="t-uitleg"></i>Uitleg en samen oefenen</li>
+        <li><i class="t-check"></i>Checkvraag</li>
+        <li><i class="t-zelfstandig"></i>Zelfstandig en instructietafel</li>
+        <li><i class="t-pauze"></i>Pauze</li>
+      </ul>
       <ol class="fases" id="fases"></ol>
       <h3>Let op</h3>
       <ul class="letop" id="letop"></ul>
       <div class="knoppen">
         <button type="button" class="knop-zacht" id="print-plan">Druk het plan af</button>
+        <button type="button" class="knop-zacht" id="kopieer">Kopieer het plan als tekst</button>
       </div>
+      <p class="hint" id="kopieer-melding" aria-live="polite"></p>
     </section>
 
     <section id="kaarten" class="blok" aria-labelledby="kaarten-titel" hidden>
-      <h2 id="kaarten-titel"><span class="stapnr" aria-hidden="true">3</span> Routekaarten voor op tafel</h2>
-      <p>Pas de opdracht aan in je eigen woorden. Druk ze af en leg ze op de tafels: wie klaar is, weet zonder te vragen wat de volgende stap is.</p>
+      <h2 id="kaarten-titel"><span class="stapnr" aria-hidden="true">3</span> Kaarten voor op tafel</h2>
+      <p>De kaarten spreken de leerling aan. Pas de opdracht aan in je eigen woorden, druk ze af en leg ze op de tafels: wie klaar is, weet zonder te vragen wat de volgende stap is.</p>
       <div class="kaarten" id="kaartenlijst"></div>
       <div class="knoppen">
-        <button type="button" class="knop" id="print-kaarten">Druk de routekaarten af</button>
+        <button type="button" class="knop" id="print-kaarten">Druk de kaarten af</button>
       </div>
     </section>
 
     <section id="handleiding" class="blok" aria-labelledby="hl-titel">
       <h2 id="hl-titel"><span class="stapnr" aria-hidden="true">4</span> Zo doe ik het</h2>
       <ol class="stappen">
-        <li><strong>Eén doel, dat ik kan checken.</strong> Ik schrijf het op het bord. Staat er "begrijpen" of "kennismaken" in, dan herschrijf ik het tot iets wat je kan zien: dateren, berekenen, zagen, uitleggen.</li>
-        <li><strong>Eerst de checkvraag, dan de instructie.</strong> Ik maak de checkvraag vóór ik de les voorbereid. Elk fout antwoord moet me iets vertellen: welke fout zit erachter?</li>
-        <li><strong>Kort voordoen, hardop denken.</strong> Niet alles uitleggen wat ik weet: enkel wat nodig is voor het doel. Eén voorbeeld samen.</li>
-        <li><strong>Iedereen antwoordt tegelijk.</strong> Wisbordjes of kaartjes A-B-C omhoog. Zo zie ik in tien seconden wie verder kan, en niemand staat alleen met een fout antwoord.</li>
-        <li><strong>Instaptafel bij mij.</strong> Wie fout had, komt bij mij. De rest werkt. Na tien minuten check ik opnieuw: wie het snapt, schuift door naar de kern.</li>
-        <li><strong>Uitdaging betekent een moeilijkere vraag.</strong> Geen extra blad met tien oefeningen erbij, wel een vraag die doet nadenken over hetzelfde doel.</li>
-        <li><strong>Samen afronden.</strong> Iedereen dezelfde exitvraag. Die bepaalt waar de volgende les start. De groepjes van vandaag gelden alleen voor vandaag.</li>
+        <li><strong>Eén doel, dat ik kan checken.</strong> Ik schrijf het op het bord als "Ik kan ...". Staat er "begrijpen" of "kennismaken" in, dan herschrijf ik het tot iets wat je kan zien: dateren, berekenen, zagen, uitleggen.</li>
+        <li><strong>Eerst de checkvraag, dan de uitleg.</strong> Ik maak de checkvraag vóór ik de les voorbereid. Elk fout antwoord moet me iets vertellen: welke fout zit erachter?</li>
+        <li><strong>Terugblik bij de start.</strong> Twee of drie vragen over wat ze nodig hebben. Wie daar al vastloopt, zet ik dichter bij mij tijdens de uitleg.</li>
+        <li><strong>Kleine stappen, hardop denken.</strong> Enkel uitleggen wat nodig is voor het doel. Na elke stap oefenen we samen, en iedereen antwoordt tegelijk op een wisbordje.</li>
+        <li><strong>Pas loslaten als het lukt.</strong> Zolang veel antwoorden fout zijn, doe ik nog een ronde samen. Pas daarna komt de checkvraag.</li>
+        <li><strong>Instructietafel bij mij.</strong> Wie de checkvraag fout had, komt aan tafel. Ik leg het opnieuw uit met een ander voorbeeld, we maken er samen één en dan één alleen. Wie het kan, gaat terug naar zijn plaats.</li>
+        <li><strong>Verdieping is een moeilijkere vraag.</strong> Geen extra blad met tien oefeningen erbij, wel een vraag die doet nadenken over hetzelfde doel.</li>
+        <li><strong>Exitvraag, en later nog eens.</strong> Iedereen dezelfde vraag. Die bepaalt wie volgende les meteen aan tafel begint. Een week later stel ik ze opnieuw in de terugblik.</li>
       </ol>
-      <p class="hint">Dit is mijn eigen manier van werken en geen resultaat van onderzoek. De planner zelf is een eerste versie en nog niet in de klas getest, ook niet in het BuSO of het avondonderwijs: laat me weten hoe het bij jou loopt.</p>
+      <p class="hint">Dit is mijn eigen manier van werken, gebaseerd op EDI. De planner zelf is een eerste versie en nog niet in de klas getest, ook niet in het BuSO of het avondonderwijs: laat me weten hoe het bij jou loopt.</p>
     </section>
   </main>
 
   <footer class="voet">
     <p class="alleen-leerkracht"><a href="../../index.html">&larr; Terug naar start</a></p>
     <h2>Bronnen</h2>
-    <p>Nationaal Regieorgaan Onderwijsonderzoek (2021). <a href="https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf"><em>Differentiatie als sleutel voor gelijke kansen</em></a> (leidraad, Nederlands basisonderwijs). Bekeken op 12/12/2026.</p>
-    <p>GO! onderwijs van de Vlaamse Gemeenschap. <a href="https://pro.g-o.be/download/GOPRO-1830562155-378/Fiche%202%20Doelgerichte%20differentiatie"><em>Fiche 2: Doelgerichte differentiatie</em></a>. Bekeken op 12/12/2026.</p>
-    <p>Opbouw, routes en handleiding: eigen praktijk.</p>
+    <p>Bosker, R., Durgut, F., Edzes, H., Jol, M., van Tuijl, C. &amp; van der Vegt, A.L. (2021). <a href="https://www.onderwijskennis.nl/sites/onderwijskennis/files/media-files/DIFFERENTIATIE%20Digitaal%20240921.pdf"><em>Differentiatie als sleutel voor gelijke kansen</em></a> (leidraad, NRO; Nederlands basisonderwijs). Bekeken op 12/12/2026.</p>
+    <p>Rosenshine, B. (2012). <a href="https://www.aft.org/sites/default/files/media/2014/ae_spring2012.pdf">Principles of Instruction</a>. <em>American Educator</em>, 36(1), 12-19, 39. Bekeken op 12/12/2026.</p>
+    <p>Deunk, M.I., Jacobse, A.E., de Boer, H., Doolaard, S. &amp; Bosker, R.J. (2018). Effective differentiation practices. <em>Educational Research Review</em>, 24, 31-54. <a href="https://doi.org/10.1016/j.edurev.2018.02.002">doi.org/10.1016/j.edurev.2018.02.002</a></p>
+    <p>Smale-Jacobse, A.E., Meijer, A., Helms-Lorenz, M. &amp; Maulana, R. (2019). Differentiated instruction in secondary education. <em>Frontiers in Psychology</em>, 10, 2366. <a href="https://doi.org/10.3389/fpsyg.2019.02366">doi.org/10.3389/fpsyg.2019.02366</a></p>
+    <p>Verder lezen over EDI: Hollingsworth, J. &amp; Ybarra, S. (bewerking M. Schmeier), <em>Expliciete Directe Instructie 2.0</em> (Pica, 2020). Boek, niet online.</p>
+    <p>Tijdsverdeling, lengte van de uitlegstappen, kaarten en handleiding: eigen keuzes.</p>
     <p>Een build van Tars Kestelyn · <a href="../../builds.html">Meer builds</a></p>
   </footer>
 

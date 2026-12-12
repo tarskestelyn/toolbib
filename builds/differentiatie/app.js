@@ -19,6 +19,8 @@
     sel.append(o);
   }
 
+  let laatste = null;
+
   function toon(p) {
     $('plan-doel').textContent = p.lesdoel;
     $('plan-meta').textContent = `${p.doelgroep}${p.vak ? ` · ${p.vak}` : ''} · ${p.tijd.totaal} minuten`;
@@ -31,11 +33,24 @@
     }
     const fases = $('fases');
     fases.replaceChildren();
+    let klok = 0;
     for (const f of p.fases) {
       const li = maak('li');
-      li.append(maak('span', 'min', `${f.min} min`), maak('h3', '', f.naam), maak('p', '', f.wat));
+      const kop = maak('h3', '', f.naam);
+      kop.append(' ', maak('span', 'klok', `(minuut ${klok} tot ${klok + f.min})`));
+      const tekst = maak('div');
+      tekst.append(maak('p', '', f.wat));
+      if (f.differentiatie) {
+        const d = maak('p', 'diff');
+        d.append(maak('strong', '', 'Differentiatie: '), f.differentiatie);
+        tekst.append(d);
+      }
+      li.append(maak('span', 'min', `${f.min} min`), kop, tekst);
       fases.append(li);
+      klok += f.min;
     }
+    laatste = p;
+    $('kopieer-melding').textContent = '';
     $('letop').replaceChildren(...p.tips.map((t) => maak('li', '', t)));
 
     const kaarten = $('kaartenlijst');
@@ -72,6 +87,7 @@
       doelgroep: sel.value,
       lesduur: Number($('lesduur').value),
       praktijk: $('praktijk').checked,
+      voorkennis: $('voorkennis').value,
       checkvraag: $('checkvraag').value,
     });
     if (!p.ok) {
@@ -91,6 +107,7 @@
     sel.value = 'buso';
     $('lesduur').value = '100';
     $('praktijk').checked = true;
+    $('voorkennis').value = 'delen door 2, grammen en kilogram';
     $('checkvraag').value = 'Het recept vraagt 300 g bloem voor 4 personen. Hoeveel voor 2 personen? A: 150 g, B: 600 g, C: 298 g.';
     maakPlan();
   });
@@ -102,4 +119,14 @@
   }
   $('print-plan').addEventListener('click', () => druk('print-plan'));
   $('print-kaarten').addEventListener('click', () => druk('print-kaarten'));
+  $('kopieer').addEventListener('click', async () => {
+    if (!laatste) return;
+    const tekst = D.alsTekst(laatste);
+    try {
+      await navigator.clipboard.writeText(tekst);
+      $('kopieer-melding').textContent = 'Gekopieerd. Plak het in je eigen lesvoorbereiding.';
+    } catch (e) {
+      $('kopieer-melding').textContent = 'Kopiëren lukt hier niet (de browser blokkeert het klembord). Gebruik "Druk het plan af" en kies "Opslaan als pdf".';
+    }
+  });
 })();
