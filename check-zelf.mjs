@@ -77,6 +77,17 @@ for (const [i, t] of tools.entries()) {
   for (const v of ['waarom', 'jijBeoordeelt', 'nietVoor']) {
     if (!t.kennis || !t.kennis[v] || t.kennis[v].length < 30) fouten.push(`${naam}: kennis.${v} ontbreekt of is te kort (waarom het werkt, wat de leerkracht beoordeelt, waar het niet werkt)`);
   }
+  if (t.leerlingvenster) {
+    const html = existsSync(join(map, t.pagina)) ? readFileSync(join(map, t.pagina), 'utf8') : '';
+    if (!/<head>[\s\S]*<script src=["'](\.\.\/)*venster\.js["']>[\s\S]*<\/head>/.test(html)) fouten.push(`${naam}: leerlingvenster vraagt <script src="../venster.js"> in <head>`);
+    if (!/id=["']klasbalk["']/.test(html)) fouten.push(`${naam}: leerlingvenster vraagt <div id="klasbalk" class="klasbalk alleen-leerkracht">`);
+    for (const k of ['privacykaart', 'kennis-blok', 'hoofdnav']) {
+      if (new RegExp(`class=["']${k}(?![^"']*alleen-leerkracht)`).test(html)) fouten.push(`${naam}: .${k} moet ook de klasse alleen-leerkracht hebben (leerlingen zien die niet)`);
+    }
+  }
+  if ((t.taken || []).includes('Evaluatie en feedback') && (!t.aiEvaluatie || t.aiEvaluatie.length < 60)) {
+    fouten.push(`${naam}: tool rond evaluatie mist 'aiEvaluatie' (wie beslist, AI-verordening hoog risico bij evaluatie, bias)`);
+  }
   if (!['nieuw', 'beter'].includes(t.soort)) fouten.push(`${naam}: 'soort' moet 'nieuw' of 'beter' zijn`);
   if (t.soort === 'beter' && !t.beterDan) fouten.push(`${naam}: zeg in 'beterDan' wat er beter is dan het bestaande`);
   for (const n of t.niveaus || []) if (!NIVEAUS.includes(n)) fouten.push(`${naam}: onbekend niveau '${n}'`);
@@ -171,6 +182,31 @@ for (const pagina of readdirSync(map).filter((f) => f.endsWith('.html'))) {
 
 // Het luikje zelf: contact enkel via mailto, nooit een formulier.
 scan(join(map, 'verken.js'), 'luikje');
+
+// Complexere builds: zelfde regels als de tools.
+{
+  const sb = { window: {} };
+  const bp = join(map, 'data/builds.js');
+  vm.runInNewContext(readFileSync(bp, 'utf8'), sb, { filename: bp });
+  const bIds = new Set();
+  for (const b of sb.window.TOOLBIB_BUILDS.builds) {
+    const naam = `build '${b.id || b.titel}'`;
+    for (const v of ['id', 'titel', 'pagina', 'probleem', 'watDoetHet', 'voorWie', 'handleiding', 'bronnen', 'privacy', 'status', 'gemaakt']) {
+      if (b[v] === undefined || b[v] === '' || (Array.isArray(b[v]) && !b[v].length)) fouten.push(`${naam}: veld '${v}' ontbreekt`);
+    }
+    if (bIds.has(b.id)) fouten.push(`${naam}: id komt twee keer voor`);
+    bIds.add(b.id);
+    if (!b.pagina || !b.pagina.startsWith('builds/')) fouten.push(`${naam}: pagina hoort in builds/`);
+    else {
+      scan(join(map, b.pagina), naam);
+      const html = existsSync(join(map, b.pagina)) ? readFileSync(join(map, b.pagina), 'utf8') : '';
+      if (!/id=["']handleiding["']/.test(html)) fouten.push(`${naam}: handleiding "zo doe ik het" (id="handleiding") ontbreekt`);
+    }
+    if (!b.privacy || !['groen', 'oranje'].includes(b.privacy.kleur) || !b.privacy.uitleg) fouten.push(`${naam}: privacy moet groen of oranje zijn, met uitleg`);
+    for (const x of b.bronnen || []) if (!Array.isArray(x) || !x[0] || !isHttps(x[1])) fouten.push(`${naam}: bron moet [naam, https-link] zijn`);
+  }
+  scan(join(map, 'builds.js'), 'builds');
+}
 
 if (fouten.length) {
   for (const f of fouten) console.error(`fout: ${f}`);

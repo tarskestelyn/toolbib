@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nulregels voor AI-verbeteren · Tars' Toolbib</title>
+  <meta name="description" content="Laat je AI helpen verbeteren? Bouw een prompt met nulregels, zodat lege of nietszeggende antwoorden geen punten krijgen.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .veld { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 1.1rem; max-width: 44rem; font-weight: 700; }
+    .veld textarea, .veld input { font: inherit; font-weight: 400; padding: .55rem .7rem; border: 2px solid var(--inkt); border-radius: var(--los-2); background: rgba(255, 255, 255, .7); }
+    .veld textarea { min-height: 4.5rem; resize: vertical; }
+    .veld input[type='number'] { width: 8rem; }
+    .hint { font-weight: 400; font-size: .9rem; color: var(--inkt-zacht); }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; }
+    legend { font: 800 1.15rem var(--titel); margin-bottom: .5rem; padding: 0; }
+    .vink { display: flex; gap: .6rem; align-items: flex-start; margin: .35rem 0; font-size: 1.02rem; }
+    .vink input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--inkt); flex: none; }
+    .prompt { white-space: pre-wrap; font: 400 .95rem/1.5 var(--tekst); background: #FFFBEA; padding: 1rem 1.1rem; border-radius: 3px 3px 16px 3px; box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); max-width: 52rem; overflow-x: auto; }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; }
+    .waarschuwing { background: var(--oranje-licht); padding: .6rem .8rem; border-radius: var(--los-2); font-weight: 700; }
+    .stappen-na { padding-left: 1.3rem; }
+    .stappen-na li { margin: .3rem 0; }
+  </style>
+</head>
+<body>
+  <header class="kop">
+    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="../../index.html#verken" aria-current="page">Tools</a> <a href="../../builds.html">Builds</a> <a href="../../tips.html">Tips &amp; tricks</a> <a href="../../ideeen.html">Ideeën</a></nav>
+    <p class="kicker">Verbeteren met AI?</p>
+    <h1>Nulregels: AI verbetert <span class="accent">te mild</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro"><strong>Het probleem:</strong> een halve punt voor één woord, of voor een vraagteken. Wie een chatbot laat meeverbeteren, krijgt vaak te milde scores. Deze tool bouwt een prompt met <em>nulregels</em> en een modelantwoord als norm. Jij plakt hem in de AI-tool die je school toelaat.</p>
+    <p class="meta">
+      <span class="tag">Leerkrachten</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Evaluatie en feedback</span>
+    </p>
+  </header>
+
+  <main>
+    <aside class="privacykaart" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen voor deze tool, oranje voor wat je erna doet.</h2>
+      <p>Deze pagina bewaart en verstuurt niets: de prompt wordt in je browser gemaakt. Oranje is de stap erna: antwoorden van leerlingen in een AI-tool plakken. Dat kan, maar geanonimiseerd: geen namen, geen klas en geen antwoorden met persoonlijke verhalen waaraan je iemand herkent. Let op: hou jij een lijst bij die volgnummers aan leerlingen koppelt, dan is dat <em>pseudonimisering</em>, geen anonimisering, en volgens de AVG blijven het persoonsgegevens (<a href="https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679">overweging 26</a>). Vraag eerst aan je directie of de DPO van je school welke AI-tool hiervoor mag. Check ook <a href="../../mag-dit.html">Mag dit met leerlingen?</a></p>
+    </aside>
+
+    <section class="kennis-blok" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>In een studie bij online cursussen lagen de AI-scores dichter bij die van de lesgevers als de AI het juiste antwoord en een rubriek kreeg (<a href="https://arxiv.org/abs/2406.11102">Golchin e.a., 2024</a>). Let op: dat is een preprint, niet peer-reviewed, in het hoger onderwijs. De nulregels zelf komen uit mijn eigen ervaring met verbeteren.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>De eindscore, de grensgevallen en de steekproef. De AI stelt voor, jij beslist. Leg altijd minstens tien scores naast de antwoorden voor je iets overneemt.</dd>
+        <dt>AI en evaluatie: jij beslist</dt>
+        <dd>AI-systemen die bedoeld zijn om leerresultaten te evalueren, staan in de AI-verordening als <em>hoog risico</em> (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">bijlage III, punt 3b</a>). Of jouw gebruik van een chatbot daaronder valt, hangt af van hoe je hem inzet: vraag het je school. Daarom bij deze tool altijd: de AI stelt voor, jij zet de punten, met een steekproef. En let op bias: AI kan taalfouten of een andere schrijfstijl bestraffen, bijvoorbeeld bij anderstalige leerlingen of leerlingen met dyslexie. De prompt vraagt daarom om enkel de inhoud te beoordelen.</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Bij open of creatieve opdrachten, waar een kort antwoord sterk kan zijn. Bij handgeschreven toetsen. En wie de steekproef overslaat, ziet de fouten van de AI niet.</dd>
+      </dl>
+    </section>
+
+    <section id="bouw" class="blok" aria-labelledby="bouw-titel">
+      <h2 id="bouw-titel"><span class="stapnr" aria-hidden="true">1</span> Jouw vraag en de norm</h2>
+      <form id="formulier" novalidate>
+        <label class="veld">De toetsvraag
+          <textarea id="vraag" rows="2" placeholder="bv. Waarom wordt James Watt vaak ten onrechte de uitvinder van de stoommachine genoemd?"></textarea>
+        </label>
+        <label class="veld">Het modelantwoord (de norm)
+          <span class="hint">Wat moet erin staan voor de volle punten? Hoe concreter, hoe beter.</span>
+          <textarea id="model" rows="3" placeholder="bv. Newcomens stoommachine werkte al in 1712. Watt verbeterde ze vanaf 1769 met een aparte condensor."></textarea>
+        </label>
+        <label class="veld">Maximum punten
+          <input type="number" id="punten" min="0.5" max="100" step="0.5" value="2">
+        </label>
+        <fieldset id="regels">
+          <legend>Nulregels: deze antwoorden krijgen 0</legend>
+        </fieldset>
+        <fieldset>
+          <legend>Extra</legend>
+          <label class="vink"><input type="checkbox" id="bewijs" checked> <span>Volle punten pas met concreet bewijs uit de leerstof</span></label>
+          <label class="vink"><input type="checkbox" id="feedback"> <span>Ook één zin feedback per antwoord</span></label>
+        </fieldset>
+      </form>
+      <p class="melding" id="melding" aria-live="polite"></p>
+      <div class="knoppen">
+        <button type="button" class="knop" id="maak">Maak mijn prompt</button>
+      </div>
+    </section>
+
+    <section id="resultaat" class="blok" aria-labelledby="resultaat-titel" hidden>
+      <h2 id="resultaat-titel"><span class="stapnr" aria-hidden="true">2</span> Je prompt</h2>
+      <div id="waarschuwingen" aria-live="polite"></div>
+      <pre class="prompt" id="prompt"></pre>
+      <div class="knoppen">
+        <button type="button" class="knop" id="kopieer">Kopieer de prompt</button>
+        <span id="gekopieerd" aria-live="polite"></span>
+      </div>
+      <h3>En dan?</h3>
+      <ol class="stappen-na">
+        <li>Anonimiseer: exporteer enkel de antwoorden, zonder namen, mailadressen of klas, met een volgnummer. Haal antwoorden met persoonlijke verhalen eruit en verbeter die zelf.</li>
+        <li>Verbeter per vraag, niet per leerling: één vraag, alle antwoorden.</li>
+        <li>Plak de prompt en de antwoorden in de AI-tool die je school toelaat.</li>
+        <li>Steekproef: leg minstens tien scores naast de antwoorden. Klopt het niet, pas de nulregels of het modelantwoord aan.</li>
+        <li>Jij zet de punten. De AI stelde enkel voor.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <h2>Bronnen</h2>
+    <p>Golchin, S., Garuda, N., Impey, C. &amp; Wenger, M. (2024). <a href="https://arxiv.org/abs/2406.11102"><em>Grading Massive Open Online Courses Using Large Language Models</em></a>. arXiv:2406.11102 (preprint). Samenvatting bekeken op 12/12/2026.</p>
+    <p>Verordening (EU) 2024/1689 (AI-verordening), <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">bijlage III, punt 3</a> (onderwijs). Bekeken op 12/12/2026.</p>
+    <p>Algemene verordening gegevensbescherming (EU) 2016/679, <a href="https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679">overweging 26</a> (pseudonimisering).</p>
+    <p>Nulregels: eigen praktijk.</p>
+    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
