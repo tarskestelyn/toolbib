@@ -1,5 +1,6 @@
 // Tars' Toolbib: de tools die we zelf bouwen. Eén object per tool.
 // Gecontroleerd door `node toolbib/check-zelf.mjs` (velden, bronnen, privacy, geen externe scripts).
+// `etiket`, `beeld`, `kader` (DigCompEdu-competentie, eigen inschatting) en `volgorde` dienen voor de post-its op de startpagina.
 // Gewone <script>, geen module: zo werkt index.html ook als je het bestand gewoon dubbelklikt.
 
 window.TOOLBIB_ZELF = {
@@ -9,6 +10,11 @@ window.TOOLBIB_ZELF = {
   tools: [
     {
       id: 'ai-gesprek',
+      luik: 'ai',
+      etiket: 'AI-opdracht · alle vakken',
+      beeld: 'decor/ballon.svg',
+      kader: 'DigCompEdu 4.1 · Evaluatiestrategieën',
+      volgorde: 3,
       tijd: 'Eerste keer ongeveer 10 minuten: de tool lezen en testen met een eigen gesprek.',
       titel: 'Check je AI-gesprek',
       pagina: 'zelf/ai-gesprek/index.html',
@@ -32,6 +38,10 @@ window.TOOLBIB_ZELF = {
     },
     {
       id: 'tijdsbesef',
+      luik: 'digitaal',
+      etiket: 'Tijdlijn · geschiedenis',
+      kader: 'DigCompEdu 3.1 · Lesgeven',
+      volgorde: 1,
       tijd: 'Eerste keer ongeveer 15 minuten om te testen; in de klas ongeveer 10 minuten.',
       titel: 'Hoe ver is lang geleden?',
       pagina: 'zelf/tijdsbesef/index.html',
@@ -56,6 +66,11 @@ window.TOOLBIB_ZELF = {
     },
     {
       id: 'mag-dit',
+      luik: 'ai',
+      etiket: 'Privacycheck · voor leerkrachten',
+      beeld: 'decor/schild.svg',
+      kader: 'DigCompEdu 2.3 · Bronnen beheren en beschermen',
+      volgorde: 4,
       tijd: 'Eerste keer ongeveer 5 minuten: de vragen doorlopen met een tool die je al kent.',
       titel: 'Mag dit met leerlingen?',
       pagina: 'mag-dit.html',

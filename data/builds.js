@@ -7,6 +7,10 @@ window.TOOLBIB_BUILDS = {
   builds: [
     {
       id: 'differentiatie',
+      etiket: 'Planner · differentiatie',
+      beeld: 'decor/trap.svg',
+      kader: 'DigCompEdu 5.2 · Differentiatie en personalisatie',
+      volgorde: 2,
       titel: 'Differentiatieplanner',
       pagina: 'builds/differentiatie/index.html',
       probleem: 'Differentiëren klinkt goed, maar wie maakt elke les drie versies?',

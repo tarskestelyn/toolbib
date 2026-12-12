@@ -22,7 +22,7 @@
   }
   function kennisBlok(k) {
     const dl = maak('dl', 'kennis');
-    for (const [term, tekst] of [['Waarom dit werkt', k.waarom], ['Wat jij blijft beoordelen', k.jijBeoordeelt], ['Waar het niet werkt', k.nietVoor]]) {
+    for (const [term, tekst] of [['Waarom het werkt', k.waarom], ['Wat jij blijft beoordelen', k.jijBeoordeelt], ['Waar het niet werkt', k.nietVoor]]) {
       dl.append(maak('dt', '', term), maak('dd', '', tekst));
     }
     return dl;
@@ -44,9 +44,22 @@
     li.append(b);
     const i = maak('p');
     i.append(maak('strong', '', 'Probeer dit: '), t.idee);
-    li.append(i, kennisBlok(t));
+    li.append(i);
+    if (t.stappen) {
+      const ol = maak('ol', 'stroom');
+      for (const st of t.stappen) ol.append(maak('li', '', st));
+      li.append(ol);
+    }
+    li.append(kennisBlok(t));
+    if (t.meer) {
+      const m = maak('p');
+      const l = maak('a', 'knop-zacht', t.meer[0]);
+      l.href = t.meer[1];
+      m.append(l);
+      li.append(m);
+    }
     const br = maak('p', 'bron');
-    br.append('Bronnen: ');
+    br.append('Bron: ');
     t.bronnen.forEach(([naam, url], k) => {
       const a = maak('a', '', naam);
       a.href = url;

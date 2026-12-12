@@ -2,40 +2,118 @@
 <html lang="nl-BE">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI · Tars' Toolbib</title>
-  <meta name="description" content="Het AI-luik van Tars' Toolbib: AI-tools, tips en AI en evaluatie, met bron en privacycheck.">
+  <title>AI in je klas · Tars' Toolbib</title>
+  <meta name="description" content="AI in de klas, voorzichtig: eerst begrijpen, dan mijn afspraken, anonimiseren, waarvoor ik AI inzet en een voorbeeld uit mijn geschiedenisklas.">
   <link rel="stylesheet" href="stijl.css">
 </head>
-<body>
+<body data-luik="ai">
   <a class="skip" href="#inhoud">Naar de inhoud</a>
   <header class="kop">
     <a class="terug alleen-leerkracht" href="index.html">&larr; Terug naar start</a>
-    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">met bron en privacycheck</span></p>
-    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Digitale tools</a> <a href="methodes.html">Digitale methodes</a> <a href="ai.html" aria-current="page">AI</a> <a href="builds.html">Builds</a> <a href="reels.html">Reels</a> <a href="ideeen.html">Ideeën</a> <a href="over-mij.html">Over mij</a></nav>
-    <p class="kicker">Eén luik, geen hoofdzaak</p>
-    <h1><span class="accent">AI</span> in je klas</h1>
+    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">mijn klaslabo</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="digitale-tools.html">Mijn tools</a> <a href="methodes.html">Methodes</a> <a href="ai.html" aria-current="page">AI in de klas</a> <a href="ideeen.html">Uit mijn klas</a> <a href="andere-tools.html">Andere tools</a> <a href="over-mij.html">Over mij</a></nav>
+    <p class="kicker">Voorzichtig, met afspraken</p>
+    <h1><span class="accent">AI</span> in de klas</h1>
     <span class="krabbel" aria-hidden="true"></span>
-    <div class="kop-decor" aria-hidden="true"><img src="decor/lamp.svg" alt="" width="200" height="200"><span>(één luik)</span></div>
-    <p class="intro">AI is maar een deel van digitaal. Hier staat wat ik er zelf over uitprobeer: tools, tips en de regels die ik voor mezelf aanhou.</p>
+    <div class="kop-decor" aria-hidden="true"><img src="decor/lamp.svg" alt="" width="200" height="200"><span>(eerst begrijpen)</span></div>
+    <p class="intro">Rond AI in het onderwijs is er veel weerstand, en die begrijp ik. Daarom begin ik niet bij de tools, maar bij begrijpen: wat doet AI, wat kan het niet en wat mag. AI is voor mij ook geen feedbackmachine. Ik gebruik het vooral om lesmateriaal en leerpaden te bouwen en om geanonimiseerde resultaten te bekijken.</p>
+    <nav class="inhoud-nav" aria-label="Op deze pagina"><a href="#begrijpen">Eerst begrijpen</a> <a href="#afspraken">Mijn afspraken</a> <a href="#inzet">Waarvoor ik AI inzet</a> <a href="#napoleon">Voorbeeld: interview met Napoleon</a> <a href="#zelf">Zelf gebouwd</a> <a href="#meer">Tips en tools</a></nav>
   </header>
 
   <main id="inhoud">
-    <ul class="hoek-lijst toon">
-      <li><a class="hoek" href="ai-tools.html"><img src="decor/vergrootglas.svg" alt="" width="72" height="72"><h3>AI-tools</h3><p>Met bron, prijs en privacycheck.</p></a></li>
-      <li><a class="hoek" href="tips.html"><img src="decor/lamp.svg" alt="" width="72" height="72"><h3>Tips &amp; tricks</h3><p>Korte kaartjes met een valkuil en een privacycheck.</p></a></li>
-      <li><a class="hoek" href="evaluatie.html"><img src="decor/kladblok.svg" alt="" width="72" height="72"><h3>AI &amp; evaluatie</h3><p>Mijn AI-regels. De rest komt later.</p><p class="nog">komt later</p></a></li>
-    </ul>
-    <section class="afspraak toon" aria-labelledby="regels-t">
-      <h2 id="regels-t">Mijn AI-regels, kort</h2>
-      <ul>
-        <li>AI geeft suggesties, nooit een score of beslissing over een leerling.</li>
-        <li>Ik zie en keur elke suggestie. Nooit punten of attesten op AI alleen.</li>
-        <li>Leerlingen weten wanneer AI meekeek.</li>
+    <section class="kijk toon" id="begrijpen" aria-labelledby="begrijpen-t">
+      <h2 id="begrijpen-t">1. Eerst begrijpen</h2>
+      <p>AI-geletterdheid komt voor mij eerst, en bij leerkrachten vóór leerlingen. Vier korte filmpjes, elk met bron:</p>
+      <ul class="reel-rij">
+        <li><figure class="reel-klein"><video controls preload="none" playsinline poster="reels/07-ai-gokt.jpg" width="360" height="640" aria-label="Waarom AI liever gokt dan twijfelt."><source src="reels/07-ai-gokt.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>Waarom AI gokt</strong>Een taalmodel klinkt zeker, ook als het fout zit. <a href="reels.html#reel-07">Tekst en bronnen</a></figcaption></figure></li>
+        <li><figure class="reel-klein"><video controls preload="none" playsinline poster="reels/09-ai-act-artikel-4.jpg" width="360" height="640" aria-label="Je school moet dit al sinds 2025."><source src="reels/09-ai-act-artikel-4.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>Wat de wet vraagt</strong>AI-geletterdheid staat in de Europese AI-verordening. <a href="reels.html#reel-09">Tekst en bronnen</a></figcaption></figure></li>
+        <li><figure class="reel-klein"><video controls preload="none" playsinline poster="reels/12-leeftijd-ai-leerlingen.jpg" width="360" height="640" aria-label="Mogen je leerlingen ChatGPT gebruiken?"><source src="reels/12-leeftijd-ai-leerlingen.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>Vanaf welke leeftijd</strong>Wat Digisprong zegt over leerlingen en generatieve AI. <a href="reels.html#reel-12">Tekst en bronnen</a></figcaption></figure></li>
+        <li><figure class="reel-klein"><video controls preload="none" playsinline poster="reels/03-nooit-in-ai-plakken.jpg" width="360" height="640" aria-label="3 dingen die je nooit in AI plakt."><source src="reels/03-nooit-in-ai-plakken.mp4" type="video/mp4">Je browser kan deze video niet afspelen.</video><figcaption><strong>Wat je nooit plakt</strong>Drie dingen die niet in een chatbot horen. <a href="reels.html#reel-03">Tekst en bronnen</a></figcaption></figure></li>
       </ul>
-      <p><a href="evaluatie.html">Alle AI-regels</a> · <a href="eerlijk.html#chatbot">Wat je niet in een chatbot plakt</a></p>
+      <p><a class="knop-zacht" href="tips.html">Zes tips op een kaartje</a> <a class="knop-zacht" href="mag-dit.html">Check: mag dit met leerlingen?</a></p>
+    </section>
+
+    <section class="afspraak toon" id="afspraken" aria-labelledby="regels-t">
+      <h2 id="regels-t">2. Mijn afspraken</h2>
+      <ol class="ai-regels">
+        <li><strong>AI geeft suggesties, nooit een score</strong> of een beslissing over een leerling.</li>
+        <li><strong>Ik lees en keur elke suggestie.</strong> Nooit punten of attesten op AI alleen.</li>
+        <li><strong>Leerlingen weten wanneer AI meekeek.</strong></li>
+        <li><strong>Ik plak geen leerlingwerk of resultaten in een chatbot</strong> om er een oordeel uit te halen.</li>
+        <li><strong>Eerst de school:</strong> welke tool mag, en wat gebeurt er met de gegevens? Bij twijfel beslist de DPO.</li>
+      </ol>
+      <p><a href="evaluatie.html">Alle AI-regels rond evaluatie</a> · <a href="eerlijk.html#chatbot">Wat niet in een chatbot hoort</a></p>
+    </section>
+
+    <aside class="privacy regel toon" aria-labelledby="vaste-regel-titel">
+      <img class="regel-icoon" src="decor/schild.svg" alt="" width="72" height="72">
+      <div>
+        <h2 id="vaste-regel-titel">Werken met leerlingendata: anonimiseer</h2>
+        <p>Uit Microsoft Forms of Google Forms haal je veel over je klas. Het blijven gegevens van leerlingen.</p>
+        <ol class="stroom">
+          <li><strong>Exporteer zonder naam en mail.</strong> Ook geen klas of vrije tekst met persoonlijke verhalen.</li>
+          <li><strong>Een volgnummer is niet anoniem:</strong> het blijft een persoonsgegeven (AVG, overweging 26).</li>
+          <li><strong>Analyseer lokaal:</strong> in je spreadsheet of in een tool die alles in je browser houdt.</li>
+          <li><strong>Kijk naar de klas,</strong> niet naar één leerling: welke vraag ging vaak fout?</li>
+        </ol>
+        <p class="bron">Bron: <a href="https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679">AVG op EUR-Lex</a> · <a href="https://www.vlaanderen.be/kenniscentrum-digisprong/themas/innovatie/artificiele-intelligentie/vanaf-welke-leeftijd-kunnen-of-mogen-je-leerlingen-generatieve-ai-gebruiken">Kenniscentrum Digisprong over leeftijd en gegevens</a></p>
+      </div>
+    </aside>
+
+    <section class="toon" id="inzet" aria-labelledby="inzet-t">
+      <h2 id="inzet-t">3. Waarvoor ik AI inzet</h2>
+      <p class="breed-tekst">Feedback is maar één toepassing, en niet de eerste. Dit doe ik er wel mee:</p>
+      <ul class="tegel-lijst">
+        <li><div class="tegel"><img src="decor/blokken.svg" alt="" width="72" height="72" loading="lazy"><h3>Tools en leerpaden bouwen</h3><p>De tools op deze site bouw ik met hulp van AI. Ik bepaal het doel en test het resultaat. <a href="digitale-tools.html">Mijn tools</a></p></div></li>
+        <li><div class="tegel"><img src="decor/potlood.svg" alt="" width="72" height="72" loading="lazy"><h3>Lesmateriaal en beelden</h3><p>Een foute uitwerking om te verbeteren, of een illustratie zonder tekst. <a href="methodes.html#foute-uitwerking">Zoek de fout</a> · <a href="ideeen.html#ai-beeld-zonder-tekst">Beelden met AI</a></p></div></li>
+        <li><div class="tegel"><img src="decor/vergrootglas.svg" alt="" width="72" height="72" loading="lazy"><h3>Resultaten bekijken</h3><p>Welke vraag ging in de hele klas fout? Enkel geanonimiseerd en liefst lokaal, zoals hierboven.</p></div></li>
+        <li><div class="tegel"><img src="decor/boek.svg" alt="" width="72" height="72" loading="lazy"><h3>Mijn eigen cursus nakijken</h3><p>AI helpt zoeken naar fouten, maar verzint ook bronnen. De eindcontrole doe ik zelf. <a href="methodes.html#correctielog">Factcheck je cursus</a></p></div></li>
+        <li><div class="tegel"><img src="decor/kladblok.svg" alt="" width="72" height="72" loading="lazy"><h3>Feedback voorbereiden</h3><p>Hooguit een eerste voorzet, zonder naam. De leerling krijgt wat ik gelezen en goedgekeurd heb. <a href="methodes.html#feedback">Feedback die vooruit wijst</a></p></div></li>
+      </ul>
+    </section>
+
+    <section class="kijk toon" id="napoleon" aria-labelledby="napoleon-t">
+      <img class="deco-zij" src="decor/ballon.svg" alt="" width="96" height="96" loading="lazy" aria-hidden="true">
+      <p class="kader-tag">Voorbeeld · geschiedenis</p>
+      <h2 id="napoleon-t">4. Een interview met Napoleon</h2>
+      <p>Leerlingen interviewen een historische figuur via een chatbot. Het eindproduct ziet er altijd goed uit. Maar wie stelde de vragen? Zo bouw ik de opdracht nu op:</p>
+      <ol class="stroom">
+        <li><strong>Vooraf:</strong> leerlingen schrijven hun eigen vragen op papier.</li>
+        <li><strong>Het gesprek:</strong> ze vragen door op wat de figuur antwoordt.</li>
+        <li><strong>Factcheck:</strong> klopt wat "Napoleon" zegt met de bronnen uit de les?</li>
+        <li><strong>Inleveren:</strong> de link naar de volledige chat, niet enkel het eindproduct.</li>
+        <li><strong>Beoordelen:</strong> ik lees de chat met een rubriek. Er beoordeelt geen AI.</li>
+      </ol>
+      <dl class="kennis">
+        <dt>Wat ik zelf merkte</dt><dd>De vragen en bijvragen waren soms door de chatbot zelf bedacht. Zo'n taak kan een rapportcijfer optrekken zonder dat je ziet wat leerlingen kennen. En een gedeelde chat toont niet altijd alles.</dd>
+        <dt>Let op</dt><dd>Spreek vooraf af wat er niet in mag: geen eigen foto, naam of persoonlijke gegevens. Check de minimumleeftijd van de chatbot.</dd>
+      </dl>
+      <p><a class="knop" href="zelf/ai-gesprek/index.html">Open de tool: Check je AI-gesprek</a></p>
+      <p class="bron">Bron voor procesgericht beoordelen: <a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf">Lodge e.a. (2023), TEQSA</a> (hoger onderwijs)</p>
+    </section>
+
+    <h2 class="toon" id="zelf">5. Zelf gebouwd rond AI</h2>
+    <label class="verken-filter">Niveau
+      <select id="verken-niveau"></select>
+    </label>
+    <ul class="zelf-lijst" id="zelf-lijst"></ul>
+
+    <section class="toon" id="meer" aria-labelledby="meer-t">
+      <h2 id="meer-t">6. Tips en tools van anderen</h2>
+      <ul class="hoek-lijst">
+        <li><a class="hoek" href="tips.html"><img src="decor/lamp.svg" alt="" width="72" height="72" loading="lazy"><h3>Tips &amp; tricks</h3><p>Korte kaartjes: wat je doet, de valkuil en de privacycheck.</p></a></li>
+        <li><a class="hoek" href="andere-tools.html?ai=met"><img src="decor/laptop.svg" alt="" width="72" height="72" loading="lazy"><h3>AI-tools van anderen</h3><p>Gebundeld bij Andere tools, met prijs en waar je moet opletten.</p></a></li>
+        <li><a class="hoek" href="evaluatie.html"><img src="decor/kladblok.svg" alt="" width="72" height="72" loading="lazy"><h3>AI &amp; evaluatie</h3><p>Mijn regels bij toetsen en resultaten.</p></a></li>
+      </ul>
+    </section>
+
+    <section class="contact toon" id="op-maat" aria-labelledby="op-maat-titel">
+      <div class="sticker"><h2 id="op-maat-titel">Twijfel je over AI in je les?</h2></div>
+      <p>Mail me je vraag in een paar zinnen. We kunnen ook samen zitten en het op papier uitwerken, vóór er een tool aan te pas komt. Zet geen namen of gegevens van leerlingen in je mail.</p>
+      <p id="contact-knop"></p>
     </section>
   </main>
 
@@ -49,10 +127,13 @@
       <li><img src="decor/boek.svg" alt="Open boek met bladwijzer en sterretje" width="72" height="72" loading="lazy"></li>
       <li><img src="decor/passer.svg" alt="Passer die een cirkel tekent" width="72" height="72" loading="lazy"></li>
     </ul>
-    <p>Tars' Toolbib, een project van Tars Kestelyn. <a href="index.html">Naar de tools</a> <span class="ai-hulp">AI-hulp: de tools, teksten en beelden maak ik met hulp van AI; ik kijk ze zelf na en test ze.</span></p>
+    <p>Tars' Toolbib, een project van Tars Kestelyn. <a href="index.html">Naar de tools</a> <a href="eerlijk.html">Eerlijk gezegd</a>. <span class="ai-hulp">AI-hulp: de tools, teksten en beelden maak ik met hulp van AI; ik kijk ze zelf na en test ze.</span></p>
   </footer>
 
+  <script src="data/zelfgemaakt.js"></script>
   <script src="data/contact.js"></script>
+  <script src="verken.js"></script>
   <script src="anim.js"></script>
+  <script src="feedback.js"></script>
 </body>
 </html>

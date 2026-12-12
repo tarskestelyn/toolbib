@@ -14,6 +14,7 @@
     type: document.getElementById('filter-type'),
     belgie: document.getElementById('filter-belgie'),
     q: document.getElementById('filter-q'),
+    ai: document.getElementById('filter-ai'), // enkel op Andere tools
     lijst: document.getElementById('lijst'),
     teller: document.getElementById('teller'),
   };
@@ -36,6 +37,8 @@
   function past(tool, f) {
     if (modus === 'ai' && !tool.ai) return false;
     if (modus === 'digitaal' && tool.ai) return false;
+    if (f.ai === 'met' && !tool.ai) return false;
+    if (f.ai === 'zonder' && tool.ai) return false;
     if (f.vak !== ALLE && !tool.vakken.includes(f.vak) && !tool.vakken.includes('Alle vakken')) return false;
     if (f.type !== ALLE && tool.type !== f.type) return false;
     if (f.belgie && !tool.beschikbaarInBelgie) return false;
@@ -111,6 +114,7 @@
       vak: el.vak.value,
       type: el.type.value,
       belgie: el.belgie.checked,
+      ai: el.ai ? el.ai.value : '',
       q: el.q.value.trim().toLowerCase(),
     };
     // Tools die specifiek voor het gekozen vak zijn, komen vóór de algemene tools.
@@ -130,6 +134,7 @@
     if (f.vak !== ALLE) params.set('vak', f.vak);
     if (f.type !== ALLE) params.set('soort', f.type);
     if (!f.belgie) params.set('overal', '1');
+    if (f.ai) params.set('ai', f.ai);
     if (f.q) params.set('q', f.q);
     const qs = params.toString();
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
@@ -140,6 +145,7 @@
     if (data.VAKKEN.includes(p.get('vak'))) el.vak.value = p.get('vak');
     if (data.TYPES.includes(p.get('soort'))) el.type.value = p.get('soort');
     if (p.get('overal') === '1') el.belgie.checked = false;
+    if (el.ai && ['met', 'zonder'].includes(p.get('ai'))) el.ai.value = p.get('ai');
     if (p.get('q')) el.q.value = p.get('q');
   }
 
