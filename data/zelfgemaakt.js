@@ -114,6 +114,9 @@ window.TOOLBIB_ZELF = {
         nietVoor: 'Te lange thuisopdrachten, drukke toetsweken, leerlingen zonder internet of rustige plek thuis, en doelen die je niet in drie gesloten vragen vat (houding, creatief werk). Flipped levert ook minder op als er contacttijd voor geschrapt wordt (van Alten e.a., 2019).',
       },
       privacy: { kleur: 'groen', uitleg: 'Geen account, geen leerlingnamen, niets opgeslagen of verstuurd. Je telt handen; het bestand dat je kan bewaren bevat enkel je vragen en je regel.' },
+      gemaakt: '2026-12-12',
+    },
+    {
       id: 'tijdsbesef-2',
       luik: 'digitaal',
       etiket: 'Tijdlijn · geschiedenis',
@@ -138,6 +141,9 @@ window.TOOLBIB_ZELF = {
       },
       privacy: { kleur: 'groen', uitleg: 'Geen account, niets opgeslagen of verstuurd; alles blijft in de browser.' },
       leerlingvenster: true,
+      gemaakt: '2026-12-12',
+    },
+    {
       id: 'stemronde',
       luik: 'digitaal',
       etiket: 'Klasquiz · alle vakken',
@@ -161,6 +167,9 @@ window.TOOLBIB_ZELF = {
         nietVoor: 'Vragen zonder typische fout, een vraag die bijna niemand begrijpt (leg dan eerst zelf uit), en heel grote groepen waar tellen te lang duurt.',
       },
       privacy: { kleur: 'groen', uitleg: 'Geen account, enkel aantallen en nooit wie wat koos. Niets opgeslagen of verstuurd; je vragen bewaar je zelf als bestand.' },
+      gemaakt: '2026-12-12',
+    },
+    {
       id: 'correctielog',
       luik: 'digitaal',
       etiket: 'Lesvoorbereiding · alle vakken',
@@ -183,6 +192,10 @@ window.TOOLBIB_ZELF = {
         nietVoor: 'Lokale of weinig gedocumenteerde geschiedenis. Waar historici het oneens zijn, schrijf je een nuance met de spreiding.',
       },
       privacy: { kleur: 'groen', uitleg: 'Geen leerlinggegevens, niets verstuurd of in de browser bewaard. Je bewaart de log zelf als bestand.' },
+      gemaakt: '2026-12-12',
+    },
+
+    {
       id: 'open-schema',
       luik: 'digitaal',
       etiket: 'Notitieblad · alle vakken',
@@ -210,4 +223,3 @@ window.TOOLBIB_ZELF = {
     },
   ],
 };
-
