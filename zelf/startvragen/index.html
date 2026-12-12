@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startvragen · Tars' Toolbib</title>
+  <meta name="description" content="Drie vragen bij de start van de les over het thuisdeel, met een beslisregel die je zelf instelt. Werkt in je browser, zonder account.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .voorbeeld-melding { max-width: 58rem; background: var(--oranje-licht); padding: .7rem 1rem; border-radius: var(--los-2); margin: 0 0 1.5rem; }
+    .vraagkaart { border: 0; margin: 0 0 1.6rem; padding: 0 0 0 1rem; border-left: 5px solid var(--geel); max-width: 52rem; }
+    .vraagkaart legend { font: 800 1.2rem var(--titel); padding: 0 .4rem 0 0; }
+    .veld { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; font-size: .95rem; }
+    .veld textarea, .veld input[type='text'] { width: 100%; max-width: 48rem; font: inherit; font-size: 1.05rem; padding: .5rem .6rem; border: 2px solid var(--inkt); border-radius: var(--los-2); background: var(--wit); color: var(--inkt); }
+    .veld textarea { min-height: 3.2rem; resize: vertical; }
+    .rij { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: end; margin: .8rem 0; }
+    .rij label { display: flex; flex-direction: column; gap: .3rem; font-size: .95rem; }
+    .rij input[type='number'] { width: 7rem; }
+    .keuzerij { border: 0; padding: 0; margin: 0 0 1.2rem; }
+    .keuzerij legend { font: 800 1.1rem var(--titel); padding: 0; margin-bottom: .4rem; }
+    .keuzerij label { display: flex; gap: .6rem; align-items: flex-start; margin: .35rem 0; font-size: 1.02rem; }
+    .keuzerij input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--inkt); flex: none; }
+    .hulp { font-size: .92rem; color: var(--inkt-zacht); margin: .1rem 0 0; max-width: 46rem; }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; margin: .5rem 0 0; }
+    .stap { color: var(--inkt-zacht); font: 800 .95rem var(--titel); margin: 0; }
+    .labeltje { display: inline-block; font-size: .9rem; font-weight: 700; background: var(--papier-donker); padding: .05rem .55rem; border-radius: var(--los-2); }
+    .bordvraag { font: 800 clamp(1.7rem, 5vw, 2.6rem)/1.2 var(--titel); margin: .6rem 0 1.2rem; max-width: 46rem; }
+    .antwoordkader { background: var(--groen-licht); border-radius: var(--los-2); padding: .9rem 1.1rem; max-width: 46rem; margin: 1rem 0; }
+    .antwoordkader .groot { font: 800 clamp(1.3rem, 3.6vw, 1.8rem)/1.25 var(--titel); margin: 0 0 .3rem; }
+    .antwoordkader p { margin: .2rem 0; }
+    .telrij { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1rem 0; }
+    .telrij input[type='number'] { width: 7rem; font-size: 1.4rem; }
+    .uitslagzin { font: 800 clamp(1.25rem, 3.5vw, 1.7rem)/1.3 var(--titel); max-width: 46rem; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; max-width: 52rem; margin-top: 1rem; }
+    th { font: 800 1rem var(--titel); text-align: left; padding: .5rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 12px; }
+    td { padding: .5rem; border-bottom: 2px dashed rgba(20, 33, 61, .25); vertical-align: top; }
+    td.getal, th.getal { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+    .plan { max-width: 46rem; padding-left: 1.4rem; font-size: 1.05rem; }
+    .plan li { margin: .5rem 0; }
+    .print-blok { display: none; }
+    .verborgen-invoer { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .verborgen-invoer:focus-visible + * , label:has(+ .verborgen-invoer:focus-visible) { outline: 3px solid var(--inkt); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+    @media print {
+      .kop, .voet, main > * { display: none !important; }
+      body[data-print="blad"] #blad, body[data-print="plan"] #plan-blok, body[data-print="uitslag"] #uitslag-blok { display: block !important; }
+      .geen-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body data-tool="1">
+  <header class="kop">
+    <a class="terug" href="../../index.html">&larr; Terug naar start</a>
+    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav" aria-label="Rubrieken"><a href="../../digitale-tools.html" aria-current="page">Mijn tools</a> <a href="../../methodes.html">Methodes</a> <a href="../../ai.html">AI in de klas</a> <a href="../../ideeen.html">Uit mijn klas</a> <a href="../../andere-tools.html">Andere tools</a> <a href="../../over-mij.html">Over mij</a> <a class="nav-knop" href="../../samenwerken.html">Samenwerken?</a></nav>
+    <p class="kicker">Thuisdeel?</p>
+    <h1><span class="accent">Startvragen</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro"><strong>Het probleem:</strong> leerlingen slaan het thuisdeel over als er in de les niets mee gebeurt. Met deze tool begin je de les met drie vragen. Leerlingen schrijven eerst hun antwoord op, jij telt de handen, en een regel die je vooraf zelf koos zegt wat je met de uitslag doet.</p>
+    <p class="meta">
+      <span class="tag">Secundair</span>
+      <span class="tag">Hoger onderwijs</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Start van de les</span>
+    </p>
+  </header>
+
+  <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
+
+    <aside class="privacykaart" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
+      <p>Geen account, geen login, geen tracking. De tool kent geen leerlingen: je telt handen en tikt een getal in. Er wordt niets opgeslagen of verstuurd. Na herladen is alles weg, tenzij je de vragen als bestand bewaart. Dat bestand bevat enkel je vragen en je regel. Typ geen namen van leerlingen in je vragen. Getoetst aan <a href="../../mag-dit.html">Mag dit met leerlingen?</a></p>
+    </aside>
+
+    <section class="kennis-blok" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>Zonder opvolging zei 46 % van de studenten de leesopdracht te lezen (<a href="https://doi.org/10.20429/ijsotl.2012.060212">Hoeft, 2012</a>). Met gerichte leesopdrachten en een korte online quiz las ongeveer 80 % geregeld vooraf (<a href="https://doi.org/10.1119/1.4895008">Heiner e.a., 2014</a>). Flipped werkte beter met een quiz bij de start van de les (<a href="https://doi.org/10.1186/s12909-018-1144-z">Hew &amp; Lo, 2018</a>). Alle drie gaan over hoger onderwijs. Voor het secundair heb ik geen studie gevonden die dit meet.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>Welke vragen je kiest, de drempel, en wat je doet bij een lage uitslag. De tool telt en leest jouw regel voor. Of de vragen meetellen voor punten, beslis jij en zeg je vooraf aan je klas.</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Bij te lange thuisopdrachten, in drukke toetsweken en bij leerlingen zonder internet of rustige plek thuis. Flipped levert ook minder op als er contacttijd voor geschrapt wordt (<a href="https://doi.org/10.1016/j.edurev.2019.05.003">van Alten e.a., 2019</a>). Voor doelen die je niet in drie gesloten vragen kan vatten, zoals houding of creatief werk, is dit de verkeerde tool.</dd>
+        <dt>Over de 70 %</dt>
+        <dd>Dat getal is een aanname van mij en geen norm uit onderzoek. Je kan het veranderen. Kies het zo dat het bij jouw klas past.</dd>
+      </dl>
+    </section>
+
+    <div id="voorbeeld-melding" class="voorbeeld-melding geen-print">
+      <p><strong>Dit is een verzonnen voorbeeld</strong> (geschiedenis, geen echte klas). Pas de vragen aan of begin met een lege lijst.</p>
+      <button type="button" class="knop-zacht" id="leeg">Leeg beginnen</button>
+    </div>
+
+    <section id="klaar" class="blok" aria-labelledby="klaar-titel">
+      <h2 id="klaar-titel"><span class="stapnr" aria-hidden="true">1</span> Zet je vragen klaar</h2>
+      <fieldset class="keuzerij">
+        <legend>Welke vragen toon je?</legend>
+        <label><input type="radio" name="modus" value="thuis" checked> <span>Over het thuisdeel: de eerste drie vragen met het label "Deze les".</span></label>
+        <label><input type="radio" name="modus" value="gespreid"> <span>Gespreid: één vraag van deze les, één van vorige les en één van 3 weken of maanden geleden. De tool kiest willekeurig uit je lijst.</span></label>
+      </fieldset>
+
+      <div id="bank"></div>
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="voeg-toe">Vraag toevoegen</button>
+      </div>
+
+      <h3>Jouw regel</h3>
+      <div class="rij">
+        <label for="drempel">Een vraag is gehaald als minstens dit percentage het juist had
+          <input type="number" id="drempel" min="1" max="100" step="1" value="70" inputmode="numeric">
+        </label>
+        <label for="minimum">Je grijpt in als dit aantal vragen niet gehaald is
+          <input type="number" id="minimum" min="1" max="3" step="1" value="1" inputmode="numeric">
+        </label>
+        <label for="klas">Leerlingen aanwezig vandaag
+          <input type="number" id="klas" min="1" max="60" step="1" value="24" inputmode="numeric">
+        </label>
+      </div>
+      <p class="hulp">De 70 % is een beginwaarde (mijn keuze, geen norm). Het aantal leerlingen is ook een voorbeeld: pas het aan.</p>
+      <div class="veld">
+        <label for="actie">Wat doe je dan?</label>
+        <textarea id="actie" maxlength="300" rows="2"></textarea>
+        <div class="knoppen" id="actie-voorstellen" role="group" aria-label="Voorstellen voor wat je doet"></div>
+      </div>
+      <p class="melding" id="melding" role="alert"></p>
+
+      <div class="knoppen">
+        <button type="button" class="knop" id="start">Start de vragen</button>
+        <button type="button" class="knop-zacht" id="exporteer">Bewaar als bestand</button>
+        <label class="knop-zacht" for="importeer">Open een bestand</label>
+        <input type="file" id="importeer" accept=".json,application/json" class="verborgen-invoer">
+        <button type="button" class="knop-zacht" id="print-blad">Druk vragenblad af</button>
+      </div>
+    </section>
+
+    <section id="les" class="blok" aria-labelledby="les-titel" hidden>
+      <h2 id="les-titel"><span class="stapnr" aria-hidden="true">2</span> Vragen op het bord</h2>
+      <p class="stap" id="teller" aria-live="polite"></p>
+      <p class="labeltje" id="vraag-label"></p>
+      <p class="bordvraag" id="bordvraag" tabindex="-1"></p>
+      <p class="hulp">Leerlingen schrijven hun antwoord eerst op een wisbordje of papier. Dan toon je het juiste antwoord.</p>
+      <div class="knoppen"><button type="button" class="knop" id="toon">Toon het antwoord</button></div>
+      <div id="antwoord" class="antwoordkader" hidden aria-live="polite">
+        <p class="groot" id="antwoord-tekst"></p>
+        <p id="antwoord-uitleg"></p>
+      </div>
+      <div id="tel" hidden>
+        <div class="telrij">
+          <label for="telling">Hoeveel leerlingen hadden het juist? (hand omhoog)</label>
+          <input type="number" id="telling" min="0" step="1" inputmode="numeric">
+          <button type="button" class="knop" id="volgende">Volgende</button>
+        </div>
+        <p class="melding" id="tel-melding" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="uitslag-blok" class="blok print-uitslag" aria-labelledby="uitslag-titel" hidden>
+      <h2 id="uitslag-titel" tabindex="-1"><span class="stapnr" aria-hidden="true">3</span> Uitslag en jouw regel</h2>
+      <p class="uitslagzin" id="uitslag-zin"></p>
+      <table>
+        <caption class="hulp">Per vraag het aantal leerlingen met het juiste antwoord.</caption>
+        <thead><tr><th>Vraag</th><th class="getal">Juist</th><th class="getal">Percentage</th><th>Gehaald?</th></tr></thead>
+        <tbody id="uitslag-lijst"></tbody>
+      </table>
+      <div class="knoppen geen-print">
+        <button type="button" class="knop-zacht" id="print-uitslag">Druk de uitslag af</button>
+        <button type="button" class="knop-zacht" id="opnieuw">Opnieuw beginnen</button>
+      </div>
+    </section>
+
+    <section id="plan-blok" class="blok" aria-labelledby="plan-titel">
+      <h2 id="plan-titel">Zo bouw je een les op een thuisdeel</h2>
+      <ol class="plan">
+        <li><strong>Thuis:</strong> een korte clip of tekst met één gerichte opdracht. Houd het kort, en laat weten hoeveel tijd het kost.</li>
+        <li><strong>Start van de les:</strong> twee of drie vragen over dat thuisdeel. Leerlingen schrijven eerst hun antwoord op. Jij toont het antwoord en telt de handen.</li>
+        <li><strong>Jouw regel:</strong> kies vooraf een drempel en wat je doet als de klas er niet aan komt. Zo beslis je op een gegeven en niet op een gevoel.</li>
+        <li><strong>De les bouwt voort</strong> op wat de vragen toonden.</li>
+        <li><strong>De contacttijd blijft:</strong> het thuisdeel vervangt geen lestijd.</li>
+        <li><strong>Bewaar de vragen.</strong> Op het einde van het thema stel je ze opnieuw. De gespreide modus helpt daarbij.</li>
+      </ol>
+      <div class="knoppen geen-print"><button type="button" class="knop-zacht" id="print-plan">Druk het stappenplan af</button></div>
+    </section>
+
+    <section id="blad" class="blok print-blok" aria-label="Vragenblad voor de leraar">
+      <h2>Vragenblad (voor de leraar)</h2>
+      <p id="blad-regel"></p>
+      <table>
+        <thead><tr><th>Label</th><th>Vraag</th><th>Antwoord</th><th>Uitleg</th></tr></thead>
+        <tbody id="blad-lijst"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <p><a href="../../index.html">&larr; Terug naar start</a></p>
+    <h2>Bronnen</h2>
+    <ul class="bronnen">
+      <li><a href="https://doi.org/10.20429/ijsotl.2012.060212">Hoeft, M. E. (2012). Why university students don't read: what professors can do to increase compliance. International Journal for the Scholarship of Teaching and Learning, 6(2).</a></li>
+      <li><a href="https://doi.org/10.1119/1.4895008">Heiner, C. E., Banet, A. I., &amp; Wieman, C. (2014). Preparing students for class: how to get 80% of students reading the textbook before class. American Journal of Physics, 82(10).</a></li>
+      <li><a href="https://doi.org/10.1186/s12909-018-1144-z">Hew, K. F., &amp; Lo, C. K. (2018). Flipped classroom improves student learning in health professions education: a meta-analysis. BMC Medical Education, 18.</a></li>
+      <li><a href="https://doi.org/10.1016/j.edurev.2019.05.003">van Alten, D. C. D., Phielix, C., Janssen, J., &amp; Kester, L. (2019). Effects of flipping the classroom on learning outcomes and satisfaction: a meta-analysis. Educational Research Review, 28.</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Cepeda e.a. (2008), over spreiden. Voor de gespreide modus.</a></li>
+      <li><a href="https://www.w3.org/TR/WCAG22/">W3C, WCAG 2.2</a>, voor de toegankelijkheid van de tool.</li>
+    </ul>
+    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+  <script src="../../data/contact.js"></script>
+  <script src="../../feedback.js"></script>
+</body>
+</html>
