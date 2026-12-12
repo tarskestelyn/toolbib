@@ -1,0 +1,12 @@
+const assert = require('node:assert');
+const { beoordeel } = require('../mag-dit-logica.js');
+const basis = { account: 'nee', minLeeftijd: null, jongsteLeerling: 15, persoonsgegevens: 'nee', dpoAkkoord: 'nee' };
+assert.equal(beoordeel(basis).kleur, 'groen');
+assert.equal(beoordeel({ ...basis, account: 'ja', minLeeftijd: 18 }).kleur, 'rood');
+assert.equal(beoordeel({ ...basis, account: 'ja', minLeeftijd: 13 }).kleur, 'groen');
+assert.equal(beoordeel({ ...basis, account: 'ja', minLeeftijd: null }).kleur, 'oranje');
+assert.equal(beoordeel({ ...basis, account: 'ja', minLeeftijd: 13, jongsteLeerling: 12 }).kleur, 'rood');
+assert.equal(beoordeel({ ...basis, account: 'ja', minLeeftijd: null, jongsteLeerling: 11 }).kleur, 'oranje');
+assert.equal(beoordeel({ ...basis, persoonsgegevens: 'ja' }).kleur, 'rood');
+assert.equal(beoordeel({ ...basis, persoonsgegevens: 'ja', dpoAkkoord: 'ja' }).kleur, 'groen');
+console.log('logica: 8 gevallen OK');

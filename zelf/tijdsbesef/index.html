@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoe ver is lang geleden? · Tars' Toolbib</title>
+  <meta name="description" content="Een tijdlijn op ware schaal: schat eerst, kijk dan hoe ver gebeurtenissen echt uit elkaar liggen. Met een touw-tijdlijn voor in de klas.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .stap { color: var(--inkt-zacht); font: 800 .95rem var(--titel); margin: 0; }
+    .vraag { font: 800 clamp(1.5rem, 4.5vw, 2.1rem)/1.15 var(--titel); margin: .3rem 0 1rem; }
+    .schuif { width: 100%; height: 2.4rem; accent-color: var(--rood); cursor: pointer; }
+    .gok { font: 800 clamp(2.4rem, 8vw, 3.6rem)/1 var(--titel); margin: .4rem 0 1rem; font-variant-numeric: tabular-nums; }
+    .gok span { color: var(--rood-tekst); background: linear-gradient(transparent 60%, var(--geel) 60%, var(--geel) 92%, transparent 92%); padding: 0 .1em; }
+    .balk { position: relative; height: 4.8rem; margin: 1.6rem 1.8rem 2.4rem; border-bottom: 5px solid var(--inkt); border-radius: 3px; }
+    .balk .tik { position: absolute; bottom: -1.9rem; transform: translateX(-50%); font-size: .8rem; font-weight: 700; color: var(--inkt-zacht); white-space: nowrap; }
+    .balk .tik::before { content: ''; position: absolute; left: 50%; top: -.7rem; width: 3px; height: .6rem; background: var(--inkt); }
+    @media (max-width: 500px) { .balk .tik-klein { display: none; } }
+    .pin { position: absolute; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; animation: plop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes plop { from { transform: translate(-50%, -14px) scale(.6); opacity: 0; } }
+    .pin span { position: relative; z-index: 2; font: 800 .85rem var(--titel); padding: .1rem .45rem; border-radius: var(--los-2); white-space: nowrap; display: flex; flex-direction: column; align-items: center; }
+    .pin span img { width: 2.6rem; height: 2.6rem; display: block; }
+    @media (max-width: 500px) { .pin span img { width: 1.9rem; height: 1.9rem; } }
+    .pin i { position: relative; z-index: 1; width: 4px; height: 2.2rem; background: var(--inkt); }
+    .pin-gok span { background: var(--papier-donker); }
+    .pin-echt span { background: var(--geel); }
+    .pin-alles span { background: transparent; }
+    .pin-echt i { height: 3.8rem; background: var(--rood); }
+    .pin-alles i { height: 2.2rem; }
+    .uitkomst { font-size: 1.15rem; min-height: 1.6rem; }
+    .uitkomst strong { font-family: var(--marker); font-weight: 400; color: var(--rood); font-size: 1.5rem; margin-right: .3rem; }
+    .knoppen { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
+    #verrassingen { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem; margin: 1rem 0 1.5rem; }
+    .wist { background: var(--geel); border-radius: 3px 3px 16px 3px; padding: 1rem 1.1rem; margin: 0; font: 800 1.1rem/1.3 var(--titel); box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); transform: rotate(-1.2deg); }
+    .wist:nth-child(2) { transform: rotate(1deg); background: var(--groen-licht); }
+    .wist:nth-child(3) { transform: rotate(-.4deg); background: var(--oranje-licht); }
+    .vraag-rij { display: flex; align-items: center; gap: 1rem; }
+    .vraag-beeld { width: clamp(4.5rem, 16vw, 7rem); height: auto; flex: none; animation: wiebel .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+    @keyframes wiebel { from { transform: rotate(-12deg) scale(.6); opacity: 0; } }
+    .duo { display: flex; align-items: center; gap: .6rem; margin: .8rem 0 0; }
+    .duo img { width: 4rem; height: 4rem; }
+    .duo .pijl { flex: 1; max-width: 14rem; height: 14px; background: var(--krabbel-inkt) no-repeat center / 100% 100%; position: relative; }
+    .duo .pijl::after { content: '➜'; position: absolute; right: -.9rem; top: -.8rem; font-size: 1.4rem; }
+    .slot-kop { font-family: var(--marker); color: var(--rood); font-size: 2rem; font-weight: 400; transform: rotate(-2deg); display: inline-block; }
+    #eigen { margin-top: 1.2rem; }
+    .rij { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+    .rij label { display: flex; flex-direction: column; gap: .3rem; font-size: .92rem; }
+    .rij input[type='number'] { width: 9rem; }
+    .rij input[type='text'] { width: 18rem; max-width: 100%; }
+    .rij .vinkje { flex-direction: row; align-items: center; gap: .5rem; }
+    .rij .vinkje input { width: 1.2rem; height: 1.2rem; accent-color: var(--inkt); }
+    .groot { font: 800 clamp(2.2rem, 7vw, 3.2rem)/1 var(--titel); margin: 1rem 0 .4rem; }
+    .groot span { color: var(--rood-tekst); background: linear-gradient(transparent 60%, var(--geel) 60%, var(--geel) 92%, transparent 92%); }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th { font: 800 1rem var(--titel); text-align: left; padding: .5rem; background: var(--krabbel-geel) no-repeat left bottom / 100% 12px; }
+    td img { width: 1.8rem; height: 1.8rem; vertical-align: middle; margin-right: .4rem; }
+    td { padding: .5rem; border-bottom: 2px dashed rgba(20, 33, 61, .25); }
+    td.jaar { white-space: nowrap; }
+    td.getal, th.getal { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    caption { text-align: left; color: var(--inkt-zacht); padding: .6rem 0; caption-side: bottom; font-size: .9rem; }
+    @media print {
+      .kop, #schat, #vergelijk, .privacykaart, .voet, .knoppen, .rij, .geen-print { display: none !important; }
+      .blok { border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="kop">
+    <p class="label"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">weektool #1</span></p>
+    <p class="kicker">Geschiedenis?</p>
+    <h1>Hoe ver is <span class="accent">lang geleden</span>?</h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro"><strong>Het probleem:</strong> voor veel leerlingen is "vroeger" één grote hoop. Piramides, Romeinen en ridders liggen in hun hoofd even ver weg. Deze tijdlijn staat op ware schaal: eerst schat je, dan zie je hoe het echt zit.</p>
+    <p class="meta">
+      <span class="tag">Lager onderwijs (3e graad)</span>
+      <span class="tag">Secundair 1e en 2e graad</span>
+      <span class="tag">Geschiedenis</span>
+      <span class="tag">Klasgesprek op het digibord</span>
+    </p>
+  </header>
+
+  <main>
+    <aside class="privacykaart" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
+      <p>Geen account, geen login, geen tracking. Er wordt niets opgeslagen of verstuurd: alles blijft in de browser, en na herladen is alles weg. Vul geen namen van leerlingen in bij "eigen gebeurtenissen". Getoetst aan <a href="../../mag-dit.html">Mag dit met leerlingen?</a></p>
+    </aside>
+
+    <section class="kennis-blok" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>Tijdsbesef groeit van dagelijkse tijd naar historische tijd. De <a href="https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis">GO!-visietekst geschiedenis</a> stelt zelf een tijdlijn met gebeurtenissen uit verschillende periodes voor als oefening. Door eerst te schatten en dan de echte afstand te zien, wordt het verschil tussen gevoel en werkelijkheid zichtbaar voor de hele klas.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>Welke gebeurtenissen je kiest, en het nagesprek: waarom we "vroeger" samenpersen en hoe historici periodes afbakenen. De tool rekent, jij duidt.</dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Kleuters en de eerste jaren van het lager: jaartallen voor Christus zijn dan te abstract. Ook niet om exact te dateren: de mammoet-datum is afgerond.</dd>
+      </dl>
+    </section>
+
+    <section id="schat" class="blok" aria-labelledby="schat-titel">
+      <h2 id="schat-titel"><span class="stapnr" aria-hidden="true">1</span> Schat eerst</h2>
+      <p class="stap" id="schat-teller"></p>
+      <div class="vraag-rij"><img id="schat-beeld" class="vraag-beeld" alt="" hidden><p class="vraag" id="schat-vraag"></p></div>
+      <div id="invoer">
+        <label for="schuif">Wanneer was dat volgens jou? Sleep of gebruik de pijltjestoetsen.</label>
+        <input type="range" id="schuif" class="schuif" min="-3000" max="2026" step="10" value="0">
+        <p class="gok" id="gok" aria-live="polite"></p>
+      </div>
+
+      <div class="balk" id="balk" aria-hidden="true"></div>
+      <p class="uitkomst" id="uitkomst" aria-live="polite"></p>
+
+      <div class="knoppen">
+        <button type="button" class="knop" id="check">Toon het echte jaar</button>
+        <button type="button" class="knop-zacht" id="volgende" hidden>Volgende</button>
+      </div>
+
+      <div id="slot" hidden>
+        <h3 class="slot-kop">Wist je dat?</h3>
+        <div id="verrassingen"></div>
+        <p class="geen-print">Bespreek in de klas: waarom voelt de piramide "even oud" als Cleopatra? Wat zegt dat over hoe we het verleden inbeelden?</p>
+        <button type="button" class="knop-zacht" id="opnieuw">Opnieuw</button>
+      </div>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="vergelijk" class="blok" aria-labelledby="vergelijk-titel">
+      <h2 id="vergelijk-titel"><span class="stapnr" aria-hidden="true">2</span> Vergelijk twee momenten</h2>
+      <div class="rij">
+        <label>Van <select id="van"></select></label>
+        <label>Tot <select id="tot"></select></label>
+      </div>
+      <div class="duo" aria-hidden="true"><img id="v-beeld-a" alt=""><span class="pijl"></span><img id="v-beeld-b" alt=""></div>
+      <p class="groot" id="v-jaren" aria-live="polite"></p>
+      <p id="v-uitleg"></p>
+    </section>
+
+    <span class="scheiding" aria-hidden="true"></span>
+    <section id="touw" class="blok" aria-labelledby="touw-titel">
+      <h2 id="touw-titel"><span class="stapnr" aria-hidden="true">3</span> Touw in de klas</h2>
+      <p>De klassieke wasknijper-tijdlijn, maar dan op ware schaal. Span een touw door de klas, meet het, en de tool zegt waar elke knijper moet hangen. Laat leerlingen eerst zelf hangen en verschuif daarna samen.</p>
+      <div class="rij">
+        <label>Lengte van het touw (meter)
+          <input type="number" id="lengte" min="1" max="100" step="0.5" value="10" inputmode="decimal">
+        </label>
+      </div>
+      <form id="eigen" class="rij geen-print">
+        <label>Eigen gebeurtenis (bv. uit je les)
+          <input type="text" id="eigen-titel" maxlength="60" autocomplete="off" placeholder="bv. Slag bij Kortrijk">
+        </label>
+        <label>Jaar
+          <input type="number" id="eigen-jaar" min="1" max="3000" step="1" placeholder="1302">
+        </label>
+        <label class="vinkje">
+          <input type="checkbox" id="eigen-vc"> voor Christus
+        </label>
+        <button type="submit" class="knop-zacht">Toevoegen</button>
+      </form>
+      <table>
+        <caption class="geen-print">Gemeten vanaf het begin van het touw (links). Het einde is vandaag.</caption>
+        <thead><tr><th>Gebeurtenis</th><th>Jaar</th><th class="getal">Knijper op</th></tr></thead>
+        <tbody id="touw-lijst"></tbody>
+      </table>
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="print">Afdrukken</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <h2>Bronnen</h2>
+    <ul class="bronnen" id="bronnen"></ul>
+    <p>Didactiek: GO! <a href="https://pro.g-o.be/download/GOPRO-1830562155-29316/Visietekst%20geschiedenis">Visietekst geschiedenis</a> (leerlijn chronologisch bewustzijn en historische tijd; een tijdlijn met gebeurtenissen uit verschillende periodes als oefening). Alle bronnen bekeken op 12/12/2026.</p>
+    <p>Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

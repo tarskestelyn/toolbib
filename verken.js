@@ -1,0 +1,79 @@
+// Luikje "Verken zelf een tool en ontdek": toont de zelfgemaakte tools en de contactknop.
+// Geen formulier: contact gaat via een mailto-link, er wordt niets opgeslagen.
+(function () {
+  'use strict';
+  const data = window.TOOLBIB_ZELF;
+  const contact = window.TOOLBIB_CONTACT || {};
+  const ALLE = 'Alle niveaus';
+  const lijst = document.getElementById('zelf-lijst');
+  const niveau = document.getElementById('verken-niveau');
+
+  function maak(tag, klasse, tekst) {
+    const n = document.createElement(tag);
+    if (klasse) n.className = klasse;
+    if (tekst !== undefined) n.textContent = tekst;
+    return n;
+  }
+
+
+  // Vast kennisblok: waarom het werkt, wat de leerkracht blijft beoordelen, waar het niet werkt.
+  function kennisBlok(k) {
+    const dl = maak('dl', 'kennis');
+    for (const [term, tekst] of [['Waarom dit werkt', k.waarom], ['Wat jij blijft beoordelen', k.jijBeoordeelt], ['Waar het niet werkt', k.nietVoor]]) {
+      dl.append(maak('dt', '', term), maak('dd', '', tekst));
+    }
+    return dl;
+  }
+
+  for (const w of [ALLE, ...data.NIVEAUS]) {
+    const o = maak('option', '', w);
+    o.value = w;
+    niveau.append(o);
+  }
+
+  function toon() {
+    lijst.replaceChildren();
+    const nieuwste = [...data.tools].sort((a, b) => b.gemaakt.localeCompare(a.gemaakt));
+    for (const t of nieuwste) {
+      if (niveau.value !== ALLE && !t.niveaus.includes(niveau.value)) continue;
+      const li = maak('li', 'kaart');
+      const art = maak('article');
+      const h = maak('h3');
+      const a = maak('a', '', t.titel);
+      a.href = t.pagina;
+      h.append(a);
+      const labels = maak('p', 'labels');
+      for (const n of t.niveaus) labels.append(maak('span', 'tag', n));
+      for (const v of t.vakken) labels.append(maak('span', 'tag', v));
+      if (t.soort === 'beter') labels.append(maak('span', 'tag tag-ai', 'Betere versie'));
+      const probleem = maak('p', 'probleem');
+      probleem.append(maak('strong', '', 'Probleem: '), t.probleem);
+      const wat = maak('p', '', t.watDoetHet);
+      const privacy = maak('p', `privacy-${t.privacy.kleur}`, `Mag dit met leerlingen? ${t.privacy.kleur[0].toUpperCase() + t.privacy.kleur.slice(1)}: ${t.privacy.uitleg}`);
+      const probeer = maak('a', 'knop', 'Probeer het');
+      probeer.href = t.pagina;
+      if (t.beeld) {
+        const img = maak('img', 'kaart-beeld');
+        img.src = t.beeld;
+        img.alt = '';
+        art.append(img);
+      }
+      art.append(h, labels, probleem, wat, kennisBlok(t.kennis), privacy, probeer);
+      li.append(art);
+      lijst.append(li);
+    }
+    if (!lijst.children.length) lijst.append(maak('li', 'leeg', 'Nog geen tool voor dit niveau. Binnenkort, of mail een idee.'));
+  }
+
+  niveau.addEventListener('change', toon);
+  toon();
+
+  const knopVak = document.getElementById('contact-knop');
+  if (contact.mail) {
+    const a = maak('a', 'knop', 'Mail me je probleem');
+    a.href = `mailto:${contact.mail}?subject=${encodeURIComponent(contact.onderwerp || '')}`;
+    knopVak.append(a);
+  } else {
+    knopVak.textContent = 'Contactadres volgt binnenkort.';
+  }
+})();

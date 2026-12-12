@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips &amp; tricks met AI · Tars' Toolbib</title>
+  <meta name="description" content="Korte, praktische AI-tips voor leerkrachten: prompts, werkwijzen en valkuilen, elk met bron en privacycheck.">
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+  <a class="skip" href="#tips">Naar de tips</a>
+  <header class="kop">
+    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">met bron en privacycheck</span></p>
+    <p class="kicker">Leerkracht?</p>
+    <h1>Tips &amp; tricks met <span class="accent">AI</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro">Eén probleem, wat je doet, de valkuil en een privacycheck. Elke tip heeft bronnen die we zelf openden. Geen hype, wel iets wat je morgen in de klas kan gebruiken.</p>
+  </header>
+
+  <main>
+    <form class="filters" id="tip-filter" aria-label="Filter de tips">
+      <label>Soort
+        <select id="tip-soort"></select>
+      </label>
+    </form>
+    <ul class="tips" id="tips"></ul>
+    <p id="insta" class="volg"></p>
+  </main>
+
+  <footer class="voet">
+    <p>Tars' Toolbib, een project van Tars Kestelyn. Regels en tools veranderen: kijk de datum bij elke tip. <a href="index.html">Naar de tools</a></p>
+  </footer>
+
+  <script src="data/tips.js"></script>
+  <script src="data/contact.js"></script>
+  <script src="tips.js"></script>
+</body>
+</html>

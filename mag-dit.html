@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mag dit met leerlingen? · Tars' Toolbib</title>
+  <meta name="description" content="Vijf vragen om te zien of je een AI-tool met je leerlingen kan gebruiken, volgens Kenniscentrum Digisprong.">
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+  <header class="kop">
+    <p class="label"><a href="index.html">Tars' Toolbib</a> <span class="reeks">zelf gemaakt</span></p>
+    <p class="kicker">Twijfel je?</p>
+    <h1>Mag dit met <span class="accent">leerlingen</span>?</h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro">Vijf vragen over een AI-tool. Je krijgt groen, oranje of rood, met de reden en wat je kan doen. Gebaseerd op Kenniscentrum Digisprong. Dit is geen juridisch advies: bij twijfel beslist de DPO van je school.</p>
+  </header>
+
+  <main>
+    <form id="vragen" class="vragen">
+      <fieldset>
+        <legend>1. Maken leerlingen zelf een account aan?</legend>
+        <label><input type="radio" name="account" value="ja" required> Ja</label>
+        <label><input type="radio" name="account" value="nee"> Nee, ik gebruik de tool zelf of zonder login</label>
+      </fieldset>
+
+      <fieldset id="vraag-leeftijd">
+        <legend>2. Welke minimumleeftijd staat in de voorwaarden van de tool?</legend>
+        <label><input type="radio" name="minLeeftijd" value="geen"> Geen of weet ik niet</label>
+        <label><input type="radio" name="minLeeftijd" value="13"> 13 jaar</label>
+        <label><input type="radio" name="minLeeftijd" value="16"> 16 jaar</label>
+        <label><input type="radio" name="minLeeftijd" value="18"> 18 jaar</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Hoe oud is je jongste leerling?</legend>
+        <label class="getal">
+          <input type="number" name="jongsteLeerling" min="3" max="25" value="14" required inputmode="numeric">
+          jaar
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Komen er gegevens over leerlingen in de tool?</legend>
+        <p class="hint">Namen, schrijfwerk, punten, foto's, stemopnames, verslagen.</p>
+        <label><input type="radio" name="persoonsgegevens" value="ja" required> Ja</label>
+        <label><input type="radio" name="persoonsgegevens" value="nee"> Nee</label>
+      </fieldset>
+
+      <fieldset id="vraag-dpo">
+        <legend>5. Heeft je school (de DPO) deze tool goedgekeurd?</legend>
+        <label><input type="radio" name="dpoAkkoord" value="ja"> Ja</label>
+        <label><input type="radio" name="dpoAkkoord" value="nee"> Nee of weet ik niet</label>
+      </fieldset>
+
+      <button type="submit" class="knop">Bekijk het resultaat</button>
+    </form>
+
+    <section id="resultaat" class="resultaat" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="voet">
+    <p>Bron: <a id="bron" href="#">Kenniscentrum Digisprong, Vanaf welke leeftijd mogen je leerlingen generatieve AI gebruiken?</a> (bekeken op 12/12/2026). Een tool van Tars Kestelyn.</p>
+  </footer>
+
+  <script src="mag-dit-logica.js"></script>
+  <script src="mag-dit.js"></script>
+</body>
+</html>
