@@ -40,7 +40,7 @@
     .rubriek td { padding: .5rem; border-bottom: 2px dashed rgba(20, 33, 61, .25); vertical-align: top; }
     .rubriek td:first-child { font-weight: 700; white-space: nowrap; }
     @media print {
-      .kop, .privacykaart, .kennis-blok, #check, .voet { display: none !important; }
+      .kop, .privacykaart, .kennis-blok, .klasbalk, #check, #uitslag, .voet { display: none !important; }
       #rubriek-blok { display: block !important; }
     }
   </style>
@@ -63,6 +63,7 @@
   </header>
 
   <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
     <div id="klasbalk" class="klasbalk alleen-leerkracht"></div>
 
     <aside class="privacykaart alleen-leerkracht" aria-labelledby="privacy-titel">
@@ -112,7 +113,7 @@
   <footer class="voet">
     <h2>Bronnen</h2>
     <p>Lodge, J. M., Howard, S., Bearman, M., Dawson, P. e.a. (2023). <a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf"><em>Assessment reform for the age of artificial intelligence</em></a>. TEQSA. Propositie 3 bekeken op 12/12/2026.</p>
-    <p>Rubriek: eigen praktijk in de geschiedenisklas, met verzonnen voorbeelden.</p>
+    <p class="alleen-leerkracht">Rubriek: eigen praktijk in de geschiedenisklas, met verzonnen voorbeelden.</p>
     <p class="alleen-leerkracht">Een tool van Tars Kestelyn · <a href="../../index.html#verken">Meer tools</a></p>
   </footer>
 

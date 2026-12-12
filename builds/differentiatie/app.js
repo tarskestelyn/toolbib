@@ -76,6 +76,8 @@
     });
     if (!p.ok) {
       $('melding').textContent = p.fouten.join(' ');
+      $('plan').hidden = true; // geen oud plan laten staan bij een fout
+      $('kaarten').hidden = true;
       return;
     }
     $('melding').textContent = '';

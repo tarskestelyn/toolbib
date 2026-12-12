@@ -80,6 +80,7 @@
   </header>
 
   <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
     <aside class="privacykaart" aria-labelledby="privacy-titel">
       <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
       <p>De planner vraagt geen namen en bewaart of verstuurt niets: alles gebeurt in je browser, en na herladen is het weg. Wie in welke route zit, beslist de checkvraag in de klas, niet een lijst. Zet geen namen, zorgnoden of attesten op de routekaarten.</p>
@@ -102,7 +103,7 @@
       <form id="formulier" novalidate>
         <label class="veld">Lesdoel, in één zin
           <span class="hint">Begin met "De leerling kan ..." of "De cursist kan ...". Eén doel, dat je kan checken.</span>
-          <textarea id="lesdoel" rows="2" placeholder="bv. De leerling kan een historische bron dateren met behulp van een tijdlijn."></textarea>
+          <textarea id="lesdoel" rows="2" maxlength="300" placeholder="bv. De leerling kan een historische bron dateren met behulp van een tijdlijn."></textarea>
         </label>
         <div class="naast">
           <label class="veld">Vak
@@ -118,7 +119,7 @@
         <label class="vink"><input type="checkbox" id="praktijk"> <span>Praktijkles (werkplaats, keuken, atelier, labo)</span></label>
         <label class="veld">Je checkvraag (mag ook later)
           <span class="hint">Eén vraag waarbij elk fout antwoord een typische fout toont.</span>
-          <textarea id="checkvraag" rows="2" placeholder="bv. Welke bron is het oudst: A, B of C?"></textarea>
+          <textarea id="checkvraag" rows="2" maxlength="400" placeholder="bv. Welke bron is het oudst: A, B of C?"></textarea>
         </label>
       </form>
       <p class="melding" id="melding" aria-live="polite"></p>

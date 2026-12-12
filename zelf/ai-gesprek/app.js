@@ -48,7 +48,8 @@
   $('bekijk').addEventListener('click', () => {
     const u = G.beoordeel(antwoorden());
     if (!u.compleet) {
-      $('melding').textContent = 'Je sloeg een vraag over. Vul ze alle vijf in.';
+      const gemist = G.RUBRIEK.find((r) => r.id === u.ontbreekt);
+      $('melding').textContent = `Je sloeg een vraag over: ${gemist ? gemist.lijn : 'Privacy'}. Vul ze alle vijf in.`;
       const eerste = form.querySelector(`input[name="${u.ontbreekt}"]`);
       if (eerste) eerste.focus();
       return;
@@ -70,6 +71,9 @@
     }
     $('uitslag').hidden = false;
     $('opnieuw').hidden = false;
+    const uk = $('uitslag-titel');
+    uk.tabIndex = -1;
+    uk.focus({ preventScroll: true });
     $('uitslag').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -82,6 +86,8 @@
 
   // Rubriek om af te drukken (leerkracht).
   const tabel = $('rubriek');
+  tabel.tabIndex = 0; // scrollbaar op een smal scherm: bereikbaar met het toetsenbord
+  tabel.setAttribute('aria-label', 'Rubriek met vier lijnen en drie niveaus');
   const kopRij = maak('tr');
   for (const t of ['Lijn', 'Sterk', 'Op weg', 'Nog niet']) kopRij.append(maak('th', '', t));
   const thead = maak('thead');

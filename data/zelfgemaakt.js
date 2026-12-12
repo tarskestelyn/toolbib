@@ -57,7 +57,7 @@ window.TOOLBIB_ZELF = {
       titel: 'Mag dit met leerlingen?',
       pagina: 'mag-dit.html',
       probleem: 'Je wil een AI-tool gebruiken in de klas, maar weet niet of dat mag met de leeftijd van je leerlingen en hun gegevens.',
-      watDoetHet: 'Vijf vragen, en je krijgt groen, oranje of rood, met de reden en wat je kan doen.',
+      watDoetHet: 'Een paar vragen, en je krijgt groen, oranje of rood, met de reden en wat je kan doen.',
       soort: 'nieuw',
       niveaus: ['Leerkrachten'],
       vakken: ['Alle vakken'],

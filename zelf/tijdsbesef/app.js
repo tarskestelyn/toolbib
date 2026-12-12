@@ -65,6 +65,7 @@
     const sp = document.createElement('span');
     sp.textContent = waarde() === 1 ? 'jaar 1' : T.jaarTekst(waarde(), false);
     $('gok').replaceChildren(sp);
+    schuif.setAttribute('aria-valuetext', sp.textContent);
   }
 
   function vraag() {
@@ -105,7 +106,7 @@
 
   $('volgende').addEventListener('click', () => {
     i += 1;
-    if (i < volgorde.length) return vraag();
+    if (i < volgorde.length) { vraag(); schuif.focus(); return; }
     $('check').hidden = true;
     $('volgende').hidden = true;
     // Alle gebeurtenissen samen op de balk.
@@ -140,6 +141,9 @@
     $('schat-beeld').hidden = true;
     $('schat-teller').textContent = '';
     $('slot').hidden = false;
+    const sk = document.querySelector('.slot-kop');
+    sk.tabIndex = -1;
+    sk.focus();
   });
 
   $('opnieuw').addEventListener('click', () => { schud(); vraag(); schuif.focus(); });
@@ -180,7 +184,13 @@
     const meter = Number($('lengte').value);
     const tb = $('touw-lijst');
     tb.replaceChildren();
-    if (!(meter > 0)) return;
+    $('print-touw').textContent = '';
+    if (!(meter >= 1 && meter <= 100)) {
+      $('lengte-melding').textContent = 'Kies een lengte tussen 1 en 100 meter.';
+      return;
+    }
+    $('lengte-melding').textContent = meter < 5 ? 'Tip: onder 5 meter hangen de knijpers dicht bij elkaar. Een langer touw is makkelijker.' : '';
+    $('print-touw').textContent = `Touw van ${meter.toLocaleString('nl-BE')} meter. Meet vanaf het begin van het touw; het einde is vandaag (${NU}).`;
     for (const g of T.touw(alles(), meter * 100, NU)) {
       const tr = document.createElement('tr');
       const cel = (t, k) => { const td = document.createElement('td'); td.textContent = t; if (k) td.className = k; tr.append(td); };
@@ -198,10 +208,13 @@
     e.preventDefault();
     const titel = $('eigen-titel').value.trim();
     const n = Number($('eigen-jaar').value);
-    if (!titel) return $('eigen-titel').focus();
-    if (!Number.isInteger(n) || n < 1) return $('eigen-jaar').focus();
+    const fout = (tekst, veld) => { $('eigen-melding').textContent = tekst; $(veld).focus(); };
+    if (!titel) return fout('Geef je gebeurtenis een naam.', 'eigen-titel');
+    if (!Number.isInteger(n) || n < 1) return fout('Typ een heel jaartal vanaf 1. Een jaar 0 bestaat niet.', 'eigen-jaar');
+    if (n > 3000) return fout('De tijdlijn gaat tot 3000 jaar terug. Kies een jaar tot 3000.', 'eigen-jaar');
     const jaar = $('eigen-vc').checked ? -n : n;
-    if (!$('eigen-vc').checked && n > NU) return $('eigen-jaar').focus();
+    if (!$('eigen-vc').checked && n > NU) return fout(`Dat jaar ligt in de toekomst. Het is nu ${NU}. Bedoel je misschien "voor Christus"? Vink dat dan aan.`, 'eigen-jaar');
+    $('eigen-melding').textContent = '';
     eigen.push({ id: `eigen-${eigen.length + 1}`, titel, jaar, ca: false });
     $('eigen-titel').value = '';
     $('eigen-jaar').value = '';
