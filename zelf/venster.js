@@ -93,6 +93,7 @@
     for (const a of document.querySelectorAll('.voet a[href]')) a.replaceWith(document.createTextNode(a.textContent));
     // Links naar de rest van de site blijven in het leerlingvenster dicht.
     for (const a of document.querySelectorAll('a[href]')) {
+      if (a.closest('.alleen-leerkracht')) continue; // blijft verborgen; als tekst zou hij toch verschijnen
       const doel = new URL(a.href, location.href);
       if (doel.origin === location.origin && !doel.pathname.startsWith(location.pathname)) {
         a.replaceWith(document.createTextNode(a.textContent));

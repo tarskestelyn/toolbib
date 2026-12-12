@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedbackstroken · Tars' Toolbib</title>
+  <meta name="description" content="Maak een korte rubriek met per niveau één volgende stap, en druk stroken af om op een taak te kleven: waar moet je heen, waar sta je, wat is je volgende stap. Geen namen, geen punten.">
+  <link rel="stylesheet" href="../../stijl.css">
+  <script src="../venster.js"></script>
+  <style>
+    /* Enkel wat deze tool extra nodig heeft; de rest komt uit ../../stijl.css. */
+    .drie { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem; max-width: 58rem; }
+    .drie li { background: #FFFBEA; padding: .9rem 1rem; border-radius: 3px 3px 16px 3px; box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); }
+    .drie li:nth-child(2) { background: var(--groen-licht); transform: rotate(.5deg); }
+    .drie li:nth-child(1) { transform: rotate(-.6deg); }
+    .drie li:nth-child(3) { background: var(--oranje-licht); transform: rotate(-.3deg); }
+    .drie b { display: block; font: 400 1.25rem/1.2 var(--marker); color: var(--rood-tekst); margin-bottom: .2rem; }
+    .veld { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 1rem; max-width: 46rem; font-size: .95rem; }
+    .veld input[type='text'] { width: 100%; }
+    .veld .hulp, .hulp { font-weight: 400; color: var(--inkt-zacht); font-size: .9rem; }
+    textarea { font: 500 .98rem/1.4 var(--tekst); background: var(--wit); color: var(--inkt); border: 2px solid var(--inkt); border-radius: 6px; padding: .5rem .65rem; width: 100%; min-height: 4.6rem; resize: vertical; box-sizing: border-box; }
+    textarea:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--blauw); outline-offset: 2px; }
+    .criterium { border: 0; margin: 0 0 2rem; padding: 1rem 0 0; background: var(--krabbel-geel) no-repeat left top / 10rem 10px; }
+    .criterium legend { font: 800 1.35rem var(--titel); padding: 0; }
+    .niveaus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .6rem; }
+    @media (max-width: 760px) { .niveaus { grid-template-columns: 1fr; } }
+    .niveau { background: rgba(255, 255, 255, .6); padding: .7rem .8rem .8rem; border-radius: var(--los-2); }
+    .niveau h3 { margin: 0 0 .4rem; font: 800 1rem var(--titel); }
+    .niveau h3 span { font: 400 1.4rem/1 var(--marker); color: var(--rood-tekst); margin-right: .3rem; }
+    .niveau label { display: block; font-size: .88rem; margin: .4rem 0 .2rem; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .crit-knoppen { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .6rem; }
+    .tips-lijst { padding-left: 1.3rem; max-width: 46rem; }
+    .tips-lijst li { margin: .35rem 0; }
+    .tips-lijst button { font: inherit; background: none; border: 0; padding: 0; color: var(--inkt); text-decoration: underline; text-decoration-color: var(--rood); text-underline-offset: 3px; cursor: pointer; text-align: left; min-height: 32px; }
+    .tips-ok { font-weight: 700; color: var(--groen-tekst); }
+    .melding { font-weight: 700; color: var(--rood-tekst); min-height: 1.4rem; margin: .4rem 0 0; }
+    .melding.ok { color: var(--groen-tekst); }
+    .rij { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+    .rij label { display: flex; flex-direction: column; gap: .3rem; font-size: .92rem; }
+    .rij input[type='number'] { width: 7rem; }
+    .link-veld { width: 100%; max-width: 46rem; font: 500 .85rem var(--tekst); border: 2px dashed var(--inkt-zacht); border-radius: 6px; padding: .45rem .6rem; background: var(--wit); color: var(--inkt); }
+    code.prompt { display: block; white-space: pre-wrap; background: var(--wit); padding: .7rem .9rem; border-left: 5px solid var(--geel); font-size: .92rem; margin-top: .4rem; }
+    .voorbeeld-strook { overflow-x: auto; max-width: 58rem; background: #fff; padding: .8rem; border-radius: 4px; box-shadow: 0 10px 14px -10px rgba(20, 33, 61, .45); }
+
+    /* De stroken: dezelfde opmaak op het scherm (voorbeeld) en op papier. */
+    .strook { background: #fff; color: #000; font: 400 9.5pt/1.3 var(--tekst); border: 1.5px dashed #555; padding: 2.5mm 3.5mm 3mm; margin: 0 0 3mm; break-inside: avoid; page-break-inside: avoid; position: relative; }
+    .strook .s-kop { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1.5mm; font: 800 10pt var(--titel); }
+    .strook .s-knip { font-size: 11pt; color: #555; }
+    .strook p { margin: 0 0 1.5mm; }
+    .strook b { font-weight: 800; }
+    .strook .vr { font: 400 10.5pt var(--marker); color: #8B1520; margin-right: 1.5mm; }
+    .strook table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; table-layout: fixed; }
+    .strook th, .strook td { border: 1px solid #888; padding: 1mm 1.4mm; vertical-align: top; text-align: left; font-size: 8.2pt; line-height: 1.25; background: none; }
+    .strook thead th { font: 800 8.4pt var(--titel); background: #f3f3f3; }
+    .strook tbody th { width: 15%; font: 800 8.8pt var(--titel); }
+    .strook .vak { display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #000; vertical-align: -.6mm; margin-right: 1.2mm; }
+    .strook .s-stap { display: block; margin-top: .8mm; padding-top: .8mm; border-top: 1px dotted #999; font-style: italic; }
+    .strook .s-lijn { display: inline-block; border-bottom: 1px solid #000; min-width: 60%; height: 1em; vertical-align: bottom; }
+    .strook .s-lijn.kort { min-width: 22%; }
+    .strook .s-lege { border-bottom: 1px solid #000; height: 7mm; margin: 0 0 1mm; }
+    .strook.mini td { font-size: 8.8pt; }
+    .affiche { display: none; }
+    #druk { display: none; }
+
+    /* Leerlingweergave: zelf situeren. */
+    .zelf-crit { border: 0; margin: 0 0 1.8rem; padding: 0; max-width: 46rem; }
+    .zelf-crit legend { font: 800 clamp(1.25rem, 3.6vw, 1.6rem)/1.2 var(--titel); margin-bottom: .6rem; padding: 0; }
+    .keuzes { display: grid; gap: .55rem; }
+    .keuze { display: flex; gap: .7rem; align-items: flex-start; padding: .65rem .8rem; border-radius: var(--los-2); background: rgba(255, 255, 255, .55); cursor: pointer; font-size: 1.05rem; font-weight: 500; }
+    .keuze input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--inkt); flex: none; }
+    .keuze:has(input:checked) { background: var(--geel); }
+    .keuze:has(input:focus-visible) { outline: 3px solid var(--inkt); outline-offset: 2px; }
+    .jouw-stap { margin: .6rem 0 0; font-size: 1.08rem; min-height: 1.5rem; }
+    .jouw-stap strong { font: 400 1.15rem var(--marker); color: var(--rood-tekst); margin-right: .3rem; }
+    .doel-groot { font: 800 clamp(1.4rem, 4vw, 1.9rem)/1.25 var(--titel); max-width: 46rem; }
+    .doel-groot span { background: linear-gradient(transparent 60%, var(--geel) 60%, var(--geel) 92%, transparent 92%); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; }
+      body > *:not(main), main > *:not(#druk), .kop, .voet, .leerlingbalk { display: none !important; }
+      #druk { display: block !important; }
+      .affiche { display: block; }
+      .affiche h2 { font: 800 32pt/1.1 var(--titel); margin: 4mm 0 12mm; }
+      .affiche ol { list-style: none; padding: 0; margin: 0; }
+      .affiche li { margin: 0 0 14mm; padding: 10mm 9mm; border: 2px solid #000; border-radius: 3mm; break-inside: avoid; }
+      .affiche li b { display: block; font: 400 34pt/1.1 var(--marker); }
+      .affiche li span { display: block; font: 500 18pt/1.35 var(--tekst); margin-top: 3mm; }
+      .affiche .a-slot { font: 700 17pt/1.35 var(--tekst); }
+      .affiche .a-bron { font-size: 8.5pt; color: #333; margin-top: 10mm; }
+    }
+  </style>
+</head>
+<body data-tool="1">
+  <header class="kop">
+    <a class="terug alleen-leerkracht" href="../../index.html">&larr; Terug naar start</a>
+    <p class="label alleen-leerkracht"><a href="../../index.html">Tars' Toolbib</a> <span class="reeks">tool uit eigen klas</span></p>
+    <nav class="hoofdnav alleen-leerkracht" aria-label="Rubrieken"><a href="../../digitale-tools.html" aria-current="page">Mijn tools</a> <a href="../../methodes.html">Methodes</a> <a href="../../ai.html">AI in de klas</a> <a href="../../ideeen.html">Uit mijn klas</a> <a href="../../andere-tools.html">Andere tools</a> <a href="../../over-mij.html">Over mij</a> <a class="nav-knop" href="../../samenwerken.html">Samenwerken?</a></nav>
+    <p class="kicker">Feedback?</p>
+    <h1>Feedback<span class="accent">stroken</span></h1>
+    <span class="krabbel" aria-hidden="true"></span>
+    <p class="intro alleen-leerling">Hier zie je waar je met deze taak heen moet. Lees per onderdeel de drie beschrijvingen en kies wat het best bij jouw werk past. Je ziet dan je volgende stap. Er staan geen punten op en niemand ziet wat je aanklikt.</p>
+    <p class="intro alleen-leerkracht"><strong>Het probleem:</strong> feedback blijft vaak bij een cijfer of "goed zo", en dan weet een leerling niet wat hij nu moet doen. Hier zet je één keer een korte rubriek klaar, met bij elk niveau één concrete volgende stap. De tool maakt er stroken van om af te drukken en op de taak te kleven. Jij kruist aan waar het werk staat en omcirkelt één stap.</p>
+    <ul class="drie alleen-leerkracht" aria-label="De drie vragen op elke strook">
+      <li><b>Waar moet je heen?</b> Het doel van de taak, in één zin.</li>
+      <li><b>Waar sta je?</b> Wat je nu in het werk ziet, zonder oordeel of cijfer.</li>
+      <li><b>Wat is je volgende stap?</b> Eén ding om te doen, met tijd in de les.</li>
+    </ul>
+    <p class="meta alleen-leerkracht">
+      <span class="tag">Lager tot hoger onderwijs</span>
+      <span class="tag">Alle vakken</span>
+      <span class="tag">Evaluatie en feedback</span>
+      <span class="tag">Afdrukken</span>
+    </p>
+  </header>
+
+  <main>
+    <noscript><p class="melding" style="border:3px solid #14213D;padding:.8rem 1rem;background:#FFF3C4;color:#14213D">Deze tool heeft JavaScript nodig. Zet JavaScript aan in je browser (of vraag het aan wie je computers beheert). Er wordt niets verstuurd.</p></noscript>
+    <div id="klasbalk" class="klasbalk alleen-leerkracht"></div>
+
+    <aside class="privacykaart alleen-leerkracht" aria-labelledby="privacy-titel">
+      <h2 id="privacy-titel">Mag dit met leerlingen? Groen.</h2>
+      <p>Je typt enkel een rubriek: geen namen, geen scores, geen leerlingwerk. De tool bewaart niets in je browser en verstuurt niets. Je rubriek staat alleen in de adresbalk (achter het #-teken, dat deel gaat niet naar de server) en in een bestand als jij dat bewaart. Leerlingen zien in hun venster enkel de rubriek; wat ze aanklikken, ziet niemand.</p>
+    </aside>
+
+    <section class="kennis-blok alleen-leerkracht" aria-labelledby="kennis-titel">
+      <h2 id="kennis-titel">Voor jou als leerkracht</h2>
+      <dl class="kennis">
+        <dt>Waarom dit werkt</dt>
+        <dd>Feedback helpt het meest als ze drie vragen beantwoordt: waar moet je heen, waar sta je, en wat is je volgende stap (<a href="https://doi.org/10.3102/003465430298487">Hattie &amp; Timperley, 2007</a>). Een meta-analyse van 435 studies vond dat feedback met veel informatie over de taak en de aanpak veel sterker werkt (d = 0,99) dan alleen beloning of straf (d = 0,24) (<a href="https://doi.org/10.3389/fpsyg.2019.03087">Wisniewski e.a., 2020</a>). Feedback werkt alleen als leerlingen er iets mee doen. Dat lukt beter als ze haar bruikbaar vinden en weten hoe ze eraan beginnen (<a href="https://doi.org/10.1177/1469787412467125">Jonsson, 2012</a>, een overzicht uit het hoger onderwijs). Daarom staat de stap al op de strook, en plan je tijd in de les om hem te zetten.</dd>
+        <dt>Wat jij blijft beoordelen</dt>
+        <dd>Waar het werk staat, kruis jij aan. Welke stap het meest oplevert, kies jij, of samen met de leerling. De tool kijkt niet naar leerlingwerk en geeft geen punten. Een cijfer kan er nog altijd naast; de strook vervangt het niet.</dd>
+        <dt>AI en evaluatie: jij beslist</dt>
+        <dd>Hier komt geen AI aan te pas. De taal-check is een vaste woordenlijst die op vage stappen en oordeelwoorden wijst. Hij kan zich vergissen. Wil je een AI helpen om stappen te formuleren, geef dan enkel je rubriek, nooit leerlingwerk. AI die leerresultaten evalueert, staat in de AI-verordening als hoog risico (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">bijlage III, punt 3b</a>).</dd>
+        <dt>Prompt om te plukken</dt>
+        <dd>Om stappen te laten voorstellen voor je eigen rubriek:<code class="prompt">Hier is een rubriek met drie niveaus per criterium. Stel per niveau één volgende stap voor die een leerling van [graad en vak] in 10 minuten in de les kan zetten. Begin elke stap met een werkwoord en zeg waar in het werk de leerling iets doet. Geen lof, geen punten. [plak hier je rubriek, zonder namen]</code></dd>
+        <dt>Waar het niet werkt</dt>
+        <dd>Als er na de strook geen tijd komt om de stap te zetten: dan blijft het een papiertje op een taak. Bij taken waar je moeilijk drie niveaus kan beschrijven, zoals een eerste creatieve schets. Voor wie nog niet vlot leest, lees je de strook voor of bespreek je ze mondeling. En niet als vervanging van een gesprek met een leerling die echt vastzit.</dd>
+      </dl>
+    </section>
+
+    <section id="start" class="blok alleen-leerkracht" aria-labelledby="start-titel">
+      <h2 id="start-titel"><span class="stapnr" aria-hidden="true">1</span> Kies een vertrekpunt</h2>
+      <p>Pas een voorbeeld aan of begin met een lege rubriek. Wat je nu ziet, is het voorbeeld uit de geschiedenisles.</p>
+      <div class="rij">
+        <label>Voorbeeld
+          <select id="voorbeeld-keuze"></select>
+        </label>
+        <button type="button" class="knop-zacht" id="laad-voorbeeld">Laad dit voorbeeld</button>
+        <button type="button" class="knop-zacht" id="leeg-beginnen">Begin leeg</button>
+      </div>
+      <p class="melding" id="start-melding" aria-live="polite"></p>
+    </section>
+
+    <section id="rubriek" class="blok alleen-leerkracht" aria-labelledby="rubriek-titel">
+      <h2 id="rubriek-titel"><span class="stapnr" aria-hidden="true">2</span> Je rubriek</h2>
+      <p class="hulp">Per criterium drie niveaus, van begin naar doel. Beschrijf wat je in het werk ziet, en zet er telkens één stap bij die een leerling in de les kan zetten. Ook op het hoogste niveau.</p>
+      <label class="veld" for="taak">Taak
+        <input type="text" id="taak" maxlength="120" autocomplete="off">
+      </label>
+      <label class="veld" for="doel">Waar moet je heen? <span class="hulp">Het doel in één zin, vanuit de leerling: "Ik kan ..."</span>
+        <input type="text" id="doel" maxlength="300" autocomplete="off">
+      </label>
+      <div id="criteria"></div>
+      <button type="button" class="knop-zacht" id="crit-erbij">+ Criterium erbij</button>
+      <p class="melding" id="crit-melding" aria-live="polite"></p>
+
+      <h3 id="tips-titel">Taal-check</h3>
+      <p class="hulp">Een woordenlijst, geen AI. Hij wijst op vage stappen ("werk beter"), lof zonder stap, oordeelwoorden en scores. Klik op een tip om naar het veld te gaan.</p>
+      <div id="tips"></div>
+    </section>
+
+    <section id="voorbeeld" class="blok alleen-leerkracht" aria-labelledby="voorbeeld-titel">
+      <h2 id="voorbeeld-titel"><span class="stapnr" aria-hidden="true">3</span> Zo ziet een strook eruit</h2>
+      <p>Jij kruist per criterium aan waar het werk staat, en omcirkelt één stap. De leerling schrijft die stap in eigen woorden op, zet hem in de les, en noteert wanneer.</p>
+      <div class="voorbeeld-strook" id="voorbeeld-strook"></div>
+    </section>
+
+    <section id="afdrukken" class="blok alleen-leerkracht" aria-labelledby="afdrukken-titel">
+      <h2 id="afdrukken-titel"><span class="stapnr" aria-hidden="true">4</span> Afdrukken</h2>
+      <div class="rij">
+        <label>Wat wil je afdrukken?
+          <select id="druk-soort">
+            <option value="rubriek">Stroken met je rubriek</option>
+            <option value="mini">Mini-stroken: één criterium per strook</option>
+            <option value="leeg">Lege stroken met de drie vragen (zelf schrijven)</option>
+            <option value="affiche">Affiche met de drie vragen (1 A4)</option>
+          </select>
+        </label>
+        <label>Aantal stroken
+          <input type="number" id="druk-aantal" min="1" max="60" value="24" inputmode="numeric">
+        </label>
+        <button type="button" class="knop" id="druk-knop">Afdrukken</button>
+      </div>
+      <p class="hulp" id="druk-info"></p>
+      <p class="melding" id="druk-melding" aria-live="polite"></p>
+    </section>
+
+    <section id="delen" class="blok alleen-leerkracht" aria-labelledby="delen-titel">
+      <h2 id="delen-titel"><span class="stapnr" aria-hidden="true">5</span> Delen en bewaren</h2>
+      <p>De tool onthoudt niets. Je rubriek zit in de link en in een bestand dat jij bewaart.</p>
+      <p><strong>Link voor leerlingen.</strong> Ze zien vooraf waar ze heen moeten, en kunnen nadien zelf kiezen waar hun werk staat en welke stap erbij hoort. Plak de link in je leerplatform of zet hem op het bord.</p>
+      <input type="url" class="link-veld" id="link-leerling" readonly aria-label="Link voor leerlingen">
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="kopieer-leerling">Kopieer link voor leerlingen</button>
+        <button type="button" class="knop-zacht" id="kopieer-bewerk">Kopieer link om verder te bewerken</button>
+      </div>
+      <p class="melding ok" id="link-melding" aria-live="polite"></p>
+      <p><strong>Als bestand.</strong> Handig om een rubriek volgend jaar terug te gebruiken of door te geven aan een collega.</p>
+      <div class="knoppen">
+        <button type="button" class="knop-zacht" id="bewaar">Bewaar als bestand</button>
+        <label class="knop-zacht" for="open-bestand">Open een bestand</label>
+        <input type="file" id="open-bestand" accept=".json,application/json" hidden>
+      </div>
+      <p class="melding" id="bestand-melding" aria-live="polite"></p>
+    </section>
+
+    <section id="zelf" class="blok alleen-leerling" aria-labelledby="zelf-titel">
+      <h2 id="zelf-titel">Waar moet je heen?</h2>
+      <p class="doel-groot"><span id="zelf-doel"></span></p>
+      <p class="hulp" id="zelf-taak"></p>
+      <p class="melding" id="zelf-melding"></p>
+      <form id="zelf-form" novalidate></form>
+      <p id="zelf-slot" class="jouw-stap"><strong>En nu?</strong> Kies één stap om eerst te zetten. Schrijf hem in je eigen woorden op je blad.</p>
+    </section>
+
+    <div id="druk" aria-hidden="true"></div>
+  </main>
+
+  <footer class="voet">
+    <p class="alleen-leerkracht"><a href="../../index.html">&larr; Terug naar start</a></p>
+    <h2>Bronnen</h2>
+    <p>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81-112. <a href="https://doi.org/10.3102/003465430298487">doi.org/10.3102/003465430298487</a></p>
+    <p>Wisniewski, B., Zierer, K., &amp; Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. <em>Frontiers in Psychology, 10</em>, 3087. <a href="https://doi.org/10.3389/fpsyg.2019.03087">doi.org/10.3389/fpsyg.2019.03087</a></p>
+    <p>Jonsson, A. (2012). Facilitating productive use of feedback in higher education. <em>Active Learning in Higher Education</em>. <a href="https://doi.org/10.1177/1469787412467125">doi.org/10.1177/1469787412467125</a></p>
+    <p class="alleen-leerkracht">Voorbeeldrubrieken: zelf geschreven, met verzonnen taken. Bronnen bekeken op 12/12/2026.</p>
+    <p class="alleen-leerkracht">Een tool van Tars Kestelyn · <a href="../../digitale-tools.html">Meer tools</a> · <a href="../../methodes.html#feedback">De methode: feedback die vooruit wijst</a></p>
+  </footer>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+  <script src="../../data/contact.js"></script>
+  <script src="../../feedback.js"></script>
+</body>
+</html>
