@@ -3,7 +3,7 @@
   'use strict';
   const data = window.TOOLBIB_BUILDS;
   const contact = window.TOOLBIB_CONTACT || {};
-  const lijst = document.getElementById('builds');
+  const lijst = document.getElementById('builds'); // niet aanwezig zolang er geen builds zijn
 
   function maak(tag, klasse, tekst) {
     const n = document.createElement(tag);
@@ -12,7 +12,7 @@
     return n;
   }
 
-  for (const b of data.builds) {
+  for (const b of (lijst ? data.builds : [])) {
     const li = maak('li', 'kaart');
     const art = maak('article');
     const h = maak('h2');
