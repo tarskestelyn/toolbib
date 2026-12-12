@@ -399,3 +399,14 @@ body > * { position: relative; z-index: 1; }
 @media print { .label > span::before, .label > span::after, .label > a::before, .label > a::after { display: none; } }
 .hoeken { width: min(100% - 2.5rem, var(--breed)); margin-inline: auto; }
 .hoeken-titel { font-size: 1.6rem; }
+
+/* 17. Reels en illustraties ------------------------------------------------ */
+.reel-lijst { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 2.5rem; }
+.reel { display: grid; grid-template-columns: minmax(12rem, 22rem) 1fr; gap: 2rem; align-items: start; }
+.reel figure { margin: 0; }
+.reel video { width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--inkt); border-radius: var(--los-1); box-shadow: 0 14px 20px -14px rgba(20, 33, 61, .6); display: block; }
+.reel h2 { margin-top: 0; }
+.bron { font-size: .95rem; color: var(--inkt-zacht); }
+@media (max-width: 640px) { .reel { grid-template-columns: 1fr; } .reel figure { max-width: 20rem; } }
+.hoek img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 0 .4rem; transition: transform .25s; }
+@media (prefers-reduced-motion: no-preference) { .hoek:hover img { transform: rotate(-8deg) scale(1.08); } }
