@@ -26,6 +26,8 @@
     return dl;
   }
 
+  // Pagina zonder toollijst (bv. ai.html sinds er geen AI-tool meer is): enkel de contactknop.
+  if (lijst && niveau) {
   for (const w of [ALLE, ...data.NIVEAUS]) {
     const o = maak('option', '', w);
     o.value = w;
@@ -97,6 +99,7 @@
 
   niveau.addEventListener('change', toon);
   toon();
+  }
 
   const knopVak = document.getElementById('contact-knop');
   if (!knopVak) return;
