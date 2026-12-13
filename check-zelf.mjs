@@ -58,7 +58,7 @@ function scan(bestand, naam) {
     }
     if (!/<link[^>]+href=["'](\.\.\/)*stijl\.css["']/.test(inhoud)) fouten.push(`${naam}: pagina gebruikt de huisstijl (stijl.css) niet`);
     if (/font-family\s*:\s*(?![\s]|var\(|inherit)/i.test(inhoud)) fouten.push(`${naam}: eigen lettertype; gebruik var(--titel), var(--tekst) of var(--marker)`);
-    if (!/http-equiv=["']Content-Security-Policy["'][^>]*default-src 'none'/i.test(inhoud)) fouten.push(`${naam}: pagina mist de Content-Security-Policy (kopieer de meta-tag van zelf/tijdsbesef/index.html)`);
+    if (!/http-equiv=["']Content-Security-Policy["'][^>]*default-src 'none'/i.test(inhoud)) fouten.push(`${naam}: pagina mist de Content-Security-Policy (kopieer de meta-tag van index.html)`);
     if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(inhoud)) fouten.push(`${naam}: inline <script>; zet code in een apart .js-bestand (de CSP blokkeert inline scripts)`);
     if (/\son[a-z]+\s*=\s*["']/i.test(inhoud)) fouten.push(`${naam}: inline event-handler (onclick=...); gebruik addEventListener`);
     if (bestand !== join(map, 'mag-dit.html') && !/class=["']kennis["']/.test(inhoud)) fouten.push(`${naam}: pagina mist het kennisblok (Waarom dit werkt / Wat jij blijft beoordelen / Waar het niet werkt)`);

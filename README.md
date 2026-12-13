@@ -17,4 +17,4 @@ Zie je een fout of een veiligheidsprobleem? Open een issue (zonder persoonsgegev
 
 ## Licenties
 
-Lettertypes: zie `fonts/LEESMIJ.md` (SIL OFL 1.1 en Apache 2.0). Tekeningen: eigen werk, zie `zelf/*/beelden/BRONNEN.md`.
+Lettertypes: zie `fonts/LEESMIJ.md` (SIL OFL 1.1 en Apache 2.0). Tekeningen: eigen werk.
