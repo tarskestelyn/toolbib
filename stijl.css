@@ -267,7 +267,7 @@ dd { margin: .1rem 0 0; }
 .idee-beeld { display: block; width: 100%; height: auto; margin: .4rem 0 .8rem; border-radius: 6px; }
 .leeg-kaart { grid-column: 1 / -1; max-width: 40rem; }
 
-/* 14. Klasbalk en leerlingvenster (zie zelf/venster.js) ------------------- */
+/* 14. Klasbalk en leerlingvenster (tools in de maak; venster.js staat in het archief) ------------------- */
 .alleen-leerling { display: none; }
 html.leerling .alleen-leerkracht { display: none !important; }
 html.leerling .alleen-leerling { display: block; }

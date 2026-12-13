@@ -13,6 +13,11 @@
     if (tekst !== undefined) n.textContent = tekst;
     return n;
   }
+  if (!alles.length) {
+    var leeg = maak('li', 'leeg', 'Nieuwe tools zijn in de maak. Ondertussen vind je bij Methodes de werkvormen met een stappenplan.');
+    lijst.append(leeg);
+    return;
+  }
   alles.forEach(function (t) {
     var li = maak('li');
     var a = maak('a', 'plak');

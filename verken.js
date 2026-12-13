@@ -27,7 +27,11 @@
   }
 
   // Pagina zonder toollijst (bv. ai.html sinds er geen AI-tool meer is): enkel de contactknop.
-  if (lijst && niveau) {
+  // Geen tools: filter verbergen, één zin in de lijst.
+  if (lijst && niveau && !data.tools.length) {
+    niveau.closest('label').hidden = true;
+    lijst.append(maak('li', 'leeg', 'Nieuwe tools zijn in de maak. Heb je een klasprobleem waar een tool voor moet bestaan? Mail het hieronder.'));
+  } else if (lijst && niveau) {
   for (const w of [ALLE, ...data.NIVEAUS]) {
     const o = maak('option', '', w);
     o.value = w;
